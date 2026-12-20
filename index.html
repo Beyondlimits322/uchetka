@@ -367,6 +367,41 @@ a.kpi:hover{border-color:var(--acc-line)}
 .hist .r{display:flex;align-items:center;gap:10px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .cmpc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.shiftpill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:550;text-decoration:none;border:1px solid var(--line);background:var(--card2);color:var(--ink2);line-height:1.3}
+.shiftpill.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}.shiftpill.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}.shiftpill.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}.shiftpill.acc{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+#td-list>div{cursor:pointer}#td-list>div:hover .tx b{color:var(--acc)}#td-list .bdg{white-space:normal;text-align:right;line-height:1.35;padding:3px 9px}
+.agrid{border-collapse:separate;border-spacing:3px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.agrid th{font-weight:550;color:var(--mute);padding:2px 0 6px;min-width:36px;text-align:center;line-height:1.2}
+.agrid th b{display:inline-block;font-weight:600;color:var(--ink2);min-width:22px;border-radius:6px}.agrid th small{display:block;font-size:11px;font-weight:500}
+.agrid th.we small,.agrid th.we b{color:var(--bad)}.agrid th.td b{background:var(--acc);color:var(--acc-ink)}
+.agrid .nm{position:sticky;left:0;background:var(--card);text-align:left;min-width:180px;padding:4px 12px 4px 0;z-index:1;cursor:pointer}
+.agrid .nm b{display:block;font-weight:600;font-size:14px;white-space:nowrap}.agrid .nm small,.agrid .tot small{display:block;color:var(--mute);font-size:12px;white-space:nowrap}
+.agrid .tot{text-align:right;padding-left:10px;white-space:nowrap;min-width:72px}.agrid .tot b{font-size:13.5px}
+.gc{height:38px;min-width:36px;text-align:center;border-radius:7px;background:var(--card2);color:var(--mute);cursor:pointer;font-weight:600;white-space:nowrap;padding:0 2px;position:relative}
+.gc:hover{outline:2px solid var(--acc-line)}
+.gc.ok{background:var(--ok-soft);color:var(--ok)}.gc.lt{background:var(--warn-soft);color:var(--warn)}.gc.bad{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.gc.abs{background:var(--acc-soft);color:var(--acc)}.gc.off{background:transparent;color:var(--line2)}.gc.pl{background:transparent;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2);font-size:11px;font-weight:500}
+.gc.rq{box-shadow:inset 0 0 0 2px var(--warn)}.gc.ov::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.alegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}.alegend span{display:inline-flex;align-items:center;gap:6px}.alegend .gc{font-style:normal;height:22px;min-width:30px;display:inline-grid;place-items:center;font-size:11px;cursor:default}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mcal>b{font-size:12px;color:var(--mute);font-weight:550;text-align:center}
+.mcal .gc{display:grid;place-items:center;height:auto;min-height:54px;cursor:default;padding:16px 2px 4px;font-size:12px}.mcal .gc:hover{outline:0}
+.mcal .gc small{position:absolute;top:3px;left:6px;font-size:11px;color:var(--mute);font-weight:500}.mcal .gc.td{outline:2px solid var(--acc)}
+#me-abs>div{cursor:pointer}
+#sh-tbl th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:10px 8px}#sh-tbl td{padding:10px 8px}#sh-tbl td:first-child{min-width:200px}#sh-tbl .nm{white-space:nowrap}#sh-tbl td:first-child small{white-space:nowrap}
+.qrpt{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px}
+.qrpt svg.qr{width:128px;height:128px;border-radius:6px;border:1px solid var(--line)}.qrpt b{display:block;font-size:16px}.qrpt small{display:block;color:var(--mute);font-size:13px}
+.qrpt .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qrpt .btns .btn{gap:5px}
+.qrhow{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+.attm{padding:22px;text-align:center}.attm>div{display:grid;gap:12px}
+.am-clock{font-size:56px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.am-ok{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto}.am-ok .i{width:34px;height:34px}
+#kiosk{position:fixed;inset:0;background:#fff;color:#111;display:grid;place-items:center;text-align:center;padding:24px;z-index:50;color-scheme:light}
+#kiosk .ks{display:grid;gap:12px;justify-items:center}#ks-qr svg{width:min(60vh,82vw);height:min(60vh,82vw)}
+#ks-clock{font-size:clamp(32px,6vh,60px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}#ks-co{font-size:22px;font-weight:650}#ks-city{color:#555;font-size:17px}#kiosk p{margin:0;color:#333;font-size:17px}
+.ksbar{width:min(60vh,82vw);height:6px;background:#e8ebef;border-radius:3px;overflow:hidden}.ksbar i{display:block;height:100%;background:#2453e6;transition:width .25s linear}
+.qrprint{text-align:center;font-family:Inter,system-ui,sans-serif;color:#000;padding-top:8mm}.qrprint .co{font-size:15pt;margin:0}.qrprint h1{font-size:28pt;margin:5mm 0 2mm;letter-spacing:-.02em}
+.qrprint .pt{font-size:18pt;margin:0 0 5mm}.qrprint svg{width:115mm;height:115mm}.qrprint ol{text-align:left;display:inline-block;font-size:14pt;line-height:1.6;margin:6mm 0 3mm}.qrprint .sm{font-size:11pt;color:#444}
+@media(max-width:600px){.qrpt{grid-template-columns:96px minmax(0,1fr)}.qrpt svg.qr{width:96px;height:96px}.am-clock{font-size:48px}}
 #printdoc{display:none}
 @media print{html.printing body>*:not(#printdoc){display:none!important}html.printing #printdoc{display:block!important}html.printing,html.printing body{background:#fff!important;color:#000!important}@page{margin:12mm}}
 .invdoc{font:13px/1.4 Arial,Helvetica,sans-serif;color:#000;background:#fff;max-width:780px;margin:0 auto}
@@ -428,7 +463,7 @@ a.kpi:hover{border-color:var(--acc-line)}
 <div class="login" id="login">
   <form class="lcard" id="lform" novalidate>
     <div class="logo"><span class="mark">У</span><div><b id="lg-co">Учётка</b><small>продажи · команда · склад</small></div></div>
-    <div><h1>Вход</h1><p class="sub">Выберите себя и введите PIN. Его выдаёт владелец.</p></div>
+    <div><h1>Вход</h1><p class="sub">Выберите себя и введите PIN. Его выдаёт владелец.</p><p class="hint" id="lg-at" hidden style="color:var(--acc);font-weight:550;margin:6px 0 0">Войдите, чтобы отметить приход или уход.</p></div>
     <label class="field">Сотрудник<select id="lg-name"></select></label>
     <label class="field">PIN<input id="lg-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••"></label>
     <p class="err" id="lg-err" role="alert"></p>
@@ -454,12 +489,13 @@ a.kpi:hover{border-color:var(--acc-line)}
     </nav>
     <div class="side-foot">
       <div class="demo-box" id="demo-box" hidden><b>Демо-данные</b><span class="mute">Примерная оптовая компания в тенге. Хранится только в этом браузере.</span><button class="btn sm" id="reset" type="button">Сбросить демо</button></div>
+      <a class="shiftpill" id="me-shift" href="#team" hidden></a>
       <div class="who"><span class="ava" id="me-ava">?</span><div><b id="me-name"></b><small id="me-role"></small></div><button class="btn ghost sm icon" id="logout" type="button" aria-label="Выйти" title="Выйти"><i data-ic="logout"></i></button></div>
     </div>
   </aside>
 
   <div>
-    <div class="mtop"><span class="mark">У</span><b id="co-m">Учётка</b><span class="r"><span class="bdg nt" id="demo-m" hidden>демо</span><span class="bdg acc" id="me-m"></span><button class="btn ghost sm icon" id="logout-m" type="button" aria-label="Выйти"><i data-ic="logout"></i></button></span></div>
+    <div class="mtop"><span class="mark">У</span><b id="co-m">Учётка</b><span class="r"><span class="bdg nt" id="demo-m" hidden>демо</span><a class="bdg" id="me-shift-m" href="#team" hidden style="text-decoration:none"></a><span class="bdg acc" id="me-m"></span><button class="btn ghost sm icon" id="logout-m" type="button" aria-label="Выйти"><i data-ic="logout"></i></button></span></div>
     <main>
       <section id="v-sale" hidden>
         <div class="pos">
@@ -496,6 +532,7 @@ a.kpi:hover{border-color:var(--acc-line)}
           <div class="phead-r">
             <div class="seg" id="d-per" role="group" aria-label="Период"><button type="button" data-p="1">Сегодня</button><button type="button" data-p="7">7 дней</button><button type="button" data-p="30">30 дней</button></div>
             <a class="btn mobonly" href="#ana"><i data-ic="pie"></i>Анализ</a>
+            <a class="btn mobonly" href="#team" id="d-team" data-goteam="today"><i data-ic="users"></i>Сотрудники</a>
             <a class="btn primary" href="#sale"><i data-ic="plus"></i>Новая продажа</a>
           </div>
         </div>
@@ -643,10 +680,27 @@ a.kpi:hover{border-color:var(--acc-line)}
       </section>
 
       <section id="v-team" hidden>
-        <div class="phead"><div><h1 id="t-h">Команда и проценты</h1><p class="sub" id="t-sub"></p></div>
-          <div class="phead-r"><div class="seg" id="t-mon" role="group" aria-label="Месяц"><button type="button" data-p="0">Этот месяц</button><button type="button" data-p="-1">Прошлый месяц</button></div><a class="btn" id="t-audit" href="#audit"><i data-ic="history"></i>Журнал изменений</a><button class="btn primary" id="t-new" type="button"><i data-ic="plus"></i>Сотрудник</button></div></div>
-        <div class="kpis" id="t-kpis"></div>
-        <div class="mcards" id="t-cards"></div>
+        <div class="phead"><div><h1 id="t-h">Сотрудники</h1><p class="sub" id="t-sub"></p></div>
+          <div class="phead-r"><div class="seg" id="t-mon" role="group" aria-label="Месяц"></div><button class="btn" id="t-qr" type="button"><i data-ic="qr"></i>QR для отметки</button><button class="btn" id="t-abs" type="button"><i data-ic="plus"></i>Отсутствие</button><a class="btn" id="t-audit" href="#audit"><i data-ic="history"></i>Журнал</a><button class="btn primary" id="t-new" type="button"><i data-ic="plus"></i>Сотрудник</button></div></div>
+        <div class="seg tabs" id="t-tab" role="group" aria-label="Раздел"><button type="button" data-v="today">Сегодня<em class="cnt" id="nb-tday" hidden></em></button><button type="button" data-v="grid">График</button><button type="button" data-v="sheet">Табель</button><button type="button" data-v="pay">Проценты</button></div>
+        <div id="t-today">
+          <div class="kpis" id="td-kpis"></div>
+          <div class="card" id="td-todo-card" style="margin-bottom:14px"><div class="card-h"><h2>Нужно решить</h2><span class="hint">заявки, пропуски без причины, забытые уходы</span></div><div class="att" id="td-todo"></div></div>
+          <div class="card"><div class="card-h"><h2>Кто сегодня на работе</h2><span class="hint">нажмите на сотрудника — откроется его месяц</span></div><div class="att" id="td-list"></div></div>
+        </div>
+        <div id="t-grid" hidden><div class="card"><div class="card-h"><h2 id="gr-h">График</h2><span class="hint">нажмите на клетку — смена, отметки и причина отсутствия за день</span></div>
+          <div class="scroll"><table class="agrid" id="gr-tbl"></table></div>
+          <div class="alegend"><span><i class="gc ok">8,5</i>отработано часов</span><span><i class="gc lt">8</i>опоздание или ранний уход</span><span><i class="gc bad">?</i>нет отметок и причины</span><span><i class="gc abs">ОТ</i>отпуск, больничный, отгул…</span><span><i class="gc bad">ПР</i>прогул, неявка</span><span><i class="gc pl">9–18</i>смена по графику</span><span><i class="gc off">·</i>выходной</span><span><i class="gc ov pl">9–18</i>замена в графике</span><span><i class="gc rq pl">9–18</i>заявка ждёт решения</span></div></div></div>
+        <div id="t-sheet" hidden><div class="card"><div class="card-h"><h2 id="sh-h">Табель</h2><button class="btn sm" id="sh-copy" type="button"><i data-ic="copy"></i>Скопировать для Excel</button></div>
+          <div class="scroll"><table class="tbl" id="sh-tbl"></table></div><div class="alegend" id="sh-leg"></div>
+          <p class="hint" style="margin-top:10px">Часы — по отметкам, минус обед (лист «Настройки», «Обед, мин»), если день длиннее 5 часов. Опоздание — приход позже начала смены больше чем на допуск («Допуск опоздания, мин»). Если уход не отмечен, часы считаются до конца смены. В копии для Excel — табель по дням: Я и часы, В — выходной, коды отсутствий.</p></div></div>
+        <div id="t-me" hidden>
+          <div class="card" id="me-today" style="margin-bottom:14px"></div>
+          <div class="kpis" id="me-kpis"></div>
+          <div class="g2"><div class="card"><div class="card-h"><h2>Мой график</h2><span class="hint">часы, смены и отсутствия по дням</span></div><div id="me-cal"></div></div>
+            <div class="card"><div class="card-h"><h2>Отсутствия и заявки</h2><button class="btn sm primary" id="me-req" type="button"><i data-ic="plus"></i>Попросить</button></div><div class="hist" id="me-abs"></div></div></div>
+        </div>
+        <div id="t-pay" hidden><div class="kpis" id="t-kpis"></div><div class="mcards" id="t-cards"></div></div>
       </section>
 
       <section id="v-debts" hidden>
@@ -788,6 +842,13 @@ a.kpi:hover{border-color:var(--acc-line)}
 <dialog class="drawer" id="drawer"><div id="dw"></div></dialog>
 <div id="printdoc"></div>
 <dialog class="modal" id="cfm"><div class="pane"><h2 id="cfm-t"></h2><p class="hint" id="cfm-m"></p><div class="btnrow"><button class="btn" id="cfm-no" type="button">Нет</button><button class="btn primary" id="cfm-yes" type="button">Да</button></div></div></dialog>
+<dialog class="modal" id="attdlg" aria-label="Отметка прихода и ухода"><div class="attm">
+  <div id="am-form"><h2>Отметка прихода и ухода</h2><p class="sub" id="am-sub" style="margin:0"></p><div class="am-clock" id="am-clock"></div><p class="hint" id="am-last" style="margin:0"></p>
+    <div class="btnrow"><button class="btn xl" type="button" data-am="Приход">Приход</button><button class="btn xl" type="button" data-am="Уход">Уход</button></div>
+    <p class="hint" id="am-geo" style="margin:0"></p><p class="err" id="am-err" role="alert"></p><button class="btn ghost" type="button" data-close>Не сейчас</button></div>
+  <div id="am-done" hidden><span class="am-ok"><i data-ic="check"></i></span><h2 id="am-dh"></h2><p class="sub" id="am-ds" style="margin:0"></p><button class="btn primary xl" type="button" data-close>Готово</button></div>
+</div></dialog>
+<div id="kiosk" hidden><div class="ks"><div id="ks-co"></div><div id="ks-city"></div><div id="ks-qr"></div><div class="ksbar"><i id="ks-bar"></i></div><div id="ks-clock"></div><p>Отсканируйте код камерой телефона, чтобы отметить приход или уход.<br>Код меняется каждые 30 секунд.</p></div></div>
 <div id="toast" hidden role="status"><span id="t-msg"></span><button class="btn sm" id="t-act" type="button" hidden></button></div>
 <datalist id="clients"></datalist><datalist id="catlist"></datalist><datalist id="suppliers"></datalist>
 
@@ -868,6 +929,29 @@ function buildDigest(D, now) {
     var wk = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7), due = F.pay.list.filter(function (o) { return o.due <= wk; }), ov = due.filter(function (o) { return o.over; });
     var sm = function (a) { return a.reduce(function (t, o) { return t + (+o.e.sum || 0); }, 0); };
     if (due.length) L.push('Оплатить за неделю: ' + due.length + ' на ' + fm(sm(due)) + (ov.length ? ', просрочено: <b>' + ov.length + '</b> на ' + fm(sm(ov)) : ''));
+  }
+  if (typeof attStats === 'function' && (D.team || []).some(function (m) { var g = attGraph(m.graph); return g && g !== 'Без графика'; })) {
+    var dd = function (s) { var x = attDate(s); return x.getDate() + ' ' + MON[x.getMonth()]; };
+    var AS = attStats(D, attYmd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7)), attYmd(now), now), yl = [], yo = [], ta = [], mi = [], pl = 0, came = 0;
+    AS.forEach(function (o) {
+      var n = o.days.length, r = o.days[n - 2], t = o.days[n - 1];
+      if (r.plan && !r.abs) { pl++; if (r.st === 'work') came++; }
+      if (r.late) yl.push(e(o.m.name) + ' +' + r.late + ' мин');
+      if (r.noOut) yo.push(e(o.m.name));
+      if (t.abs) ta.push(e(o.m.name) + ' — ' + t.abs.type.toLowerCase() + (t.abs.to > t.ds ? ' до ' + dd(t.abs.to) : ''));
+      var ms = o.days.slice(0, n - 1).filter(function (x) { return x.st === 'miss'; });
+      if (ms.length) mi.push(e(o.m.name) + ' (' + ms.map(function (x) { return dd(x.ds); }).join(', ') + ')');
+    });
+    var pend = (D.absences || []).filter(function (x) { return x.status === 'Заявка'; }).length;
+    if (pl || ta.length || pend || mi.length) {
+      L.push('', '<b>Сотрудники</b>');
+      if (pl) L.push('Вчера по графику: ' + pl + ', вышли: ' + came);
+      if (yl.length) L.push('Опоздали: ' + yl.join(', '));
+      if (yo.length) L.push('Не отметили уход: ' + yo.join(', '));
+      if (mi.length) L.push('<b>Не вышли, причина не указана:</b> ' + mi.join('; '));
+      if (ta.length) L.push('Сегодня отсутствуют: ' + ta.join('; '));
+      if (pend) L.push('Заявки на отсутствие ждут решения: ' + pend);
+    }
   }
   if (!A.length) L.push('', 'Вчера продаж не было.');
   return L.join('\n');
@@ -1593,6 +1677,234 @@ function demoFinance(sales, moves, returns, debts, TEAM, now, rnd) {
   TEAM.forEach(function (t, i) { if (t[2] === 'Менеджер' && (i === 1 || i === 2)) plans.push({ month: key, name: t[0], plan: Math.round(t[4] * 1.2 / 50000) * 50000 }); });
   return { expenses: X, plans: plans, settings: { 'Деньги на начало': S['Деньги на начало'], 'Дата начала учёта денег': S['Дата начала учёта денег'], 'Неснижаемый остаток': '500000', 'Отсрочка поставщику, дней': '14', 'Статьи расходов': FIN_CATS.join(', ') } };
 }
+/* ---------- сотрудники: график, отметки прихода и ухода, отсутствия ----------
+ * Один и тот же расчёт для экрана, таблицы и утренней сводки.
+ * D.team[i]: graph ('Пн–Пт' | 'Пн–Сб' | 'Ежедневно' | 'N/M' | 'Без графика'), shift ('09:00-18:00'), cycle (первый рабочий день цикла N/M).
+ * D.shifts: {date, name, shift ('09:00-18:00' | 'Выходной'), note} — замена графика на один день.
+ * D.marks: {id, time, name, kind ('Приход' | 'Уход'), day (рабочий день), point, how ('QR' | 'Экран' | 'Вручную'), dist, note, user}.
+ * D.absences: {id, name, type, from, to, status ('Согласовано' | 'Заявка' | 'Отклонено'), note, user, at, by}.
+ */
+var ATT_TYPES = ['Отпуск', 'Больничный', 'Отгул', 'Отпуск без сохранения зарплаты', 'Неявка без предупреждения', 'Прогул', 'Выходной по графику', 'Другое'];
+var ATT_CODE = { 'Отпуск': 'ОТ', 'Больничный': 'Б', 'Отгул': 'ОГ', 'Отпуск без сохранения зарплаты': 'ДО', 'Неявка без предупреждения': 'НН', 'Прогул': 'ПР', 'Выходной по графику': 'В', 'Другое': 'ДР' };
+/* нарушения: считаются отдельно от уважительных отсутствий */
+var ATT_BAD = { 'Неявка без предупреждения': 1, 'Прогул': 1 };
+/* что сотрудник может попросить сам; остальное ставит владелец */
+var ATT_ASK = ['Отпуск', 'Больничный', 'Отгул', 'Отпуск без сохранения зарплаты', 'Другое'];
+var ATT_GRAPHS = ['Пн–Пт', 'Пн–Сб', 'Ежедневно', '2/2', '3/3', '1/3', 'Без графика'];
+
+function attTypes(S) {
+  var L = String(S && S['Типы отсутствий'] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  ATT_TYPES.forEach(function (t) { if (L.indexOf(t) < 0) L.push(t); });
+  return L;
+}
+function attCode(t) { return ATT_CODE[t] || String(t || '?').slice(0, 2).toUpperCase(); }
+function attOpts(S) {
+  var n = function (k, d) { var v = S && S[k]; return v === undefined || v === '' || isNaN(+v) ? d : +v; };
+  return { grace: n('Допуск опоздания, мин', 5), lunch: n('Обед, мин', 60), radius: n('Радиус точки, м', 150) };
+}
+/* «09:00-18:00» → минуты от начала дня; ночная смена «20:00-08:00» → конец на следующие сутки */
+function attShift(s) {
+  var m = /^\s*(\d{1,2})[:.](\d\d)\s*[-–—]\s*(\d{1,2})[:.](\d\d)\s*$/.exec(String(s || ''));
+  if (!m || +m[1] > 23 || +m[3] > 24 || +m[2] > 59 || +m[4] > 59) return null;
+  var a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
+  if (b <= a) b += 1440;
+  return { a: a, b: b };
+}
+function attHM(v) { v = Math.floor(v + 1e-6); var d = Math.floor(v / 1440); v -= d * 1440; return ('0' + Math.floor(v / 60)).slice(-2) + ':' + ('0' + v % 60).slice(-2); }
+function attShiftText(s) { return attHM(s.a) + '–' + attHM(s.b); }
+function attYmd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function attDate(ds) { var a = String(ds).slice(0, 10).split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+function attGraph(g) { return String(g || '').trim().replace('Пн-Пт', 'Пн–Пт').replace('Пн-Сб', 'Пн–Сб'); }
+/* минуты от полуночи рабочего дня ds до момента time ('yyyy-MM-ddTHH:mm[:ss]') */
+function attMin(ds, time) {
+  var p = String(time).split('T'), a = p[0].split('-'), b = (p[1] || '0:0').split(':');
+  var t = new Date(+a[0], +a[1] - 1, +a[2], +b[0] || 0, +b[1] || 0, +b[2] || 0);
+  return Math.round((t - attDate(ds)) / 6e4 * 10) / 10;
+}
+
+/* индексы по имени и дню: замены графика, отсутствия, отметки */
+function attIndex(D) {
+  var I = { sh: {}, ab: {}, mk: {} };
+  (D.shifts || []).forEach(function (s) { I.sh[s.name + '|' + s.date] = s; });
+  (D.absences || []).forEach(function (x) { if (x.status !== 'Отклонено') (I.ab[x.name] || (I.ab[x.name] = [])).push(x); });
+  (D.marks || []).forEach(function (k) { (I.mk[k.name + '|' + k.day] || (I.mk[k.name + '|' + k.day] = [])).push(k); });
+  Object.keys(I.mk).forEach(function (k) { I.mk[k].sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }); });
+  return I;
+}
+
+/* смена на день: {a, b} — рабочий день, {off: 1} — выходной, null — сотрудник работает без графика */
+function attPlan(I, m, ds) {
+  var o = I.sh[m.name + '|' + ds];
+  if (o) {
+    if (o.shift === 'Выходной') return { off: 1, ov: o };
+    var so = attShift(o.shift);
+    if (so) return { a: so.a, b: so.b, ov: o };
+  }
+  var g = attGraph(m.graph);
+  if (!g || g === 'Без графика') return null;
+  var s = attShift(m.shift) || { a: 540, b: 1080 }, d = attDate(ds), wd = d.getDay(), work;
+  if (g === 'Пн–Пт') work = wd >= 1 && wd <= 5;
+  else if (g === 'Пн–Сб') work = wd >= 1;
+  else if (g === 'Ежедневно') work = true;
+  else {
+    var c = /^(\d)\/(\d)$/.exec(g);
+    if (!c) return null;
+    var n = +c[1], k = +c[2], diff = Math.round((d - attDate(m.cycle || ds)) / 864e5), p = ((diff % (n + k)) + n + k) % (n + k);
+    work = p < n;
+  }
+  return work ? { a: s.a, b: s.b } : { off: 1 };
+}
+
+/**
+ * День сотрудника. st: 'work' — были отметки; 'abs' — согласованное отсутствие; 'off' — выходной;
+ * 'miss' — рабочий день прошёл без отметок и без причины; 'late' — смена идёт, а прихода нет;
+ * 'wait' — смена вот-вот начнётся или ещё в пределах допуска; 'plan' — будущий рабочий день; 'none' — без графика.
+ */
+function attDay(I, O, m, ds, now) {
+  var P = attPlan(I, m, ds), marks = I.mk[m.name + '|' + ds] || [], today = attYmd(now), nowMin = attMin(ds, attYmd(now) + 'T' + now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds());
+  var r = { ds: ds, name: m.name, plan: P && !P.off ? P : null, off: !!(P && P.off), ov: P && P.ov || null, abs: null, req: null, marks: marks,
+    inT: null, outT: null, late: 0, early: 0, work: 0, pmin: 0, open: false, noOut: false, far: false, st: '' };
+  (I.ab[m.name] || []).forEach(function (x) { if (x.from <= ds && x.to >= ds) { if (x.status === 'Заявка') r.req = x; else r.abs = x; } });
+  var start = null;
+  marks.forEach(function (k) {
+    var t = attMin(ds, k.time);
+    if (k.dist !== '' && k.dist != null && +k.dist > O.radius) r.far = true;
+    if (k.kind === 'Приход') { if (r.inT == null) r.inT = t; if (start == null) start = t; }
+    else { if (r.outT == null || t > r.outT) r.outT = t; if (start != null) { r.work += Math.max(0, t - start); start = null; } }
+  });
+  if (start != null) {
+    /* смена открыта, если приход был не больше 20 часов назад (ночные смены тоже) */
+    if (nowMin >= start - 5 && nowMin - start < 1200) { r.open = true; r.work += Math.max(0, nowMin - start); }
+    else { r.noOut = true; if (r.plan && r.plan.b > start) r.work += r.plan.b - start; }
+  }
+  if (r.outT != null && r.inT != null && r.outT < r.inT && !r.open) r.outT = null;
+  if (r.work > 300) r.work -= O.lunch;
+  if (r.plan) { var pl = r.plan.b - r.plan.a; r.pmin = pl > 300 ? pl - O.lunch : pl; }
+  if (r.plan && r.inT != null && r.inT > r.plan.a + O.grace) r.late = Math.round(r.inT - r.plan.a);
+  if (r.plan && r.outT != null && !r.open && !r.noOut && r.outT < r.plan.b - O.grace) r.early = Math.round(r.plan.b - r.outT);
+  if (r.abs) r.st = 'abs';
+  else if (marks.length) r.st = 'work';
+  else if (r.off) r.st = 'off';
+  else if (!P) r.st = 'none';
+  else if (ds > today) r.st = 'plan';
+  else if (ds < today) r.st = 'miss';
+  else r.st = nowMin < r.plan.a ? 'plan' : nowMin <= r.plan.a + O.grace ? 'wait' : nowMin < r.plan.b ? 'late' : 'miss';
+  return r;
+}
+
+/**
+ * Итоги по сотрудникам за дни [from, to] (строки 'yyyy-MM-dd'). Только те, у кого есть график или отметки.
+ * sum: планДней, отработано дней, часы по плану и по факту (минуты), опоздания и ранние уходы (раз и минуты),
+ * дни без отметки, отсутствия по типам (дни), уходы без отметки, отметки вне точки.
+ */
+function attStats(D, from, to, now, only) {
+  var I = attIndex(D), O = attOpts(D.settings), out = [], days = [];
+  for (var d = attDate(from), e = attDate(to); d <= e; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) days.push(attYmd(d));
+  (D.team || []).forEach(function (m) {
+    if (only && m.name !== only) return;
+    var tracked = attGraph(m.graph) && attGraph(m.graph) !== 'Без графика';
+    var L = days.map(function (ds) { return attDay(I, O, m, ds, now); });
+    if (!tracked && !L.some(function (r) { return r.marks.length || r.abs || r.ov; })) return;
+    if (m.active === false && !L.some(function (r) { return r.marks.length; })) return;
+    var s = { pd: 0, wd: 0, pmin: 0, wmin: 0, late: 0, lateMin: 0, early: 0, earlyMin: 0, miss: 0, noOut: 0, far: 0, abs: {}, absDays: 0, bad: 0 };
+    L.forEach(function (r) {
+      var past = r.ds <= attYmd(now);
+      if (r.plan && !r.abs && past) { s.pd++; s.pmin += r.pmin; }
+      if (r.st === 'work') { s.wd++; s.wmin += r.work; }
+      if (r.late) { s.late++; s.lateMin += r.late; }
+      if (r.early) { s.early++; s.earlyMin += r.early; }
+      if (r.st === 'miss') s.miss++;
+      if (r.noOut) s.noOut++;
+      if (r.far) s.far++;
+      if (r.abs && (r.plan || r.abs.type === 'Выходной по графику') && past) { s.abs[r.abs.type] = (s.abs[r.abs.type] || 0) + 1; s.absDays++; if (ATT_BAD[r.abs.type]) s.bad++; }
+    });
+    out.push({ m: m, days: L, sum: s });
+  });
+  return out;
+}
+
+/* ---------- демо: графики, отметки и отсутствия примерной компании ---------- */
+function demoStaff(TEAM, now, rnd) {
+  var ds = function (d) { return attYmd(d); }, add = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+  var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), wd = function (d, k) { while (d.getDay() !== k) d = add(d, -1); return d; };
+  var nextWd = function (d, k) { d = add(d, 1); while (d.getDay() !== k) d = add(d, 1); return d; };
+  var lastWork = function (k) { var d = add(t0, -1); while (d.getDay() === 0 || d.getDay() === 6) d = add(d, -1); return d; };
+  var G = {
+    'Владелец': ['Без графика', '', ''],
+    'Айгерим Касымова': ['Пн–Пт', '09:00-18:00', '', 0.03, 1],
+    'Данияр Сейткали': ['Пн–Пт', '09:00-18:00', '', 0.08, 1],
+    'Мария Ким': ['2/2', '10:00-22:00', ds(t0), 0.06, 1],
+    'Ержан Мусин': ['Пн–Пт', '09:00-18:00', '', 0.38, 1],
+    'Олжас Нурланов': ['Пн–Сб', '10:00-19:00', '', 0.1, 1],
+    'Асель Нурова': ['Пн–Сб', '08:00-17:00', '', 0.04, 1]
+  };
+  var team = TEAM.map(function (t) { var g = G[t[0]] || ['Пн–Пт', '09:00-18:00', '']; return { name: t[0], role: t[2], city: t[3], graph: g[0], shift: g[1], cycle: g[2], lp: g[3] || 0 }; });
+  var abs = [], shifts = [], marks = [], seq = 0, aid = 0, st = function (d, h) { return ds(d) + 'T' + ('0' + h).slice(-2) + ':00'; };
+  var A = function (name, type, a, b, status, note, by, at) { abs.push({ id: 'О-' + (1001 + aid++), name: name, type: type, from: ds(a), to: ds(b), status: status, note: note || '', user: by || 'Владелец', at: at || st(add(a, -7), 10), by: status === 'Заявка' ? '' : 'Владелец' }); };
+  var vac = wd(add(t0, -44), 1);
+  A('Данияр Сейткали', 'Отпуск', vac, add(vac, 13), 'Согласовано', 'Ежегодный отпуск', 'Данияр Сейткали', st(add(vac, -20), 11));
+  var sick = add(t0, -20);
+  A('Мария Ким', 'Больничный', sick, add(sick, 2), 'Согласовано', 'Лист нетрудоспособности', 'Мария Ким', st(sick, 8));
+  var pr = wd(add(t0, -12), 3);
+  A('Олжас Нурланов', 'Прогул', pr, pr, 'Согласовано', 'Не вышел, на звонки не отвечал', 'Владелец', st(add(pr, 1), 10));
+  var nn = wd(add(t0, -30), 2);
+  A('Ержан Мусин', 'Неявка без предупреждения', nn, nn, 'Согласовано', 'Сообщил в обед: проблемы с машиной', 'Владелец', st(nn, 15));
+  var og = wd(add(t0, -26), 5);
+  A('Айгерим Касымова', 'Отгул', og, og, 'Согласовано', 'За работу на выставке', 'Айгерим Касымова', st(add(og, -6), 12));
+  var fv = nextWd(add(t0, 13), 1);
+  A('Асель Нурова', 'Отпуск', fv, add(fv, 11), 'Согласовано', 'Ежегодный отпуск', 'Асель Нурова', st(add(t0, -9), 16));
+  var rq = nextWd(t0, 5);
+  A('Айгерим Касымова', 'Отгул', rq, rq, 'Заявка', 'Семейные обстоятельства', 'Айгерим Касымова', st(add(t0, -1), 18));
+  /* замены графика: выставка в субботу, перенос выходного */
+  var sat = wd(add(t0, -8), 6), dOff = wd(add(t0, -5), 2);
+  shifts.push({ date: ds(sat), name: 'Айгерим Касымова', shift: '10:00-15:00', note: 'Выставка «Дом и интерьер»', user: 'Владелец' });
+  shifts.push({ date: ds(dOff), name: 'Олжас Нурланов', shift: 'Выходной', note: 'Перенос за работу в праздник', user: 'Владелец' });
+  /* пропуск без причины в последний рабочий день — владельцу нужно решить, что это было */
+  var miss = { 'Ержан Мусин': ds(lastWork()) };
+  /* забыл отметить уход */
+  var noOut = { 'Олжас Нурланов': ds(wd(add(t0, -1), 6)) }, farDay = ds(wd(add(t0, -3), 4));
+  var I = attIndex({ shifts: shifts, absences: abs, marks: [] }), from = add(t0, -75);
+  var pk = function (h, m, s) { return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2); };
+  var tm = function (d, min) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, Math.round(min), Math.floor(rnd() * 60)); return { s: ds(x) + 'T' + pk(x.getHours(), x.getMinutes(), x.getSeconds()), d: x }; };
+  team.forEach(function (m) {
+    if (m.graph === 'Без графика') return;
+    for (var d = from; d <= t0; d = add(d, 1)) {
+      var day = ds(d), P = attPlan(I, m, day);
+      if (!P || P.off || miss[m.name] === day) continue;
+      if ((I.ab[m.name] || []).some(function (x) { return x.status !== 'Заявка' && x.from <= day && x.to >= day; })) continue;
+      if (m.name === 'Ержан Мусин' && day === ds(t0)) continue; /* сегодня ещё не пришёл */
+      var late = rnd() < m.lp, inn = P.a + (late ? 6 + rnd() * 24 : -16 + rnd() * 19), early = rnd() < 0.06, out = P.b + (early ? -25 - rnd() * 40 : rnd() * 28);
+      var how = m.city === 'Алматы' && rnd() < 0.5 ? 'Экран' : 'QR', dist = Math.round(4 + rnd() * 70);
+      var a = tm(d, inn), b = tm(d, out);
+      if (a.d > now) continue;
+      marks.push({ id: 'Т' + (10001 + seq++), time: a.s, name: m.name, kind: 'Приход', day: day, point: m.city, how: how, dist: m.name === 'Ержан Мусин' && day === farDay ? 2350 : dist, note: '', user: m.name });
+      if (b.d > now || noOut[m.name] === day) continue;
+      marks.push({ id: 'Т' + (10001 + seq++), time: b.s, name: m.name, kind: 'Уход', day: day, point: m.city, how: how, dist: Math.round(4 + rnd() * 70), note: '', user: m.name });
+    }
+  });
+  /* одна правка вручную: владелец добавил забытый уход */
+  var fx = marks.filter(function (k) { return k.name === 'Асель Нурова' && k.kind === 'Уход'; });
+  if (fx.length > 3) { var k = fx[fx.length - 4]; k.how = 'Вручную'; k.dist = ''; k.note = 'Забыла отметить уход, подтвердил по камере'; k.user = 'Владелец'; }
+  marks.sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+  return {
+    team: team.map(function (m) { return { name: m.name, graph: m.graph, shift: m.shift, cycle: m.cycle }; }), marks: marks, shifts: shifts, absences: abs,
+    settings: { 'Точка: Алматы': '43.238949, 76.945465', 'Точка: Астана': '51.128207, 71.430411', 'Точка: Шымкент': '42.315514, 69.586907', 'Точка: Караганда': '49.806406, 73.085485' }
+  };
+}
+/* расстояние от точки (настройка «Точка: Город» = «широта, долгота») до телефона, за вычетом точности GPS; '' — не с чем сравнить */
+function attDist(coords, geo) {
+  var c = String(coords || '').split(',').map(function (s) { return parseFloat(s); });
+  if (c.length !== 2 || isNaN(c[0]) || isNaN(c[1]) || !geo || isNaN(parseFloat(geo.lat)) || isNaN(parseFloat(geo.lon))) return '';
+  var r = Math.PI / 180, la = parseFloat(geo.lat), lo = parseFloat(geo.lon), dLa = (la - c[0]) * r, dLo = (lo - c[1]) * r;
+  var h = Math.pow(Math.sin(dLa / 2), 2) + Math.cos(c[0] * r) * Math.cos(la * r) * Math.pow(Math.sin(dLo / 2), 2);
+  return Math.max(0, Math.round(2 * 6371000 * Math.asin(Math.sqrt(h)) - Math.min(Math.max(+geo.acc || 0, 0), 1000)));
+}
+/* точки отметки: города из «Настроек» и города сотрудников */
+function attCities(D) {
+  var L = String(D.settings && D.settings['Города'] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  (D.team || []).forEach(function (m) { if (m.city && L.indexOf(m.city) < 0) L.push(m.city); });
+  return L;
+}
 /*SHARED-END*/
 </script>
 <script>
@@ -1658,7 +1970,7 @@ const newId=d=>`${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d
 const isOwner=()=>D.me&&D.me.role==='owner';
 const isKeeper=()=>D.me&&D.me.role==='stock';
 const canStock=()=>isOwner()||isKeeper();
-const ROLEV={owner:['sale','dash','log','ana','fin','team','debts','clients','stock','audit'],manager:['sale','dash','log','ana','team','debts','clients'],stock:['stock']};
+const ROLEV={owner:['sale','dash','log','ana','fin','team','debts','clients','stock','audit'],manager:['sale','dash','log','ana','team','debts','clients'],stock:['stock','team']};
 const OPEN=REQ_OPEN;
 const free=p=>p?(+p.stock||0)-(+p.res||0):0;
 const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -1685,13 +1997,16 @@ function seed(){
  const G=demoSales(PR,TEAM,CL,now,r);
  const products=PR.map(([sku,name,cat,price,cost,stock,min])=>({sku,name,cat,price,cost,stock,min}));
  const team=TEAM.map(([name,pin,role,city,plan,p1,p2,base])=>({name,pin,role,city,plan,p1,p2,base,active:true}));
- const W=demoExtras(products,G.sales,team,CL,now,r,G.invoices),F=demoFinance(G.sales,W.moves,W.returns,G.debts,TEAM,now,r);
+ const W=demoExtras(products,G.sales,team,CL,now,r,G.invoices),F=demoFinance(G.sales,W.moves,W.returns,G.debts,TEAM,now,r),ST=demoStaff(TEAM,now,r);
+ for(const t of team){const g=ST.team.find(x=>x.name===t.name)||{};Object.assign(t,{graph:g.graph||'Без графика',shift:g.shift||'',cycle:g.cycle||''})}
  return {products,sales:G.sales,debts:G.debts,team,requests:W.requests,moves:W.moves,audit:W.audit,clients:W.clients,returns:W.returns,claims:W.claims,invoices:G.invoices,expenses:F.expenses,plans:F.plans,
+  marks:ST.marks,shifts:ST.shifts,absences:ST.absences,
   settings:{'Название':'ТОО «Дом и уют»','Валюта':'₸','Срок долга, дней':'14','Города':'Алматы, Астана, Шымкент, Караганда','Час сводки':'9',
-   'Категория A от':'80','Категория B от':'60','Скидка A, %':'5','Скидка B, %':'2','Скидка C, %':'0','Порог претензий, %':'10',...DEMO_REQ,...F.settings}};
+   'Категория A от':'80','Категория B от':'60','Скидка A, %':'5','Скидка B, %':'2','Скидка C, %':'0','Порог претензий, %':'10',...DEMO_REQ,...F.settings,
+   'Допуск опоздания, мин':'5','Обед, мин':'60','Радиус точки, м':'150','Отметка только с экрана':'Нет','Типы отсутствий':ATT_TYPES.join(', '),'Адрес экрана для телефонов':'',...ST.settings}};
 }
-const DK='uchetka-demo-v7';let db=null;
-const dbl=()=>{if(!db){db=store.get(DK,null);if(!db||!db.team||!db.requests||!db.clients||!db.invoices||!db.expenses)db=seed()}};
+const DK='uchetka-demo-v8';let db=null;
+const dbl=()=>{if(!db){db=store.get(DK,null);if(!db||!db.team||!db.requests||!db.clients||!db.invoices||!db.expenses||!db.marks)db=seed()}};
 const dbs=()=>store.set(DK,db);
 const stampS=d=>stamp(d)+':'+pad(d.getSeconds());
 const dueDM=s=>String(s).slice(8,10)+'.'+String(s).slice(5,7);
@@ -1733,8 +2048,8 @@ function dView(u){const V=cl(db);V.team=V.team.map(({pin,...t})=>t);V.settings.h
  const res=dRes();V.products.forEach(p=>{p.res=res[p.sku]||0});V.audit=u.role==='owner'?V.audit.slice(-600):[];
  if(u.role==='manager'){V.sales=V.sales.filter(s=>s.manager===u.name);V.invoices=V.invoices.filter(x=>x.manager===u.name);const mine=new Set(V.sales.map(s=>s.id));V.debts=V.debts.filter(e=>e.manager===u.name||mine.has(e.check));V.requests=V.requests.filter(q=>q.manager===u.name);V.returns=V.returns.filter(r=>r.manager===u.name);V.moves=[];V.team=V.team.filter(t=>t.name===u.name);V.expenses=[];V.plans=V.plans.filter(p=>p.name===u.name)}
  else if(u.role==='stock'){V.sales=[];V.debts=[];V.invoices=[];V.expenses=[];V.plans=[];V.returns=[];V.claims=[];V.clients=[];V.ratings={};V.products.forEach(p=>{delete p.price;delete p.cost});V.moves.forEach(m=>{delete m.price});V.team=V.team.filter(t=>t.name===u.name||t.role==='Кладовщик')}
- if(u.role!=='owner'){delete V.settings['Деньги на начало'];delete V.settings['Неснижаемый остаток']}
- V.me=u;return V}
+ if(u.role!=='owner'){delete V.settings['Деньги на начало'];delete V.settings['Неснижаемый остаток'];const own=x=>x.name===u.name;V.marks=(V.marks||[]).filter(own);V.shifts=(V.shifts||[]).filter(own);V.absences=(V.absences||[]).filter(own)}
+ delete V.attSecret;V.me=u;return V}
 /* расходы: проверка и запись строки так же, как в Code.gs */
 const FIN_PAYS=['Безнал','Kaspi перевод','Наличные','Карта'];
 function dExp(x){const cats=finCats(db.settings);if(!cats.includes(x.cat))throw Error('Неизвестная статья: '+x.cat);const sum=Math.round((+x.sum||0)*100)/100;if(!(sum>0))throw Error('Сумма должна быть больше нуля');
@@ -1744,6 +2059,14 @@ function dExp(x){const cats=finCats(db.settings);if(!cats.includes(x.cat))throw 
 const dExpTxt=e=>`${money(e.sum)}, ${e.status==='Оплачен'?'оплачен'+(e.pay?', '+e.pay:''):'к оплате до '+dueDM(e.due)}${e.rep?', каждый месяц':''}${e.doc?', '+e.doc:''}`;
 const dExpId=()=>'Р-'+(db.expenses.reduce((m,e)=>Math.max(m,+String(e.id).replace(/\D/g,'')||0),10000)+1);
 const diffs=(F,a,b)=>{const x=[],y=[];for(const [l,k] of F){if(String(a[k])!==String(b[k])){x.push(l+': '+a[k]);y.push(l+': '+b[k])}}return [x.join('; '),y.join('; ')]};
+/* QR-коды отметки в демо: секрет хранится в этом браузере, проверка — как в Code.gs */
+const dSec=()=>{if(!db.attSecret){const a=new Uint8Array(24);crypto.getRandomValues(a);db.attSecret=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');dbs()}return db.attSecret};
+async function dAttCheck(at){at=String(at||'').trim();const sec=dSec(),pts=attCities(db);
+ if(/^[A-Za-z0-9_-]{12}$/.test(at)){for(const c of pts)if((await hmacB64(sec,'p:'+encodeURIComponent(c))).slice(0,12)===at){if(String(db.settings['Отметка только с экрана']||'').trim()==='Да')throw Error('Отметка — только по коду на экране у входа.');return {city:c,how:'QR'}}
+  throw Error('QR-код не подходит: его заменили или он от другой компании. Отсканируйте код на точке.')}
+ const m=/^(\d{6,})\.([A-Za-z0-9_-]{10})$/.exec(at);if(m){const w=+m[1];if(Math.abs(Math.floor(Date.now()/30000)-w)>2)throw Error('Код на экране уже сменился. Отсканируйте его ещё раз.');
+  for(const c of pts){const pk=(await hmacB64(sec,'p:'+encodeURIComponent(c))).slice(0,12);if((await hmacB64(pk,String(w))).slice(0,10)===m[2])return {city:c,how:'Экран'}}throw Error('QR-код не подходит. Отсканируйте код на экране у входа.')}
+ throw Error('Это не QR-код отметки')}
 const demoApi={
  getTeamNames:async()=>{dbl();return db.team.filter(t=>t.active!==false).map(t=>t.name)},
  login:async a=>{let u;try{u=dAuth(a)}catch(e){if(a&&a.name&&db){dLog({name:String(a.name),roleName:''},'Неудачный вход','Вход в систему','','Неверный PIN');dbs()}throw e}
@@ -1861,8 +2184,10 @@ const demoApi={
   const i=db.team.findIndex(t=>t.name===name);if(i>=0&&isNew)throw Error(`Сотрудник «${name}» уже есть`);
   const pin=String(m.pin||'').trim()||(i>=0?db.team[i].pin:'');if(!/^\d{4,8}$/.test(pin))throw Error('PIN — от 4 до 8 цифр');
   const role=RL[m.role]?m.role:'Менеджер';if(name===u.name&&role!=='Владелец')throw Error('Нельзя снять роль владельца с себя');
-  const row={name,pin,role,city:m.city,plan:+m.plan||0,p1:+m.p1||0,p2:+m.p2||0,base:m.base==='Прибыль'?'Прибыль':'Выручка',active:m.active!==false};
-  if(i>=0){const was=db.team[i];let [b,c]=diffs([['Роль','role'],['Город','city'],['План','plan'],['% до плана','p1'],['% сверх плана','p2'],['База','base'],['Доступ','active']],was,row);
+  const g=attGraph(m.graph);if(g&&!ATT_GRAPHS.includes(g)&&!/^\d\/\d$/.test(g))throw Error('Неизвестный график: '+g);let shift='',cycle='';
+  if(g&&g!=='Без графика'){const so=attShift(m.shift||'09:00-18:00');if(!so)throw Error('Смена — в виде 09:00-18:00');shift=attHM(so.a)+'-'+attHM(so.b);if(/^\d\/\d$/.test(g))cycle=/^\d{4}-\d\d-\d\d$/.test(m.cycle||'')?m.cycle:todayStr()}
+  const row={name,pin,role,city:m.city,plan:+m.plan||0,p1:+m.p1||0,p2:+m.p2||0,base:m.base==='Прибыль'?'Прибыль':'Выручка',active:m.active!==false,graph:g||'Без графика',shift,cycle};
+  if(i>=0){const was=Object.assign({graph:'Без графика',shift:'',cycle:''},db.team[i]);let [b,c]=diffs([['Роль','role'],['Город','city'],['План','plan'],['% до плана','p1'],['% сверх плана','p2'],['База','base'],['Доступ','active'],['График','graph'],['Смена','shift'],['Цикл с','cycle']],was,row);
    if(was.pin!==pin){b=(b?b+'; ':'')+'PIN';c=(c?c+'; ':'')+'PIN изменён'}db.team[i]=row;if(b)dLog(u,'Сотрудник изменён',name,b,c)}
   else{db.team.push(row);dLog(u,'Новый сотрудник',name,'',role+', '+(m.city||'—'))}
   dbs();return dView(u)},
@@ -1883,6 +2208,42 @@ const demoApi={
   if(!(+plan>=0))throw Error('План — число от нуля');if(i>=0)db.plans[i].plan=+plan;else db.plans.push({month,name,plan:+plan});
   dLog(u,'План на месяц',name+' · '+M,was,money(+plan));dbs();return dView(u)},
  sendDigest:async a=>{dOwner(a);return {text:buildDigest(db,new Date()),sent:false,reason:'В демо сообщение не отправляется — в рабочей версии оно приходит в Telegram владельцу.'}},
+ attPoints:async a=>{dOwner(a);const sec=dSec();return {points:await Promise.all(attCities(db).map(async c=>({city:c,key:(await hmacB64(sec,'p:'+encodeURIComponent(c))).slice(0,12),coords:db.settings['Точка: '+c]||''}))),only:db.settings['Отметка только с экрана']==='Да'}},
+ attMark:async(a,at,geo,kind)=>{const u=dAuth(a),p=await dAttCheck(at),now=new Date(),t=stampS(now),today=t.slice(0,10);
+  const mine=db.marks.filter(k=>k.name===u.name).sort((x,y)=>x.time<y.time?-1:1),last=mine[mine.length-1],ago=last?attMin(today,t)-attMin(today,last.time):1e9,open=last&&last.kind==='Приход'&&ago<1200;
+  const k=kind==='Приход'||kind==='Уход'?kind:open?'Уход':'Приход';if(last&&last.kind===k&&ago<3)return {id:last.id,kind:k,dup:true,data:dView(u)};
+  const pt=db.settings['Точка: '+p.city],dist=attDist(pt,geo),id='Т'+t.replace(/\D/g,'').slice(2)+Math.floor(Math.random()*90+10);
+  db.marks.push({id,time:t,name:u.name,kind:k,day:k==='Уход'&&open?last.day:today,point:p.city,how:p.how,dist,note:pt&&dist===''?'телефон не передал место':'',user:u.name});dbs();return {id,kind:k,data:dView(u)}},
+ attFix:async(a,x)=>{const u=dOwner(a),note=String(x&&x.note||'').trim();if(!note)throw Error('Укажите причину правки');
+  if(x.del){const i=db.marks.findIndex(k=>k.id===x.del);if(i<0)throw Error('Отметка не найдена');const k=db.marks[i];db.marks.splice(i,1);dLog(u,'Отметка удалена',k.name,`${k.kind} ${dueDM(k.time)}.${k.time.slice(0,4)} ${k.time.slice(11,16)}, ${k.how}`,note);dbs();return dView(u)}
+  const m=db.team.find(t=>t.name===String(x.name||'').trim());if(!m)throw Error('Сотрудник не найден');const k=x.kind==='Уход'?'Уход':'Приход';
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(String(x.time||'')))throw Error('Укажите дату и время');const t=x.time+':00';if(t>stampS(new Date(Date.now()+5*6e4)))throw Error('Это время ещё не наступило');
+  let day=/^\d{4}-\d\d-\d\d$/.test(x.day||'')?x.day:t.slice(0,10);
+  if(!x.day&&k==='Уход'){const prev=db.marks.filter(z=>z.name===m.name&&z.time<t).sort((p,q)=>p.time<q.time?-1:1).pop();if(prev&&prev.kind==='Приход'&&attMin(day,t)-attMin(day,prev.time)<1200)day=prev.day}
+  db.marks.push({id:'Т'+stampS(new Date()).replace(/\D/g,'').slice(2)+Math.floor(Math.random()*90+10),time:t,name:m.name,kind:k,day,point:m.city,how:'Вручную',dist:'',note,user:u.name});
+  dLog(u,'Отметка вручную',m.name,'',`${k} ${dueDM(t)} ${t.slice(11,16)}, ${note}`);dbs();return dView(u)},
+ saveShift:async(a,name,ds,shift,note)=>{const u=dOwner(a);name=String(name||'').trim();if(!db.team.some(t=>t.name===name))throw Error('Сотрудник не найден');if(!/^\d{4}-\d\d-\d\d$/.test(String(ds||'')))throw Error('Укажите дату');
+  shift=String(shift||'').trim();note=String(note||'').trim();let val='';if(shift==='Выходной')val='Выходной';else if(shift){const so=attShift(shift);if(!so)throw Error('Смена — в виде 09:00-18:00');val=attHM(so.a)+'-'+attHM(so.b)}
+  const i=db.shifts.findIndex(x=>x.date===ds&&x.name===name),was=i>=0?db.shifts[i].shift:'';
+  if(!val){if(i>=0)db.shifts.splice(i,1)}else{const row={date:ds,name,shift:val,note,user:u.name};if(i>=0)db.shifts[i]=row;else db.shifts.push(row)}
+  if(was!==val)dLog(u,'График изменён',`${name} · ${dueDM(ds)}.${ds.slice(0,4)}`,was||'по графику',(val||'по графику')+(note?', '+note:''));dbs();return dView(u)},
+ saveAbsence:async(a,x)=>{const u=dAuth(a),own=u.role==='owner',name=own?String(x&&x.name||'').trim():u.name;if(!db.team.some(t=>t.name===name))throw Error('Сотрудник не найден');
+  if(!(own?attTypes(db.settings):ATT_ASK).includes(x.type))throw Error(own?'Неизвестный тип отсутствия':'Этот тип отсутствия ставит владелец');
+  const re=/^\d{4}-\d\d-\d\d$/;if(!re.test(x.from||'')||!re.test(x.to||''))throw Error('Укажите даты');if(x.to<x.from)throw Error('Дата «по» раньше даты «с»');if((attDate(x.to)-attDate(x.from))/864e5>366)throw Error('Не больше года за раз');
+  const ex=x.id?db.absences.find(z=>z.id===x.id):null;if(x.id&&!ex)throw Error('Запись не найдена');if(ex&&!own)throw Error('Изменить заявку может только владелец. Отзовите её и подайте новую.');
+  const sp=z=>z.from===z.to?dueDM(z.from):dueDM(z.from)+'–'+dueDM(z.to),cl=db.absences.find(z=>z.name===name&&z.status!=='Отклонено'&&(!ex||z.id!==ex.id)&&z.from<=x.to&&z.to>=x.from);
+  if(cl)throw Error('Пересекается: '+cl.type.toLowerCase()+' '+sp(cl));const note=String(x.note||'').trim();
+  if(ex){const was=ex.type+' '+sp(ex)+', '+ex.status;Object.assign(ex,{name,type:x.type,from:x.from,to:x.to,note,status:ex.status==='Заявка'?'Согласовано':ex.status,by:u.name});dLog(u,'Отсутствие изменено',name,was,ex.type+' '+sp(ex)+', '+ex.status+(note?', '+note:''))}
+  else{const id='О-'+(db.absences.reduce((m,z)=>Math.max(m,+String(z.id).replace(/\D/g,'')||0),1000)+1);db.absences.push({id,name,type:x.type,from:x.from,to:x.to,status:own?'Согласовано':'Заявка',note,user:u.name,at:stamp(new Date()),by:own?u.name:''});dLog(u,own?'Отсутствие':'Заявка на отсутствие',name,'',x.type+' '+sp(x)+(note?', '+note:''))}
+  dbs();return dView(u)},
+ decideAbsence:async(a,id,ok,note)=>{const u=dOwner(a),x=db.absences.find(z=>z.id===id);if(!x)throw Error('Заявка не найдена');if(x.status!=='Заявка')throw Error('По этой заявке уже решили');
+  x.status=ok?'Согласовано':'Отклонено';note=String(note||'').trim();x.by=u.name+(note?': '+note:'');dLog(u,ok?'Заявка согласована':'Заявка отклонена',x.name,x.type+', заявка',x.status+(note?', '+note:''));dbs();return dView(u)},
+ deleteAbsence:async(a,id)=>{const u=dAuth(a),own=u.role==='owner',i=db.absences.findIndex(z=>z.id===id);if(i<0)throw Error('Запись не найдена');const x=db.absences[i];
+  if(!own&&(x.name!==u.name||x.status!=='Заявка'))throw Error('Отозвать можно только свою заявку, пока по ней не решили');db.absences.splice(i,1);dLog(u,own?'Отсутствие удалено':'Заявка отозвана',x.name,x.type+', '+x.status,'');dbs();return dView(u)},
+ attSetPoint:async(a,city,lat,lon)=>{const u=dOwner(a);if(!attCities(db).includes(city))throw Error('Нет такой точки: '+city);let val='';
+  if(lat!==''&&lat!=null){const la=+lat,lo=+lon;if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180)throw Error('Неверные координаты');val=la.toFixed(6)+', '+lo.toFixed(6)}
+  const was=db.settings['Точка: '+city]||'';db.settings['Точка: '+city]=val;dLog(u,'Точка отметки',city,was,val||'место не задано');dbs();return dView(u)},
+ attReset:async a=>{const u=dOwner(a);delete db.attSecret;dSec();dLog(u,'QR-коды отметки заменены','Все точки','','старые коды не действуют');dbs();return demoApi.attPoints(a)},
  reset:async a=>{db=seed();dbs();return dView(dAuth(a))}
 };
 
@@ -1893,7 +2254,9 @@ const gcall=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler
 const rcall=async(fn,...a)=>{let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})})}catch(e){throw Error('Нет связи с таблицей. Проверьте интернет.')}
  const j=await r.json().catch(()=>null);if(!j)throw Error('Таблица ответила с ошибкой ('+r.status+')');if(!j.ok)throw Error(j.error||'Ошибка');return j.data};
 const call=inGas?gcall:rcall;
-const gasApi={saveExpense:(a,x)=>call('saveExpense',a,x),payExpense:(a,i,p)=>call('payExpense',a,i,p),deleteExpense:(a,i)=>call('deleteExpense',a,i),savePlan:(a,n,m,v)=>call('savePlan',a,n,m,v),getTeamNames:()=>call('getTeamNames'),login:a=>call('login',a),getData:a=>call('getData',a),setRequestStatus:(a,i,s)=>call('setRequestStatus',a,i,s),addReceipt:(a,r)=>call('addReceipt',a,r),saveInventory:(a,v)=>call('saveInventory',a,v),saveClient:(a,c,n)=>call('saveClient',a,c,n),addReturn:(a,r)=>call('addReturn',a,r),saveClaim:(a,c)=>call('saveClaim',a,c),addSale:(a,s)=>call('addSale',a,s),addInvoice:(a,v)=>call('addInvoice',a,v),payInvoice:(a,i,p)=>call('payInvoice',a,i,p),cancelInvoice:(a,i,w)=>call('cancelInvoice',a,i,w),addDebt:(a,e)=>call('addDebt',a,e),deleteSale:(a,i)=>call('deleteSale',a,i),saveProduct:(a,p,n)=>call('saveProduct',a,p,n),saveMember:(a,m,n)=>call('saveMember',a,m,n),sendDigest:a=>call('sendDigest',a)};
+const gasApi={saveExpense:(a,x)=>call('saveExpense',a,x),payExpense:(a,i,p)=>call('payExpense',a,i,p),deleteExpense:(a,i)=>call('deleteExpense',a,i),savePlan:(a,n,m,v)=>call('savePlan',a,n,m,v),getTeamNames:()=>call('getTeamNames'),login:a=>call('login',a),getData:a=>call('getData',a),setRequestStatus:(a,i,s)=>call('setRequestStatus',a,i,s),addReceipt:(a,r)=>call('addReceipt',a,r),saveInventory:(a,v)=>call('saveInventory',a,v),saveClient:(a,c,n)=>call('saveClient',a,c,n),addReturn:(a,r)=>call('addReturn',a,r),saveClaim:(a,c)=>call('saveClaim',a,c),addSale:(a,s)=>call('addSale',a,s),addInvoice:(a,v)=>call('addInvoice',a,v),payInvoice:(a,i,p)=>call('payInvoice',a,i,p),cancelInvoice:(a,i,w)=>call('cancelInvoice',a,i,w),addDebt:(a,e)=>call('addDebt',a,e),deleteSale:(a,i)=>call('deleteSale',a,i),saveProduct:(a,p,n)=>call('saveProduct',a,p,n),saveMember:(a,m,n)=>call('saveMember',a,m,n),sendDigest:a=>call('sendDigest',a),
+ attMark:(a,t,g,k)=>call('attMark',a,t,g,k),attFix:(a,x)=>call('attFix',a,x),saveShift:(a,n,d,v,o)=>call('saveShift',a,n,d,v,o),saveAbsence:(a,x)=>call('saveAbsence',a,x),decideAbsence:(a,i,k,o)=>call('decideAbsence',a,i,k,o),
+ deleteAbsence:(a,i)=>call('deleteAbsence',a,i),attPoints:a=>call('attPoints',a),attSetPoint:(a,c,la,lo)=>call('attSetPoint',a,c,la,lo),attReset:a=>call('attReset',a)};
 const api=isGas?gasApi:demoApi;
 let AUTH=store.get('u-auth',null);
 
@@ -2115,6 +2478,10 @@ function renderDash(){
  if(ivo.length)att.unshift(`<div><span class="ic warn">${ic('file')}</span><span class="tx"><b>${ivo.length} ${plural(ivo.length,'счёт не оплачен','счёта не оплачены','счетов не оплачены')} в срок</b><small>на ${esc(money(ivo.reduce((t,x)=>t+x.sum,0)))} · ${esc(ivo[0].client)}, срок был ${esc(dueTxt(ivo[0].valid))}</small></span><a class="btn sm" href="#log" data-goinv>К счетам</a></div>`);
  const td=todayStr(),late=[...RQ.values()].filter(q=>OPEN[q.status]&&q.due<td).sort((a,b)=>a.due<b.due?-1:1);
  if(late.length)att.unshift(`<div><span class="ic bad">${ic('truck')}</span><span class="tx"><b>${late.length} ${plural(late.length,'заявка просрочена','заявки просрочены','заявок просрочено')}</b><small>самая ранняя — отгрузить до ${esc(dueTxt(late[0].due))}, ${esc(late[0].client||'Розница')}</small></span>${own?`<a class="btn sm" href="#stock" data-goreq>К заявкам</a>`:''}</div>`);
+ if(own){const T=attTodo(),ms=T.filter(x=>x.k==='miss'),rq=T.filter(x=>x.k==='req'),lt=attTodayList().filter(x=>x.r.st==='late');
+  if(ms.length)att.unshift(`<div><span class="ic bad">${ic('users')}</span><span class="tx"><b>${ms.length} ${plural(ms.length,'пропуск','пропуска','пропусков')} без причины</b><small>${esc(ms[ms.length-1].m.name)}, ${esc(dueTxt(ms[ms.length-1].r.ds))} — смена ${esc(attShiftText(ms[ms.length-1].r.plan))}, отметок нет</small></span><button class="btn sm" type="button" data-day="${esc(ms[ms.length-1].m.name)}|${ms[ms.length-1].r.ds}">Указать причину</button></div>`);
+  if(rq.length)att.unshift(`<div><span class="ic warn">${ic('clock')}</span><span class="tx"><b>${rq.length} ${plural(rq.length,'заявка на отсутствие ждёт','заявки на отсутствие ждут','заявок на отсутствие ждут')} решения</b><small>${esc(rq[0].x.name)}: ${esc(rq[0].x.type.toLowerCase())}, ${esc(absSpan(rq[0].x))}</small></span><button class="btn sm" type="button" data-absid="${esc(rq[0].x.id)}">Решить</button></div>`);
+  if(lt.length)att.unshift(`<div><span class="ic bad">${ic('clock')}</span><span class="tx"><b>Ещё нет на смене: ${lt.length} ${plural(lt.length,'сотрудник','сотрудника','сотрудников')}</b><small>${esc(lt.map(x=>x.m.name+' — с '+hm(x.r.plan.a)).join(', '))}</small></span><a class="btn sm" href="#team" data-goteam="today">Сотрудники</a></div>`)}
  if(own&&FS){const ov=FS.pay.list.filter(o=>o.over),g=fcWin(30).gap;
   if(ov.length)att.unshift(`<div><span class="ic bad">${ic('coins')}</span><span class="tx"><b>${ov.length} ${plural(ov.length,'счёт поставщика просрочен','счёта поставщиков просрочены','счетов поставщиков просрочено')}</b><small>на ${esc(money(ov.reduce((t,o)=>t+(+o.e.sum||0),0)))} · ${esc(ov[0].e.who||ov[0].e.cat)}, срок был ${esc(dm(ov[0].due))}</small></span><a class="btn sm" href="#fin" data-gofin="debt">Оплатить</a></div>`);
   if(g)att.unshift(`<div><span class="ic ${g.kind==='neg'?'bad':'warn'}">${ic('coins')}</span><span class="tx"><b>${g.kind==='neg'?'Риск кассового разрыва':'Деньги опустятся ниже неснижаемого остатка'}</b><small>${esc(gapText(g))}</small></span><a class="btn sm" href="#fin" data-gofin="cash">Прогноз</a></div>`)}
@@ -2602,9 +2969,8 @@ function keeperStats(name,a,b){const ids=new Map();
  for(const q of RQ.values())if(q.status==='Отгружена'&&q.shipper===name&&q.client){const d=parse(q.shipped);if(d>=a&&d<b)ids.set(q.id,d-parse(q.date))}
  const t=[...ids.values()],docs=new Set(D.moves.filter(m=>m.type==='Приход'&&m.user===name&&parse(m.date)>=a&&parse(m.date)<b).map(m=>m.doc));
  return {n:ids.size,avg:t.length?t.reduce((x,y)=>x+y,0)/t.length:0,rc:docs.size}}
-function renderTeam(){const own=isOwner();pressed($('#t-mon'),tMon);$('#t-new').hidden=!own;$('#t-audit').hidden=!own;$('#t-h').textContent=own?'Команда и проценты':'Мой процент';
+function renderPay(){const own=isOwner(),AS=new Map(attMonth(tMon).map(o=>[o.m.name,o]));
  const st=monthStats(tMon),RO={'Менеджер':0,'Кладовщик':1,'Владелец':2},L=st.list.filter(s=>own||s.m.name===D.me.name).sort((a,b)=>(RO[a.m.role]||0)-(RO[b.m.role]||0)||b.rev-a.rev);
- const mon=MONF[st.a.getMonth()];$('#t-sub').textContent=`${mon[0].toUpperCase()+mon.slice(1)} ${st.a.getFullYear()} · процент считается автоматически по каждой продаже`;
  const mg=L.filter(s=>s.m.role==='Менеджер'),rev=mg.reduce((a,s)=>a+s.rev,0),com=mg.reduce((a,s)=>a+s.com,0),best=mg.slice().sort((a,b)=>b.rev-a.rev)[0];
  const withPlan=mg.filter(s=>s.m.plan),pp=withPlan.length?withPlan.reduce((a,s)=>a+s.pct,0)/withPlan.length:null;
  $('#t-kpis').hidden=!own;
@@ -2614,13 +2980,13 @@ function renderTeam(){const own=isOwner();pressed($('#t-mon'),tMon);$('#t-new').
   const head=`<div class="hd"><span class="ava">${esc(ini(m.name))}</span><span class="tx"><b>${esc(m.name)}${m.role==='Владелец'?' <span class="bdg acc">владелец</span>':kp?' <span class="bdg nt">склад</span>':''}${m.active===false?' <span class="bdg nt">отключён</span>':''}</b><small>${ic('pin','s')}${esc(m.city||'—')}${kp?'':` · ${s.cnt} ${plural(s.cnt,'чек','чека','чеков')}`}</small></span>${own?`<button class="btn ghost sm" type="button" data-mem="${esc(m.name)}">Изменить</button>`:''}</div>`;
   if(kp){const k=keeperStats(m.name,st.a,st.b);
    return `<div class="mcard${m.active===false?' off':''}">${head}<div><span class="mute" style="font-size:13px">Отгружено заявок</span><div class="big">${num(k.n)}</div></div>
-   <div class="pay"><span>От заявки до отгрузки<small>в среднем за месяц · приходов принято: ${num(k.rc)}</small></span><b>${k.n?esc(dur(k.avg)):'—'}</b></div></div>`}
+   <div class="pay"><span>От заявки до отгрузки<small>в среднем за месяц · приходов принято: ${num(k.rc)}</small></span><b>${k.n?esc(dur(k.avg)):'—'}</b></div>${discLine(AS.get(m.name))}</div>`}
   return `<div class="mcard${m.active===false?' off':''}">${head}
   <div><span class="mute" style="font-size:13px">Выручка${m.base==='Прибыль'?` · прибыль ${esc(money(s.profit))}`:''}</span><div class="big">${esc(money(s.rev))}</div></div>
   ${m.role!=='Владелец'?`${m.plan?`<div class="pbar"><i class="${pct>=1?'over':''}" style="width:${w.toFixed(1)}%"></i></div><div class="pl"><span>${Math.round(pct*100)}% плана${m.base==='Прибыль'?' по прибыли':''}</span><span>${esc(money(s.base))} из ${esc(money(m.plan))}</span></div>`:'<p class="hint">План не задан</p>'}
-  <div class="pay"><span>К выплате<small>${esc(rule(m))}</small></span><b>${esc(money(s.com))}</b></div>`:''}</div>`}).join('')||'<p class="empty">Сотрудников пока нет.</p>';
+  <div class="pay"><span>К выплате<small>${esc(rule(m))}</small></span><b>${esc(money(s.com))}</b></div>${discLine(AS.get(m.name))}`:''}</div>`}).join('')||'<p class="empty">Сотрудников пока нет.</p>';
 }
-function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.name===name):null;
+function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.name===name):null,gr=m?attGraph(m.graph)||'Без графика':'Пн–Пт',sh=m?shiftOf(m):{a:540,b:1080};
  const cs=cities();if(m&&m.city&&!cs.includes(m.city))cs.push(m.city);
  const f=(id,label,val,attr='')=>`<label class="field">${label}<input id="${id}" value="${esc(val)}" autocomplete="off" ${attr}></label>`;
  $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div><h2>${esc(m?m.name:'Новый сотрудник')}</h2><p class="sub" style="margin:0">${m?'Имя менять нельзя: по нему записаны продажи':'Войдёт по имени и PIN'}</p></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
@@ -2628,6 +2994,9 @@ function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.nam
   ${f('m-name','Имя',m?m.name:'',m?'readonly':'')}
   <div class="two-f">${f('m-pin','PIN, 4–8 цифр','','inputmode="numeric" maxlength="8" placeholder="'+(m?'пусто — не менять':'например 2580')+'"')}<label class="field">Роль<select id="m-role">${opts(['Менеджер','Кладовщик','Владелец'],m?m.role:'Менеджер')}</select></label></div>
   <label class="field">Город<select id="m-city">${opts(cs,m?m.city:cs[0])}</select></label>
+  <div class="two-f"><label class="field">График<select id="m-graph">${opts([...new Set([...ATT_GRAPHS,gr])],gr)}</select></label><label class="field" id="m-cyw"${/^\d\/\d$/.test(gr)?'':' hidden'}>Первый рабочий день цикла<input type="date" id="m-cycle" value="${esc(m&&m.cycle||todayStr())}"></label></div>
+  <div class="two-f" id="m-shw"${gr==='Без графика'?' hidden':''}><label class="field">Начало смены<input type="time" id="m-sa" value="${hm(sh.a)}"></label><label class="field">Конец смены<input type="time" id="m-sb" value="${hm(sh.b%1440)}"></label></div>
+  <p class="hint">По графику считаются опоздания и часы. «2/2» — два дня работы, два выходных, считая от первого рабочего дня. «Без графика» — отметки пишутся, но опоздания не считаются.</p>
   <div class="two-f">${f('m-plan','План в месяц, '+esc(cur()),m?m.plan:0,'type="number" min="0" step="1000" inputmode="numeric"')}<label class="field">Процент считается от<select id="m-base">${opts(['Выручка','Прибыль'],m?m.base:'Выручка')}</select></label></div>
   <div class="two-f">${f('m-p1','% до плана',m?m.p1:3,'type="number" min="0" step="0.1" inputmode="decimal"')}${f('m-p2','% сверх плана',m?m.p2:5,'type="number" min="0" step="0.1" inputmode="decimal"')}</div>
   <p class="hint">Пример: план 1 000 000, 3% до плана и 5% сверх. При продажах на 1 200 000 к выплате 30 000 + 10 000 = 40 000. Без плана процент берётся от всей суммы.</p>
@@ -2636,10 +3005,290 @@ function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.nam
  </div><div class="dw-f"><button class="btn" type="button" data-close>Отмена</button><button class="btn primary" type="submit">Сохранить</button></div></form>`;
  $('#drawer').dataset.mem=m?m.name:'';showDw();if(!m)$('#m-name').focus()}
 async function saveMember(e){e.preventDefault();const editing=$('#drawer').dataset.mem,v=k=>$('#m-'+k).value.trim();
- const m={name:v('name'),pin:v('pin'),role:v('role'),city:v('city'),plan:+v('plan')||0,p1:+v('p1')||0,p2:+v('p2')||0,base:v('base'),active:$('#m-active').checked};
+ const m={name:v('name'),pin:v('pin'),role:v('role'),city:v('city'),plan:+v('plan')||0,p1:+v('p1')||0,p2:+v('p2')||0,base:v('base'),active:$('#m-active').checked,graph:v('graph'),shift:v('sa')&&v('sb')?v('sa')+'-'+v('sb'):'',cycle:v('cycle')};
  if(!m.name)return $('#m-err').textContent='Укажите имя';if(!editing&&!/^\d{4,8}$/.test(m.pin))return $('#m-err').textContent='PIN — от 4 до 8 цифр';
  if(m.pin&&!/^\d{4,8}$/.test(m.pin))return $('#m-err').textContent='PIN — от 4 до 8 цифр';
  const ok=await run(async()=>{setData(await api.saveMember(AUTH,m,!editing))},'Сотрудник сохранён');if(ok)$('#drawer').close()}
+
+/* ---------- QR-код: свой кодировщик без внешних сервисов (байтовый режим, коррекция M, версии 1–10) ---------- */
+const QR=(()=>{
+ const ECC=[0,10,16,26,18,24,16,18,22,22,26],NB=[0,1,1,1,2,2,4,4,4,5,5];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x}return z};
+ const div=d=>{const r=Array(d-1).fill(0);r.push(1);let root=1;for(let i=0;i<d;i++){for(let j=0;j<r.length;j++){r[j]=mul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=mul(root,2)}return r};
+ const rem=(data,dv)=>{const r=dv.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);dv.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+ const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ return (text,force)=>{
+  const bytes=[...new TextEncoder().encode(text)];let v=1;
+  for(;v<=10;v++)if(4+(v<10?8:16)+bytes.length*8<=(Math.floor(raw(v)/8)-ECC[v]*NB[v])*8)break;
+  if(v>10)throw Error('Слишком длинный текст для QR-кода');
+  const nd=Math.floor(raw(v)/8)-ECC[v]*NB[v],bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push((x>>>i)&1)};
+  put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));put(0,Math.min(4,nd*8-bits.length));while(bits.length%8)bits.push(0);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+  for(let p=0xec;data.length<nd;p^=0xec^0x11)data.push(p);
+  const nb=NB[v],el=ECC[v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),dv=div(el),B=[],cw=[];
+  for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rem(d,dv);if(i<ns)d.push(0);B.push(d.concat(e))}
+  for(let i=0;i<B[0].length;i++)B.forEach((b,j)=>{if(i!==sl-el||j>=ns)cw.push(b[i])});
+  const N=v*4+17,M=[...Array(N)].map(()=>Array(N).fill(false)),F=[...Array(N)].map(()=>Array(N).fill(false)),set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+  for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const fin=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<N&&yy>=0&&yy<N)set(xx,yy,d!==2&&d!==4)}};
+  fin(3,3);fin(N-4,3);fin(3,N-4);
+  if(v>1){const na=Math.floor(v/7)+2,st=Math.floor((v*8+na*3+5)/(na*4-4))*2,P=[6];for(let p=N-7;P.length<na;p-=st)P.splice(1,0,p);
+   P.forEach((a,i)=>P.forEach((b,j)=>{if(!(i===0&&j===0||i===0&&j===na-1||i===na-1&&j===0))for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}))}
+  const fmt=mask=>{let r=mask;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((mask<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+   for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+   for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,true)};
+  fmt(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const b=(v<<12)|r;for(let i=0;i<18;i++){const d=((b>>>i)&1)===1,a=N-11+i%3,c=Math.floor(i/3);set(a,c,d);set(c,a,d)}}
+  let i=0;for(let right=N-1;right>=1;right-=2){if(right===6)right=5;for(let vt=0;vt<N;vt++)for(let j=0;j<2;j++){const x=right-j,y=((right+1)&2)===0?N-1-vt:vt;if(!F[y][x]&&i<cw.length*8){M[y][x]=((cw[i>>>3]>>>(7-(i&7)))&1)===1;i++}}}
+  const apply=k=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MK[k](x,y))M[y][x]=!M[y][x]};
+  const pen=()=>{let p=0,dark=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(M[y][x])dark++;if(x<N-1&&y<N-1){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}}
+   for(let k=0;k<2;k++)for(let a=0;a<N;a++){let run=1;for(let b=1;b<=N;b++){if(b<N&&(k?M[b][a]===M[b-1][a]:M[a][b]===M[a][b-1]))run++;else{if(run>=5)p+=run-2;run=1}}}
+   return p+Math.floor(Math.abs(dark*20-N*N*10)/(N*N))*10};
+  let best=force??0,bp=Infinity;if(force==null)for(let k=0;k<8;k++){apply(k);fmt(k);const p=pen();if(p<bp){bp=p;best=k}apply(k)}
+  apply(best);fmt(best);return M}
+})();
+const qrSvg=(t,cls='')=>{const M=QR(t),N=M.length,q=4;let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+q} ${y+q}h1v1h-1z`;
+ return `<svg class="qr ${cls}" viewBox="0 0 ${N+2*q} ${N+2*q}" shape-rendering="crispEdges" role="img" aria-label="QR-код"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`};
+/* ---------- сотрудники: сегодня, график, табель, отметка по QR ---------- */
+let tTab=store.get('u-ttab','today');
+const hm=v=>attHM(v);
+const hrs=m=>nf.format(Math.round((+m||0)/6)/10)+' ч';
+const mins=v=>{v=Math.round(+v||0);return v<60?v+' мин':Math.floor(v/60)+' ч'+(v%60?' '+v%60+' мин':'')};
+const tracked=m=>{const g=attGraph(m&&m.graph);return !!g&&g!=='Без графика'};
+const shiftOf=m=>attShift(m.shift)||{a:540,b:1080};
+const graphText=m=>tracked(m)?`${attGraph(m.graph)} · ${attShiftText(shiftOf(m))}`:'без графика';
+const WDF=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const dsDate=ds=>{const [y,m,d]=String(ds).split('-').map(Number);return new Date(y,m-1,d)};
+const dayLong=ds=>{const d=dsDate(ds);return `${WD[d.getDay()]}, ${d.getDate()} ${MONG[d.getMonth()]}`};
+const attO=()=>attOpts(D.settings);
+const myDay=ds=>{const me=D.team.find(t=>t.name===D.me.name)||{name:D.me.name};return attDay(attIndex(D),attO(),me,ds||todayStr(),new Date())};
+function attMonth(off,only){const {a,b}=monRange(off);return attStats(D,dstr(a),dstr(addD(b,-1)),new Date(),only)}
+function attTodayList(){const t=todayStr();return attStats(D,t,t,new Date()).map(o=>({m:o.m,r:o.days[0]}))}
+function dayText(r){const p=r.plan;
+ if(r.st==='abs')return [r.abs.type+(r.abs.to>r.ds?' до '+dueTxt(r.abs.to):''),ATT_BAD[r.abs.type]?'bad':'acc'];
+ if(r.st==='work'){if(r.open)return [`на месте с ${hm(r.inT)}`+(r.late?` · опоздание ${mins(r.late)}`:''),r.late?'warn':'ok'];
+  return [`${r.inT!=null?hm(r.inT):'—'}–${r.outT!=null?hm(r.outT):'?'} · ${hrs(r.work)}${r.late?` · опоздание ${mins(r.late)}`:''}${r.early?` · уход раньше на ${mins(r.early)}`:''}${r.noOut?' · уход не отмечен':''}`,r.late||r.early||r.noOut?'warn':'ok']}
+ if(r.st==='off')return ['выходной','nt'];
+ if(r.st==='miss')return [r.req?`нет отметок · заявка: ${r.req.type.toLowerCase()}`:'пропуск: причина не указана','bad'];
+ if(r.st==='late')return [`ещё нет · смена с ${hm(p.a)}`,'bad'];
+ if(r.st==='wait')return [`смена с ${hm(p.a)} · ждём отметку`,'nt'];
+ if(r.st==='plan')return [`смена ${attShiftText(p)}`,'nt'];
+ return ['без графика','nt']}
+/* что владельцу нужно решить: заявки, пропуски без причины за 30 дней, забытые уходы за неделю */
+function attTodo(){const t0=day0(new Date()),wk=dstr(addD(t0,-7)),out=[];
+ for(const x of (D.absences||[]).filter(x=>x.status==='Заявка').sort((a,b)=>a.from<b.from?-1:1))out.push({k:'req',x});
+ for(const o of attStats(D,dstr(addD(t0,-30)),todayStr(),new Date()))for(const r of o.days){if(r.st==='miss')out.push({k:'miss',m:o.m,r});else if(r.noOut&&r.ds>=wk)out.push({k:'noout',m:o.m,r})}
+ return out}
+const absSpan=x=>x.from===x.to?dueTxt(x.from):`${dueTxt(x.from)} – ${dueTxt(x.to)}`;
+const absDays=x=>Math.round((dsDate(x.to)-dsDate(x.from))/864e5)+1;
+const ABST={'Заявка':'warn','Согласовано':'ok','Отклонено':'bad'};
+function todoRow(t){
+ if(t.k==='req'){const x=t.x;return `<div><span class="ic warn">${ic('clock')}</span><span class="tx"><b>${esc(x.name)} просит: ${esc(x.type.toLowerCase())}</b><small>${esc(absSpan(x))}${absDays(x)>1?` · ${absDays(x)} ${plural(absDays(x),'день','дня','дней')}`:''}${x.note?' · «'+esc(x.note)+'»':''}</small></span><button class="btn sm" type="button" data-absno="${esc(x.id)}">Отклонить</button><button class="btn sm primary" type="button" data-absok="${esc(x.id)}">Согласовать</button></div>`}
+ const r=t.r;if(t.k==='miss')return `<div><span class="ic bad">${ic('users')}</span><span class="tx"><b>${esc(t.m.name)}: пропуск ${esc(dueTxt(r.ds))}</b><small>смена ${esc(attShiftText(r.plan))}, отметок нет${r.req?' · есть заявка: '+esc(r.req.type.toLowerCase()):''}</small></span><button class="btn sm" type="button" data-day="${esc(t.m.name)}|${r.ds}">Указать причину</button></div>`;
+ return `<div><span class="ic warn">${ic('clock')}</span><span class="tx"><b>${esc(t.m.name)}: нет отметки ухода ${esc(dueTxt(r.ds))}</b><small>приход в ${esc(hm(r.inT))}; часы посчитаны до конца смены</small></span><button class="btn sm" type="button" data-day="${esc(t.m.name)}|${r.ds}">Поправить</button></div>`}
+
+function renderTeam(){const own=isOwner(),me=D.team.find(t=>t.name===D.me.name);
+ if(!own)tTab='me';else if(tTab==='me')tTab='today';
+ $('#t-tab').hidden=!own;pressed($('#t-tab'),tTab);for(const t of ['today','grid','sheet','pay','me'])$('#t-'+t).hidden=t!==tTab;
+ if(!own&&D.me.role==='manager')$('#t-pay').hidden=false;
+ for(const id of ['#t-new','#t-audit','#t-qr','#t-abs'])$(id).hidden=!own;
+ const seg=$('#t-mon'),opt=tTab==='grid'||tTab==='me'?[[0,'Этот месяц'],[-1,'Прошлый'],[1,'Следующий']]:[[0,'Этот месяц'],[-1,'Прошлый месяц']];
+ if(!opt.some(o=>o[0]===tMon))tMon=0;seg.hidden=tTab==='today';seg.innerHTML=opt.map(([p,l])=>`<button type="button" data-p="${p}">${l}</button>`).join('');pressed(seg,tMon);
+ const {a}=monRange(tMon),mon=MONF[a.getMonth()],mn=mon[0].toUpperCase()+mon.slice(1)+' '+a.getFullYear();
+ $('#t-h').textContent=own?'Сотрудники':D.me.role==='manager'?'Моё: смены и процент':'Мои смены';
+ const td=todayStr(),nb=$('#nb-tday'),todo=own?attTodo():[];nb.hidden=!todo.length;nb.textContent=todo.length;
+ $('#t-sub').textContent=own?(tTab==='today'?`${dayLong(td)[0].toUpperCase()+dayLong(td).slice(1)} · отметки по QR-коду, опоздания и отсутствия`:tTab==='pay'?`${mn} · процент считается автоматически по каждой продаже`:`${mn} · по графику, отметкам и отсутствиям`):`${mn} · ${me?graphText(me):''}`;
+ if(tTab==='today')renderToday();else if(tTab==='grid')renderGrid();else if(tTab==='sheet')renderSheet();else if(tTab==='me')renderMe();
+ if(tTab==='pay'||!own)renderPay()}
+
+function renderToday(){const L=attTodayList().filter(x=>x.r.st!=='none'||x.r.marks.length),O={late:0,miss:1,work:2,wait:3,plan:4,abs:5,off:6,none:7};
+ L.sort((a,b)=>(O[a.r.st]-O[b.r.st])||a.m.name.localeCompare(b.m.name,'ru'));
+ const pl=L.filter(x=>x.r.plan&&!x.r.abs),here=pl.filter(x=>x.r.st==='work'),lt=L.filter(x=>x.r.late||x.r.st==='late'),ab=L.filter(x=>x.r.st==='abs');
+ const M=attMonth(0),ml=M.reduce((t,o)=>t+o.sum.late,0),mm=M.reduce((t,o)=>t+o.sum.lateMin,0),mi=M.reduce((t,o)=>t+o.sum.miss+o.sum.bad,0);
+ $('#td-kpis').innerHTML=kpiH([['На работе',`${here.length} из ${pl.length}`,pl.length?(()=>{const n=pl.filter(x=>x.r.st==='plan').length;return n?`по графику сегодня · ещё ${n} на смену позже`:'по графику сегодня'})():'сегодня по графику никого'],
+  ['Опоздания сегодня',num(lt.length),lt.length?lt.map(x=>x.m.name.split(' ')[0]).join(', '):'никто не опоздал',lt.length?'warn':''],
+  ['Отсутствуют',num(ab.length),ab.length?ab.map(x=>x.m.name.split(' ')[0]+' — '+x.r.abs.type.toLowerCase()).join(', '):'все в строю'],
+  ['Опоздания за месяц',num(ml),`${ml?`всего ${mins(mm)}`:'без опозданий'}${mi?` · пропусков ${mi}`:''}`]]);
+ const T=attTodo();$('#td-todo-card').hidden=!T.length;$('#td-todo').innerHTML=T.slice(0,12).map(todoRow).join('');
+ $('#td-list').innerHTML=L.map(x=>{const [t,c]=dayText(x.r);return `<div data-att="${esc(x.m.name)}"><span class="ava">${esc(ini(x.m.name))}</span><span class="tx"><b>${esc(x.m.name)}</b><small>${esc(x.m.city||'—')} · ${esc(graphText(x.m))}${x.r.ov?' · замена в графике':''}</small></span>${x.r.far?'<span class="bdg warn">вне точки</span>':''}<span class="bdg ${c}">${esc(t)}</span></div>`}).join('')||'<p class="empty">Графики не заданы. Откройте сотрудника («Проценты» → «Изменить») и выберите график — тогда здесь появятся смены и опоздания.</p>'}
+
+const shortShift=p=>{const f=v=>{v=((v%1440)+1440)%1440;const h=Math.floor(v/60),mi=Math.round(v%60);return mi?h+':'+pad(mi):String(h)};return f(p.a)+'–'+f(p.b)};
+function gcv(r){let t='',c='';
+ if(r.st==='abs'){t=attCode(r.abs.type);c=ATT_BAD[r.abs.type]?'bad':'abs'}
+ else if(r.st==='work'){t=r.open?'●':nf.format(Math.round(r.work/6)/10);c=r.late||r.early||r.noOut?'lt':'ok'}
+ else if(r.st==='off')t='·',c='off';
+ else if(r.st==='miss'||r.st==='late')t='?',c='bad';
+ else if(r.plan)t=shortShift(r.plan),c='pl';
+ if(r.req&&r.st!=='abs')c+=' rq';if(r.ov)c+=' ov';return {t,c}}
+function gcell(r,name){const {t,c}=gcv(r);
+ return `<td class="gc ${c}" data-day="${esc(name)}|${r.ds}" title="${esc(dayLong(r.ds)+' · '+dayText(r)[0]+(r.ov&&r.ov.note?' · '+r.ov.note:'')+(r.req?' · заявка: '+r.req.type.toLowerCase():''))}">${esc(t)}</td>`}
+function renderGrid(){const {a,b}=monRange(tMon),S=attMonth(tMon),td=todayStr(),days=S.length?S[0].days.map(r=>r.ds):[];
+ const {a:ma}=monRange(tMon),mn=MONF[ma.getMonth()];$('#gr-h').textContent=`График на ${mn} ${ma.getFullYear()}`;
+ $('#gr-tbl').innerHTML=S.length?`<thead><tr><th class="nm">Сотрудник</th>${days.map(ds=>{const d=dsDate(ds),we=d.getDay()===0||d.getDay()===6;return `<th class="${we?'we':''}${ds===td?' td':''}"><b>${d.getDate()}</b><small>${WD[d.getDay()]}</small></th>`}).join('')}<th class="tot">Часы</th></tr></thead>
+ <tbody>${S.map(o=>`<tr><td class="nm" data-att="${esc(o.m.name)}"><b>${esc(o.m.name)}</b><small>${esc(graphText(o.m))}</small></td>${o.days.map(r=>gcell(r,o.m.name)).join('')}<td class="tot"><b>${esc(hrs(o.sum.wmin))}</b><small>из ${esc(hrs(o.sum.pmin))}</small></td></tr>`).join('')}</tbody>`
+  :'<tbody><tr><td class="empty">Графики не заданы. Откройте сотрудника и выберите график.</td></tr></tbody>'}
+function renderSheet(){const S=attMonth(tMon),{a}=monRange(tMon),T=attTypes(D.settings).filter(t=>t!=='Выходной по графику');
+ $('#sh-h').textContent=`Табель за ${MONF[a.getMonth()]} ${a.getFullYear()}`;
+ const tot={pd:0,wd:0,pmin:0,wmin:0,late:0,lateMin:0,early:0,miss:0,far:0},ta={};
+ const row=o=>{const s=o.sum;for(const k in tot)tot[k]+=s[k]||0;for(const t of T)ta[t]=(ta[t]||0)+(s.abs[t]||0);
+  return `<tr data-att="${esc(o.m.name)}"><td><span class="nm">${esc(o.m.name)}</span><small>${esc(graphText(o.m))}</small></td><td class="n">${num(s.pd)}</td><td class="n">${num(s.wd)}</td><td class="n">${esc(hrs(s.pmin))}</td><td class="n"><b>${esc(hrs(s.wmin))}</b></td>
+  <td class="n">${s.late?`<span class="bdg warn">${s.late} · ${mins(s.lateMin)}</span>`:'—'}</td><td class="n">${s.early?`${s.early} · ${mins(s.earlyMin)}`:'—'}</td><td class="n">${s.miss?`<span class="bdg bad">${s.miss}</span>`:'—'}</td>
+  ${T.map(t=>`<td class="n">${s.abs[t]?(ATT_BAD[t]?`<span class="bdg bad">${s.abs[t]}</span>`:num(s.abs[t])):'—'}</td>`).join('')}<td class="n">${s.far?`<span class="bdg warn">${s.far}</span>`:'—'}</td></tr>`};
+ const body=S.map(row).join('');
+ $('#sh-tbl').innerHTML=`<thead><tr><th>Сотрудник</th><th class="n">По графику, дн.</th><th class="n">Вышел, дн.</th><th class="n">Часы по графику</th><th class="n">Часы факт</th><th class="n">Опоздания</th><th class="n">Ранние уходы</th><th class="n" title="Рабочий день без отметок и без причины">Без отметки</th>${T.map(t=>`<th class="n" title="${esc(t)}">${esc(attCode(t))}</th>`).join('')}<th class="n" title="Отметка дальше радиуса точки">Вне точки</th></tr></thead>
+ <tbody>${body||`<tr><td colspan="${10+T.length}" class="empty">Графики не заданы.</td></tr>`}</tbody>${S.length?`<tfoot><tr><td>Итого</td><td class="n">${num(tot.pd)}</td><td class="n">${num(tot.wd)}</td><td class="n">${esc(hrs(tot.pmin))}</td><td class="n">${esc(hrs(tot.wmin))}</td><td class="n">${tot.late?`${tot.late} · ${mins(tot.lateMin)}`:'—'}</td><td class="n">${tot.early||'—'}</td><td class="n">${tot.miss||'—'}</td>${T.map(t=>`<td class="n">${ta[t]||'—'}</td>`).join('')}<td class="n">${tot.far||'—'}</td></tr></tfoot>`:''}`;
+ $('#sh-leg').innerHTML=T.map(t=>`<span><b>${esc(attCode(t))}</b> ${esc(t.toLowerCase())}</span>`).join('')}
+function sheetTsv(){const S=attMonth(tMon),T=attTypes(D.settings);if(!S.length)return '';const days=S[0].days.map(r=>r.ds);
+ const cell=r=>r.st==='abs'?attCode(r.abs.type):r.st==='work'?'Я '+nf.format(Math.round(r.work/6)/10):r.st==='off'?'В':r.st==='miss'?'?':'';
+ const rows=[['Сотрудник','Город','График',...days.map(ds=>+ds.slice(8)),'По графику, дн.','Вышел, дн.','Часы по графику','Часы факт','Опозданий','Минут опозданий','Ранних уходов','Без отметки',...T.map(attCode),'Вне точки']];
+ for(const o of S){const s=o.sum;rows.push([o.m.name,o.m.city,graphText(o.m),...o.days.map(cell),s.pd,s.wd,Math.round(s.pmin/6)/10,Math.round(s.wmin/6)/10,s.late,s.lateMin,s.early,s.miss,...T.map(t=>s.abs[t]||0),s.far])}
+ rows.push([],['Обозначения: Я — явка и часы, В — выходной, ? — рабочий день без отметок и без причины',...T.map(t=>attCode(t)+' — '+t.toLowerCase())]);
+ return rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ').replace(/\./g,typeof v==='number'?',':'.')).join('\t')).join('\n')}
+
+/* личная страница сотрудника: сегодня, месяц календарём, отсутствия и заявки */
+function renderMe(){const me=D.team.find(t=>t.name===D.me.name)||{name:D.me.name},S=attMonth(tMon,me.name)[0],r=myDay(),[t,c]=dayText(r);
+ const has=tracked(me)||(D.marks||[]).length;
+ $('#me-today').innerHTML=`<div class="card-h"><h2>Сегодня, ${esc(dayLong(todayStr()))}</h2><span class="bdg ${c}">${esc(t)}</span></div>
+  <div class="hist">${r.marks.map(k=>`<div><span>${esc(k.kind)} · ${esc(k.time.slice(11,16))}<small>${esc(k.point||'')}${k.how?' · '+esc(k.how==='Экран'?'код на экране':k.how==='Вручную'?'внёс владелец':'QR-код'):''}${k.dist!==''&&k.dist!=null&&+k.dist>attO().radius?' · вне точки':''}</small></span><span class="a"></span></div>`).join('')||'<p class="hint">Отметок сегодня нет.</p>'}</div>
+  <p class="hint" style="margin-top:10px">Чтобы отметить приход или уход, отсканируйте QR-код на точке камерой телефона. Время записывается по часам системы, а не телефона.</p>`;
+ if(!S||!has){$('#me-kpis').innerHTML='';$('#me-cal').innerHTML='<p class="empty">Владелец ещё не задал вам график. Отметки прихода и ухода всё равно записываются.</p>'}
+ else{const s=S.sum;$('#me-kpis').innerHTML=kpiH([['Отработано',hrs(s.wmin),`из ${hrs(s.pmin)} по графику`],['Опоздания',num(s.late),s.late?`всего ${mins(s.lateMin)}`:'ни одного',s.late?'warn':''],['Ранние уходы',num(s.early),s.early?`всего ${mins(s.earlyMin)}`:'ни одного'],['Отсутствия',num(s.absDays),Object.keys(s.abs).map(k=>k.toLowerCase()+' '+s.abs[k]).join(', ')||'не было']]);
+  const first=dsDate(S.days[0].ds),lead=(first.getDay()+6)%7;
+  $('#me-cal').innerHTML=`<div class="mcal">${['пн','вт','ср','чт','пт','сб','вс'].map(w=>`<b>${w}</b>`).join('')}${'<i></i>'.repeat(lead)}${S.days.map(r=>{const g=gcv(r);return `<span class="gc ${g.c}${r.ds===todayStr()?' td':''}" title="${esc(dayText(r)[0])}"><small>${+r.ds.slice(8)}</small>${esc(g.t)}</span>`}).join('')}</div>`}
+ const A=(D.absences||[]).slice().sort((a,b)=>a.from<b.from?1:-1);
+ $('#me-abs').innerHTML=A.map(x=>`<div data-absid="${esc(x.id)}"><span>${esc(x.type)}<small>${esc(absSpan(x))}${x.note?' · '+esc(x.note):''}${x.by&&x.status!=='Заявка'?' · '+esc(x.by):''}</small></span><span class="a"><span class="bdg ${ABST[x.status]||'nt'}">${esc(x.status)}</span></span></div>`).join('')||'<p class="hint">Отсутствий и заявок нет.</p>'}
+
+/* дисциплина в карточке процента */
+function discLine(o){if(!o)return '';const s=o.sum;return `<div class="pl"><span>${s.late?`опозданий ${s.late} · ${mins(s.lateMin)}`:'без опозданий'}${s.miss+s.bad?` · пропусков ${s.miss+s.bad}`:''}</span><span>${esc(hrs(s.wmin))} из ${esc(hrs(s.pmin))}</span></div>`}
+
+/* ---------- карточки сотрудника, дня и отсутствия ---------- */
+function openPerson(name){if(!isOwner())return;const o=attMonth(tMon,name)[0],m=D.team.find(t=>t.name===name);if(!m)return;const {a}=monRange(tMon);
+ const s=o?o.sum:null,iss=o?o.days.filter(r=>r.late||r.early||r.st==='miss'||r.noOut||r.far||r.abs||r.req||r.ov):[];
+ $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div><h2>${esc(name)}</h2><p class="sub" style="margin:0">${esc(m.city||'—')} · ${esc(graphText(m))}</p></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
+ <div class="dw-b">${s?`<div class="kv"><div><span class="mute">${esc(MONF[a.getMonth()])}: по графику</span><b>${num(s.pd)} дн. · ${esc(hrs(s.pmin))}</b></div><div><span class="mute">Отработано</span><b>${num(s.wd)} дн. · ${esc(hrs(s.wmin))}</b></div>
+  <div><span class="mute">Опоздания</span><b>${s.late?`${s.late} · ${mins(s.lateMin)}`:'нет'}</b></div><div><span class="mute">Ранние уходы</span><b>${s.early?`${s.early} · ${mins(s.earlyMin)}`:'нет'}</b></div>
+  <div><span class="mute">Без отметки и без причины</span><b>${s.miss||'нет'}</b></div><div><span class="mute">Отсутствия</span><b>${Object.keys(s.abs).map(k=>k.toLowerCase()+' '+s.abs[k]).join(', ')||'нет'}</b></div></div>
+  <div><h2 style="font-size:15px;margin-bottom:4px">Дни, на которые стоит посмотреть</h2><div class="hist">${iss.map(r=>`<div data-day="${esc(name)}|${r.ds}" style="cursor:pointer"><span>${esc(dayLong(r.ds))}<small>${esc(dayText(r)[0])}${r.far?' · отметка вне точки':''}${r.ov?' · замена: '+esc(r.ov.shift)+(r.ov.note?', '+esc(r.ov.note):''):''}${r.req?' · заявка: '+esc(r.req.type.toLowerCase()):''}</small></span><span class="a">${ic('arrow','s')}</span></div>`).join('')||'<p class="hint">Замечаний за месяц нет.</p>'}</div></div>`
+  :'<p class="hint">У сотрудника нет графика и отметок за месяц.</p>'}</div>
+ <div class="dw-f"><button class="btn" type="button" data-absnew="${esc(name)}">Отсутствие</button><button class="btn primary" type="button" data-mem="${esc(name)}">Изменить график</button></div>`;showDw()}
+
+function openDay(name,ds){if(!isOwner())return;const m=D.team.find(t=>t.name===name);if(!m)return;
+ const I=attIndex(D),r=attDay(I,attO(),m,ds,new Date()),base=attPlan(Object.assign({},I,{sh:{}}),m,ds),[t,c]=dayText(r),ov=r.ov;
+ const mode=ov?(ov.shift==='Выходной'?'o':'s'):'g',sp=r.plan||(base&&!base.off?base:shiftOf(m));
+ const baseT=!base?'без графика':base.off?'выходной':'смена '+attShiftText(base);
+ const def=r.marks.some(k=>k.kind==='Приход')?(r.plan?hm(r.plan.b%1440):'18:00'):(r.plan?hm(r.plan.a):'09:00');
+ $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div><h2>${esc(name)}</h2><p class="sub" style="margin:0">${esc(dayLong(ds))} · <span class="bdg ${c}">${esc(t)}</span></p></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
+ <div class="dw-b" data-dname="${esc(name)}" data-dds="${ds}">
+  <form id="shf" class="claim" novalidate><b>Смена в этот день</b><small>По графику — ${esc(baseT)}</small>
+   <div class="seg" id="sh-mode" role="group" aria-label="Смена"><button type="button" data-v="g">По графику</button><button type="button" data-v="s">Другая смена</button><button type="button" data-v="o">Выходной</button></div>
+   <div class="two-f" id="sh-tw"${mode==='s'?'':' hidden'}><label class="field">Начало<input type="time" id="sh-a" value="${hm(sp.a)}"></label><label class="field">Конец<input type="time" id="sh-b" value="${hm(sp.b%1440)}"></label></div>
+   <label class="field">Комментарий<input id="sh-note" value="${esc(ov?ov.note:'')}" placeholder="например: выставка, подмена коллеги" autocomplete="off"></label>
+   <p class="err" id="sh-err" role="alert"></p><button class="btn" type="submit">Сохранить смену</button></form>
+  <div class="claim"><b>Отметки</b><div class="hist">${r.marks.map(k=>`<div><span>${esc(k.kind)} · ${esc(k.time.slice(11,16))}${k.time.slice(0,10)!==ds?' ('+esc(dueTxt(k.time.slice(0,10)))+')':''}<small>${esc(k.point)} · ${esc(k.how==='Экран'?'код на экране':k.how==='Вручную'?'вручную, '+(k.user||''):'QR-код')}${k.dist!==''&&k.dist!=null?` · ${+k.dist>attO().radius?'<b style="color:var(--warn)">'+esc(distTxt(k.dist))+' от точки</b>':esc(distTxt(k.dist))+' от точки'}`:''}${k.note?' · '+esc(k.note):''}</small></span><span class="a"><button class="btn ghost sm" type="button" data-mkdel="${esc(k.id)}">Удалить</button></span></div>
+    <form class="mkdel" data-id="${esc(k.id)}" hidden novalidate><input placeholder="Почему удаляете отметку" autocomplete="off"><button class="btn sm" type="submit">Удалить</button></form>`).join('')||'<p class="hint">Отметок нет.</p>'}</div>
+   <form id="mkf" novalidate style="display:grid;gap:8px;margin-top:6px"><small>Добавить вручную — например, если телефон сел. Правка попадёт в журнал изменений.</small>
+    <div class="two-f"><label class="field">Действие<select id="mk-kind">${opts(['Приход','Уход'],r.marks.some(k=>k.kind==='Приход')?'Уход':'Приход')}</select></label><label class="field">Время<input type="time" id="mk-t" value="${def}"></label></div>
+    <label class="field">Причина<input id="mk-note" placeholder="например: забыл отметиться, подтвердил по камере" autocomplete="off"></label><p class="err" id="mk-err" role="alert"></p><button class="btn" type="submit">Добавить отметку</button></form></div>
+  <div class="claim"><b>Отсутствие</b>${r.abs?`<small>${esc(r.abs.type)} · ${esc(absSpan(r.abs))}${r.abs.note?' · '+esc(r.abs.note):''}</small><button class="btn sm" type="button" data-absid="${esc(r.abs.id)}">Открыть</button>`
+   :r.req?`<small>Заявка: ${esc(r.req.type.toLowerCase())} · ${esc(absSpan(r.req))}${r.req.note?' · «'+esc(r.req.note)+'»':''}</small><div class="btnrow"><button class="btn sm" type="button" data-absno="${esc(r.req.id)}">Отклонить</button><button class="btn sm primary" type="button" data-absok="${esc(r.req.id)}">Согласовать</button></div>`
+   :`<small>${r.st==='miss'?'Отметок нет. Укажите причину — день перестанет считаться пропуском.':'Отпуск, больничный, отгул и другие причины.'}</small><button class="btn sm${r.st==='miss'?' primary':''}" type="button" data-absnew="${esc(name)}" data-absds="${ds}">Указать причину</button>`}</div>
+ </div><div class="dw-f"><button class="btn" type="button" data-att="${esc(name)}">Весь месяц</button><button class="btn primary" type="button" data-close>Готово</button></div>`;
+ pressed($('#sh-mode'),mode);if(r.st==='miss'||r.abs||r.req){const b=$('#dw .dw-b');b.prepend(b.lastElementChild)}showDw()}
+const distTxt=v=>+v>=1000?nf.format(Math.round(v/100)/10)+' км':Math.round(v)+' м';
+
+function openAbsence(id,pre){const x=id?(D.absences||[]).find(a=>a.id===id):null,own=isOwner();pre=pre||{};
+ if(id&&!x)return;const view=x&&!own&&x.status!=='Заявка',T=own?attTypes(D.settings):ATT_ASK,name=x?x.name:pre.name||(own?'':D.me.name);
+ const names=D.team.filter(t=>t.active!==false||t.name===name).map(t=>t.name),td=todayStr(),from=x?x.from:pre.from||td,to=x?x.to:pre.to||from;
+ const head=x?(x.status==='Заявка'?'Заявка на отсутствие':x.type):own?'Отсутствие':'Попросить отгул или отпуск';
+ $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div><h2>${esc(head)}</h2><p class="sub" style="margin:0">${x?`${esc(x.name)} · <span class="bdg ${ABST[x.status]||'nt'}">${esc(x.status)}</span>${x.by&&x.status!=='Заявка'?' · '+esc(x.by):''}`:own?'Запись сразу считается согласованной':'Заявка уйдёт владельцу на решение'}</p></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
+ <form id="absf" style="display:contents" novalidate><div class="dw-b">
+  ${own?`<label class="field">Сотрудник<select id="ab-name">${opts(names,name,name?null:'Выберите сотрудника')}</select></label>`:''}
+  <label class="field">Причина<select id="ab-type"${view?' disabled':''}>${opts(T.includes(x&&x.type)||!x?T:[...T,x.type],x?x.type:pre.type||T[0])}</select></label>
+  <div class="two-f"><label class="field">С<input type="date" id="ab-from" value="${from}"${view?' disabled':''}></label><label class="field">По<input type="date" id="ab-to" value="${to}"${view?' disabled':''}></label></div>
+  <label class="field">Комментарий<input id="ab-note" value="${esc(x?x.note:pre.note||'')}" placeholder="${own?'например: лист нетрудоспособности № 123':'например: семейные обстоятельства'}" autocomplete="off"${view?' disabled':''}></label>
+  <p class="hint">${own?'Дни отсутствия не считаются пропусками и опозданиями. «Неявка без предупреждения» и «Прогул» — нарушения: они видны в табеле и в утренней сводке.':'Пока владелец не решит, день считается рабочим. Больничный лучше отправить сразу, как только знаете.'}</p>
+  <p class="err" id="ab-err" role="alert"></p>
+ </div><div class="dw-f">${own?`${x?`<button class="btn" type="button" data-absdel="${esc(x.id)}">Удалить</button>`:''}${x&&x.status==='Заявка'?`<button class="btn" type="button" data-absno="${esc(x.id)}">Отклонить</button><button class="btn primary" type="button" data-absok="${esc(x.id)}">Согласовать</button>`:`<button class="btn primary" type="submit">Сохранить</button>`}`
+  :x?(x.status==='Заявка'?`<button class="btn" type="button" data-absdel="${esc(x.id)}">Отозвать заявку</button><button class="btn primary" type="button" data-close>Готово</button>`:`<button class="btn primary" type="button" data-close>Готово</button>`):`<button class="btn" type="button" data-close>Отмена</button><button class="btn primary" type="submit">Отправить заявку</button>`}</div></form>`;
+ $('#drawer').dataset.abs=x?x.id:'';showDw()}
+async function saveAbsenceForm(e){e.preventDefault();const own=isOwner(),id=$('#drawer').dataset.abs,v=k=>($('#ab-'+k)||{}).value||'';
+ const x={id:id||undefined,name:own?v('name'):D.me.name,type:v('type'),from:v('from'),to:v('to'),note:v('note').trim()};
+ if(!x.name)return $('#ab-err').textContent='Выберите сотрудника';if(!x.from||!x.to)return $('#ab-err').textContent='Укажите даты';if(x.to<x.from)return $('#ab-err').textContent='Дата «по» раньше даты «с»';
+ const ok=await run(async()=>{setData(await api.saveAbsence(AUTH,x))},own?'Отсутствие записано':'Заявка отправлена владельцу');if(ok)$('#drawer').close()}
+async function decideAbs(id,ok){const r=await run(async()=>{setData(await api.decideAbsence(AUTH,id,ok,''))},ok?'Заявка согласована':'Заявка отклонена');if(r&&$('#drawer').open&&$('#drawer').dataset.abs===id)$('#drawer').close()}
+async function delAbs(id){const x=(D.absences||[]).find(a=>a.id===id);if(!x)return;$('#drawer').close();
+ if(await ask(isOwner()?'Удалить отсутствие?':'Отозвать заявку?',`${x.name}: ${x.type.toLowerCase()}, ${absSpan(x)}. ${isOwner()?'Дни снова станут рабочими по графику. Удаление попадёт в журнал изменений.':'Владелец её больше не увидит.'}`,isOwner()?'Удалить':'Отозвать'))
+  run(async()=>{setData(await api.deleteAbsence(AUTH,id))},isOwner()?'Отсутствие удалено':'Заявка отозвана')}
+
+/* ---------- QR-коды точек и экран у входа ---------- */
+async function hmacB64(key,msg){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']),s=new Uint8Array(await crypto.subtle.sign('HMAC',k,e.encode(msg)));let b='';for(const x of s)b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_')}
+const attBase=()=>{const s=String(D.settings['Адрес экрана для телефонов']||'').trim();if(s)return s.replace(/[?#].*$/,'');return inGas&&D.appUrl?D.appUrl:location.origin+location.pathname};
+const atLink=k=>attBase()+'?at='+k;
+const kioskLink=p=>attBase()+'?kiosk='+p.key+'&n='+encodeURIComponent(p.city)+'&co='+encodeURIComponent(D.settings['Название']||'')+(inGas?'&u='+encodeURIComponent(attBase()):'');
+let QRP=null;
+async function openQr(){if(!isOwner())return;try{QRP=await api.attPoints(AUTH)}catch(e){return toast(e.message||String(e))}
+ const rad=attO().radius;
+ $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div><h2>QR-коды для отметки</h2><p class="sub" style="margin:0">Сотрудник сканирует код на точке камерой телефона и нажимает «Приход» или «Уход»</p></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
+ <div class="dw-b">
+  <ol class="qrhow"><li>Распечатайте код своей точки и повесьте у входа.</li><li>Сотрудник наводит камеру телефона — открывается «Учётка», в первый раз нужно войти по PIN.</li><li>Нажимает «Приход» утром и «Уход» вечером. Время ставит система, не телефон.</li></ol>
+  ${QRP.points.map((p,i)=>`<div class="qrpt">${qrSvg(atLink(p.key))}<div class="tx"><b>${esc(p.city)}</b><small>${p.coords?`Место точки задано · проверяем радиус ${rad} м`:'Место точки не задано: расстояние до точки не проверяется'}</small>
+   <div class="btns"><button class="btn sm" type="button" data-qrprint="${i}">${ic('print','s')}Печать</button><button class="btn sm" type="button" data-kiosk="${i}">Экран у входа</button><button class="btn sm" type="button" data-qrgeo="${i}">${ic('pin','s')}${p.coords?'Обновить место':'Запомнить место'}</button>${isGas?'':`<button class="btn sm" type="button" data-qrtry="${i}">Отметиться (демо)</button>`}</div></div></div>`).join('')}
+  <p class="hint">«Запомнить место» нажимайте, стоя на точке с телефона: тогда у каждой отметки видно расстояние до точки, а отметки издалека подсвечиваются.</p>
+  <p class="hint">Защита сильнее — «Экран у входа»: откройте ссылку на планшете у двери. Код там меняется каждые 30 секунд, фото кода устаревает через минуту. Чтобы принимать только такие коды, поставьте «Отметка только с экрана» = «Да» в листе «Настройки».${QRP.only?' <b>Сейчас включено: печатные коды не принимаются.</b>':''}</p>
+  <p class="hint">Коды ведут на ${esc(attBase())}. Если фото кода разошлось по чатам — замените коды, старые перестанут работать сразу.</p>
+ </div><div class="dw-f"><button class="btn" type="button" data-qrreset>Заменить все коды</button><button class="btn primary" type="button" data-close>Готово</button></div>`;showDw()}
+function printQr(p){const S=D.settings;$('#printdoc').innerHTML=`<div class="qrprint"><p class="co">${esc(S['Название']||'Учётка')}</p><h1>Отметка прихода и ухода</h1><p class="pt">${esc(p.city)}</p>${qrSvg(atLink(p.key))}
+ <ol><li>Наведите камеру телефона на код.</li><li>Откроется «Учётка» — войдите по своему PIN, если попросит.</li><li>Нажмите «Приход», когда начинаете смену, и «Уход», когда заканчиваете.</li></ol><p class="sm">Время записывается автоматически. Отметка за коллегу видна владельцу.</p></div>`;
+ const h=document.documentElement,old=document.title;document.title=`QR для отметки — ${p.city}`;h.classList.add('printing');
+ const done=()=>{h.classList.remove('printing');document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
+ setTimeout(()=>{try{window.print()}catch(e){done();toast('Браузер не дал открыть печать')}},60)}
+const getGeo=()=>new Promise(ok=>{if(!navigator.geolocation)return ok(null);let t=setTimeout(()=>ok(null),9000);
+ navigator.geolocation.getCurrentPosition(p=>{clearTimeout(t);ok({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)})},()=>{clearTimeout(t);ok(null)},{enableHighAccuracy:true,timeout:8000,maximumAge:30000})});
+async function setPointHere(i){const p=QRP&&QRP.points[i];if(!p)return;toast('Определяем место…');const g=await getGeo();
+ if(!g)return toast('Телефон не дал определить место. Разрешите доступ к геолокации для этой страницы.');
+ if(g.acc>150&&!await ask('Место определено неточно',`Точность ${g.acc} м. Лучше подойти к окну или выйти на улицу у входа и повторить. Сохранить так?`,'Сохранить'))return;
+ const ok=await run(async()=>{setData(await api.attSetPoint(AUTH,p.city,g.lat,g.lon))},`Место точки «${p.city}» сохранено`);if(ok)openQr()}
+
+/* экран у входа: код меняется каждые 30 секунд, подпись — ключом точки */
+async function kiosk(pk,city,co,base){$('#login').hidden=true;$('#app').hidden=true;const k=$('#kiosk');k.hidden=false;$('#ks-co').textContent=co||'';$('#ks-city').textContent=city?'Точка: '+city:'';
+ if(!window.crypto||!crypto.subtle){$('#ks-qr').innerHTML='<p>Этому браузеру нужен защищённый адрес (https).</p>';return}
+ base=base||location.origin+location.pathname;let last=-1,busyK=false;
+ const tick=async()=>{const now=Date.now(),w=Math.floor(now/30000),d=new Date(now);$('#ks-clock').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;$('#ks-bar').style.width=(100-(now%30000)/300).toFixed(1)+'%';
+  if(w!==last&&!busyK){busyK=true;try{const sig=(await hmacB64(pk,String(w))).slice(0,10);$('#ks-qr').innerHTML=qrSvg(base+'?at='+w+'.'+sig);last=w}finally{busyK=false}}};
+ tick();setInterval(tick,250);let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){}};lock();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lock()})}
+
+/* ---------- отметка с телефона ---------- */
+const needGeo=()=>Object.keys(D.settings).some(k=>k.startsWith('Точка: ')&&String(D.settings[k]).trim());
+let amTimer=null;
+function pendingAt(){try{const p=JSON.parse(sessionStorage.getItem('u-at')||'null');if(p&&Date.now()-p.t<15*60e3)return p.at;sessionStorage.removeItem('u-at')}catch(e){}return ''}
+function openMark(at){const d=$('#attdlg'),r=myDay(),mine=(D.marks||[]).filter(k=>k.name===D.me.name).sort((a,b)=>a.time<b.time?-1:1),last=mine[mine.length-1];
+ const open=last&&last.kind==='Приход'&&Date.now()-parse(last.time)<20*36e5;d.dataset.at=at;
+ $('#am-form').hidden=false;$('#am-done').hidden=true;$('#am-err').textContent='';
+ $('#am-sub').textContent=r.plan?`Смена сегодня ${attShiftText(r.plan)}`:r.abs?`Сегодня: ${r.abs.type.toLowerCase()}`:r.off?'Сегодня по графику выходной':'';
+ $('#am-last').textContent=last?`Последняя отметка: ${last.kind.toLowerCase()} ${dueTxt(last.time.slice(0,10))} в ${last.time.slice(11,16)}`:'';
+ for(const b of $$('[data-am]',d)){const pri=(b.dataset.am==='Уход')===!!open;b.classList.toggle('primary',pri);b.disabled=false}
+ $('#am-geo').textContent=needGeo()?'Телефон спросит доступ к месту — так видно, что отметка сделана на точке.':'';
+ const clk=()=>{const n=new Date();$('#am-clock').textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}`};clk();clearInterval(amTimer);amTimer=setInterval(clk,5000);
+ if(!d.open)d.showModal()}
+async function doMark(kind){const d=$('#attdlg'),at=d.dataset.at;for(const b of $$('[data-am]',d))b.disabled=true;$('#am-err').textContent='';
+ try{let geo=null;if(needGeo()){$('#am-geo').textContent='Определяем место…';geo=await getGeo()}
+  const r=await api.attMark(AUTH,at,geo,kind);sessionStorage.removeItem('u-at');setData(r.data);
+  const k=(D.marks||[]).find(x=>x.id===r.id)||{},rr=myDay(k.day||todayStr()),far=k.dist!==''&&k.dist!=null&&+k.dist>attO().radius;
+  $('#am-form').hidden=true;$('#am-done').hidden=false;
+  $('#am-dh').textContent=r.dup?`${k.kind||kind} уже отмечен в ${String(k.time||'').slice(11,16)}`:`${k.kind==='Уход'?'Уход':'Приход'} отмечен в ${String(k.time||'').slice(11,16)}`;
+  $('#am-ds').innerHTML=[esc(k.point||''),k.kind==='Приход'?(rr.plan?(rr.late?`<b style="color:var(--warn)">опоздание ${mins(rr.late)}</b>`:'вовремя'):''):`отработано ${esc(hrs(rr.work))}${rr.early?`, раньше конца смены на ${mins(rr.early)}`:''}`,far?`<b style="color:var(--warn)">${esc(distTxt(k.dist))} от точки — владелец это увидит</b>`:'',geo||!needGeo()?'':'место не определено'].filter(Boolean).join(' · ');
+  renderShiftPill()}
+ catch(e){$('#am-err').textContent=e.message||String(e);for(const b of $$('[data-am]',d))b.disabled=false;$('#am-geo').textContent=''}}
+
+/* статус смены в шапке у сотрудника */
+function renderShiftPill(){const el=$('#me-shift'),em=$('#me-shift-m');if(!el||!D.me||!D.me.name)return;const me=D.team.find(t=>t.name===D.me.name);
+ if(isOwner()||!me||!tracked(me)&&!(D.marks||[]).length){el.hidden=em.hidden=true;return}
+ const r=myDay();let t,s,c;
+ if(r.open){t=`На смене с ${hm(r.inT)}`;s='с '+hm(r.inT);c='ok'}else if(r.st==='work'){t=`Смена закрыта${r.outT!=null?' в '+hm(r.outT):''}`;s='смена закрыта';c='nt'}
+ else if(r.st==='late'){t=`Опаздываете · смена с ${hm(r.plan.a)}`;s='опаздываете';c='bad'}else if(r.st==='wait'||r.st==='plan'){t=`Смена с ${hm(r.plan.a)} · отметьтесь по QR`;s='смена с '+hm(r.plan.a);c='warn'}
+ else if(r.st==='abs'){t=r.abs.type;s=r.abs.type.toLowerCase();c='acc'}else if(r.st==='off'){t='Сегодня выходной';s='выходной';c='nt'}else if(r.st==='miss'){t='Сегодня нет отметок';s='нет отметок';c='bad'}else{el.hidden=em.hidden=true;return}
+ el.hidden=false;el.className='shiftpill '+c;el.innerHTML=ic('clock','s')+'<span>'+esc(t)+'</span>';em.hidden=false;em.className='bdg '+c;em.textContent=s}
 
 /* ---------- долги ---------- */
 function renderDebts(){pressed($('#db-f'),dbF);$('#db-term').textContent=LG.term;
@@ -2918,8 +3567,9 @@ async function decideClaim(id,st){const x=(D.claims||[]).find(c=>c.id===id);if(!
  const ok=await run(async()=>{setData(await api.saveClaim(AUTH,{id,amount:x.amount,status:st,decision:dec}))},'Решение по претензии записано');if(ok)openCard(key)}
 
 /* ---------- журнал изменений ---------- */
-const AUG={'Входы':a=>/^(Вход|Неудачный вход)$/.test(a),'Продажи':a=>/^(Продажа|Отмена чека|Счёт)/.test(a),'Долги':a=>/долг/i.test(a),'Склад':a=>/^(Заявка|Приход|Инвентаризация)/.test(a),
- 'Клиенты':a=>/клиент|^Возврат|^Претензия/i.test(a),'Справочники':a=>/^(Товар|Сотрудник|Новый товар|Новый сотрудник)/.test(a),'Правки в таблице':a=>/вручную/.test(a)};
+const AUG={'Входы':a=>/^(Вход|Неудачный вход)$/.test(a),'Продажи':a=>/^(Продажа|Отмена чека|Счёт)/.test(a),'Долги':a=>/долг/i.test(a),'Склад':a=>/^(Заявка(?! на отсутствие| согласована| отклонена| отозвана)|Приход|Инвентаризация)/.test(a),
+ 'Клиенты':a=>/клиент|^Возврат|^Претензия/i.test(a),'Справочники':a=>/^(Товар|Сотрудник|Новый товар|Новый сотрудник)/.test(a),'Правки в таблице':a=>/в таблице/.test(a),
+ 'Сотрудники':a=>/^(Отметка|График изменён|Отсутствие|Заявка на отсутствие|Заявка (согласована|отклонена|отозвана)|Точка отметки|QR-коды)/.test(a)};
 const auCls=a=>/Отмена|Неудачный|Счёт отменён/.test(a)?'bad':/Счёт оплачен/.test(a)?'ok':/вручную|Возврат|Претензия/.test(a)?'warn':/^Вход/.test(a)?'nt':/изменён|Новый/.test(a)?'acc':'nt';
 function auRows(){const q=$('#au-q').value.trim().toLowerCase(),u=$('#au-u').value,g=$('#au-a').value,from=auPer?addD(day0(new Date()),-(auPer-1)):null;
  return D.audit.filter(e=>(!u||e.user===u)&&(!g||(AUG[g]&&AUG[g](e.action)))&&(!from||parse(e.date)>=from)&&(!q||[e.user,e.action,e.obj,e.before,e.after].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)}
@@ -2931,34 +3581,36 @@ function renderAudit(){if(!isOwner())return;pressed($('#au-per'),auPer);const L=
  $('#au-foot').textContent=`${num(L.length)} ${plural(L.length,'запись','записи','записей')}${L.length>300?' · показаны последние 300':''}. ${isGas?'Полный журнал — в листе «Журнал изменений» таблицы. Правки руками в таблице тоже попадают туда.':'В рабочей версии журнал хранится в листе «Журнал изменений» таблицы, туда же попадают правки руками в таблице.'}`}
 
 /* ---------- вход, маршруты и данные ---------- */
-async function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lg-err').textContent=msg||'';$('#lg-quick').hidden=isGas;
+const afterLogin=()=>{const at=pendingAt();if(at)openMark(at)};
+async function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lg-err').textContent=msg||'';$('#lg-quick').hidden=isGas;$('#lg-at').hidden=!pendingAt();
  try{const names=await api.getTeamNames();$('#lg-name').innerHTML=opts(names,AUTH&&AUTH.name)}catch(e){$('#lg-err').textContent='Не удалось загрузить список сотрудников: '+(e.message||e)}
  $('#lg-pin').value=''}
 async function doLogin(a){$('#lg-err').textContent='';$('#lg-go').disabled=true;$('#lg-go').textContent='Вхожу…';
- try{const d=await api.login(a);AUTH=a;store.set('u-auth',a);setData(d);$('#login').hidden=true;$('#app').hidden=false;route()}
+ try{const d=await api.login(a);AUTH=a;store.set('u-auth',a);setData(d);$('#login').hidden=true;$('#app').hidden=false;route();afterLogin()}
  catch(e){$('#lg-err').textContent=e.message||String(e)}finally{$('#lg-go').disabled=false;$('#lg-go').textContent='Войти'}}
 function logout(){AUTH=null;store.del('u-auth');cart=[];saveCart();showLogin()}
 
 const ROLE_RU={owner:'Владелец',manager:'Менеджер',stock:'Кладовщик'};
 const views=()=>ROLEV[D.me.role]||ROLEV.manager;
-function setData(d){D=d||{};for(const k of ['products','sales','debts','team','requests','moves','audit','clients','returns','claims','invoices','expenses','plans'])D[k]=D[k]||[];D.ratings=D.ratings||{};D.settings=D.settings||{};D.me=D.me||{};
+function setData(d){D=d||{};for(const k of ['products','sales','debts','team','requests','moves','audit','clients','returns','claims','invoices','expenses','plans','marks','shifts','absences'])D[k]=D[k]||[];D.ratings=D.ratings||{};D.settings=D.settings||{};D.me=D.me||{};
  LG=buildLedger();RQ=buildRQ();RC=receipts();IV=buildIV();FS=isOwner()?finStats(D,new Date(),60):null;finBadge();
  const name=D.settings['Название']||'Учётка';$('#co').textContent=name;$('#co-m').textContent=name;$('#lg-co').textContent=name;
  const own=isOwner(),V=views();$('#me-name').textContent=D.me.name||'';$('#me-role').textContent=(ROLE_RU[D.me.role]||'Менеджер')+(D.me.city?' · '+D.me.city:'');$('#me-ava').textContent=ini(D.me.name);$('#me-m').textContent=own?'владелец':String(D.me.name||'').split(' ')[0];
  $$('nav a').forEach(a=>{a.hidden=!V.includes(a.getAttribute('href').slice(1))});
- $('#nav-team').textContent=own?'Команда':'Мой %';$('nav a[href="#team"]').classList.toggle('deskonly',own);
+ $('#nav-team').textContent=own?'Сотрудники':'Моё';$('#d-team').hidden=!own;$('nav a[href="#team"]').classList.toggle('deskonly',own);
  const owe=LG.clients.filter(x=>x.bal>0).length,nb=$('#nb-debts');nb.hidden=!owe;nb.textContent=owe;
  const op=[...RQ.values()].filter(q=>OPEN[q.status]).length,ns=$('#nb-stock');ns.hidden=!op||!canStock();ns.textContent=op;ns.style.background='var(--acc-soft)';ns.style.color='var(--acc)';
  const names=new Set([...D.sales.map(s=>s.client),...D.debts.map(e=>e.client),...D.invoices.map(x=>x.client),...D.clients.map(c=>c.name),...Object.values(D.ratings||{}).map(r=>r.name)].map(s=>String(s||'').trim()).filter(Boolean));
  $('#clients').innerHTML=[...names].map(c=>`<option value="${esc(c)}">`).join('');
- if(V.includes('sale')){const r=rateOf($('#s-client').value);cartDisc=r?+r.disc||0:0;clientHint();renderSaleMeta();renderTiles();renderCart();renderDash();renderLogFilters();renderLogTab();renderTeam();renderDebts();renderClients();if(location.hash==='#ana')renderAna();if(location.hash==='#fin')renderFin()}
+ if(V.includes('sale')){const r=rateOf($('#s-client').value);cartDisc=r?+r.disc||0:0;clientHint();renderSaleMeta();renderTiles();renderCart();renderDash();renderLogFilters();renderLogTab();renderDebts();renderClients();if(location.hash==='#ana')renderAna();if(location.hash==='#fin')renderFin()}
  if(V.includes('stock'))renderStock();
+ if(V.includes('team'))renderTeam();renderShiftPill();
  if(V.includes('audit')){renderAuditFilters();renderAudit()}}
 const VIEWS=['sale','dash','log','ana','fin','team','debts','clients','stock','audit'];
 function route(){if(!$('#login').hidden)return;const V=views();let v=location.hash.slice(1);if(!V.includes(v))v=isOwner()?'dash':V[0];
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});openCart(false);
  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='dash')drawChart();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();window.scrollTo(0,0)}
+ if(v==='dash')drawChart();if(v==='team')renderTeam();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- события ---------- */
@@ -3117,11 +3769,53 @@ $('#drawer').addEventListener('input',e=>{if(e.target.closest('#retf'))retSum();
 $('#drawer').addEventListener('change',e=>{if(e.target.id==='ret-reason')$('#ret-otherw').hidden=e.target.value!=='Другое';const l=e.target.closest('.rcl');if(l&&e.target.dataset.k==='sku'){const ln=rcLines[+l.dataset.i],p=prod(e.target.value);ln.sku=e.target.value;if(p&&!ln.price&&isOwner())ln.price=p.cost;rcRender()}});
 $('#drawer').addEventListener('submit',e=>{const id=e.target.id;if(id==='exf')saveExpenseForm(e);else if(id==='plnf')savePlanForm(e);else if(id==='ef')saveEntry(e);else if(id==='pf')saveProduct(e);else if(id==='mf')saveMember(e);else if(id==='rcf')saveReceipt(e);else if(id==='invf')saveInventory(e);else if(id==='retf')saveReturn(e);else if(id==='cf')saveCard(e);else if(id==='clmf')saveClaimForm(e);else if(id==='ivpf')payInvSubmit(e);else if(id==='ivcf')cancelInvSubmit(e)});
 
+/* ---------- сотрудники: события ---------- */
+$('#t-tab').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){tTab=b.dataset.v;store.set('u-ttab',tTab);renderTeam()}});
+$('#t-qr').addEventListener('click',openQr);$('#t-abs').addEventListener('click',()=>openAbsence(null));$('#me-req').addEventListener('click',()=>openAbsence(null));
+$('#sh-copy').addEventListener('click',()=>{const t=sheetTsv();if(t)copyText(t,'Табель скопирован — вставьте в Excel или Google Таблицу');else toast('Табель пуст')});
+const attClick=e=>{const t=e.target.closest('[data-absok],[data-absno],[data-absid],[data-day],[data-att]');if(!t)return false;
+ if(t.dataset.absok){decideAbs(t.dataset.absok,true);return true}if(t.dataset.absno){decideAbs(t.dataset.absno,false);return true}
+ if(t.dataset.absid){openAbsence(t.dataset.absid);return true}if(t.dataset.day){const [n,d]=t.dataset.day.split('|');openDay(n,d);return true}
+ if(t.dataset.att&&isOwner()){openPerson(t.dataset.att);return true}return false};
+$('#v-team').addEventListener('click',e=>{if(!e.target.closest('#t-cards'))attClick(e)});
+$('#v-dash').addEventListener('click',e=>{if(e.target.closest('[data-goteam]')){tTab='today';store.set('u-ttab',tTab)}attClick(e)},true);
+$('#drawer').addEventListener('click',async e=>{const t=e.target.closest('#sh-mode [data-v],[data-mem],[data-absnew],[data-absdel],[data-mkdel],[data-qrprint],[data-kiosk],[data-qrgeo],[data-qrtry],[data-qrreset]');
+ if(!t){attClick(e);return}
+ if(t.closest('#sh-mode')){pressed($('#sh-mode'),t.dataset.v);$('#sh-tw').hidden=t.dataset.v!=='s';return}
+ if(t.dataset.mem){openMember(t.dataset.mem);return}
+ if(t.dataset.absnew!=null){const ds=t.dataset.absds,m=D.team.find(x=>x.name===t.dataset.absnew),r=ds&&m?attDay(attIndex(D),attO(),m,ds,new Date()):null;openAbsence(null,{name:t.dataset.absnew,from:ds,to:ds,type:r&&r.st==='miss'?'Неявка без предупреждения':''});return}
+ if(t.dataset.absdel){delAbs(t.dataset.absdel);return}
+ if(t.dataset.mkdel){const f=$(`#drawer form.mkdel[data-id="${t.dataset.mkdel}"]`);if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('input').focus()}return}
+ const P=QRP&&QRP.points,i=+(t.dataset.qrprint??t.dataset.kiosk??t.dataset.qrgeo??t.dataset.qrtry??-1),p=P&&P[i];
+ if(t.dataset.qrprint!=null&&p){printQr(p);return}
+ if(t.dataset.kiosk!=null&&p){const l=kioskLink(p);copyText(l,'Ссылка на экран у входа скопирована — откройте её на планшете у двери');window.open(l,'_blank','noopener');return}
+ if(t.dataset.qrgeo!=null){setPointHere(i);return}
+ if(t.dataset.qrtry!=null&&p){$('#drawer').close();openMark(p.key);return}
+ if(t.dataset.qrreset!=null){$('#drawer').close();if(await ask('Заменить все QR-коды?','Распечатанные коды и ссылки на экран у входа перестанут работать сразу. Нужно будет распечатать новые и заново открыть экран у входа.','Заменить')){try{QRP=await api.attReset(AUTH);toast('Коды заменены — распечатайте новые');openQr()}catch(x){toast(x.message||String(x))}}}});
+$('#drawer').addEventListener('change',e=>{if(e.target.id==='m-graph'){const g=e.target.value;$('#m-shw').hidden=g==='Без графика';$('#m-cyw').hidden=!/^\d\/\d$/.test(g)}});
+async function saveShiftForm(e){e.preventDefault();const b=$('#drawer .dw-b'),n=b.dataset.dname,ds=b.dataset.dds,md=(($('#sh-mode [aria-pressed="true"]')||{}).dataset||{}).v||'g';
+ if(md==='s'&&(!$('#sh-a').value||!$('#sh-b').value))return $('#sh-err').textContent='Укажите начало и конец смены';
+ const sh=md==='o'?'Выходной':md==='s'?`${$('#sh-a').value}-${$('#sh-b').value}`:'';
+ const ok=await run(async()=>{setData(await api.saveShift(AUTH,n,ds,sh,$('#sh-note').value.trim()))},md==='g'?'Смена — снова по графику':'Смена сохранена');if(ok)openDay(n,ds)}
+async function saveMarkForm(e){e.preventDefault();const b=$('#drawer .dw-b'),n=b.dataset.dname,ds=b.dataset.dds,k=$('#mk-kind').value,t=$('#mk-t').value,note=$('#mk-note').value.trim();
+ if(!t)return $('#mk-err').textContent='Укажите время';if(!note)return $('#mk-err').textContent='Укажите причину — она попадёт в журнал изменений';
+ const m=D.team.find(x=>x.name===n),r=attDay(attIndex(D),attO(),m,ds,new Date()),[h,mi]=t.split(':').map(Number);let date=ds;
+ if(k==='Уход'&&r.plan&&r.plan.b>1440&&h*60+mi<r.plan.a)date=dstr(addD(dsDate(ds),1));
+ const ok=await run(async()=>{setData(await api.attFix(AUTH,{name:n,kind:k,time:date+'T'+t,day:ds,note}))},'Отметка добавлена');if(ok)openDay(n,ds)}
+async function delMarkForm(f){const inp=f.querySelector('input'),note=inp.value.trim();if(!note){inp.focus();return toast('Напишите, почему удаляете отметку')}
+ const b=$('#drawer .dw-b'),n=b.dataset.dname,ds=b.dataset.dds;const ok=await run(async()=>{setData(await api.attFix(AUTH,{del:f.dataset.id,note}))},'Отметка удалена');if(ok)openDay(n,ds)}
+$('#drawer').addEventListener('submit',e=>{const f=e.target;if(f.id==='shf')saveShiftForm(e);else if(f.id==='mkf')saveMarkForm(e);else if(f.id==='absf')saveAbsenceForm(e);else if(f.classList.contains('mkdel')){e.preventDefault();delMarkForm(f)}});
+$('#attdlg').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(b)doMark(b.dataset.am)});
+$('#attdlg').addEventListener('close',()=>{clearInterval(amTimer);sessionStorage.removeItem('u-at')});
+setInterval(()=>{if(D&&D.me&&D.me.name&&!$('#app').hidden){renderShiftPill();if(location.hash==='#team'&&tTab==='today'&&!$('#drawer').open)renderTeam()}},60000);
+
 if(!isGas){$('#demo-box').hidden=false;$('#demo-m').hidden=false;
  $('#reset').addEventListener('click',async()=>{if(await ask('Сбросить демо?','Примерные данные вернутся к исходным, ваши тестовые продажи удалятся.','Сбросить')){cart=[];saveCart();store.set('u-setup-off',false);store.set('u-today',false);setData(await demoApi.reset(AUTH));toast('Демо сброшено')}})}
 
-if(AUTH)api.getData(AUTH).then(d=>{setData(d);$('#login').hidden=true;$('#app').hidden=false;route()}).catch(e=>showLogin(String(e.message||e)));
-else showLogin();
+const boot=()=>{if(AUTH)api.getData(AUTH).then(d=>{setData(d);$('#login').hidden=true;$('#app').hidden=false;route();afterLogin()}).catch(e=>showLogin(String(e.message||e)));else showLogin()};
+const takeParams=P=>{if(P.kiosk){kiosk(P.kiosk,P.n||'',P.co||'',P.u||'');return true}if(P.at)try{sessionStorage.setItem('u-at',JSON.stringify({at:P.at,t:Date.now()}))}catch(e){}return false};
+if(inGas&&google.script.url){let done=false;const go=P=>{if(done)return;done=true;if(!takeParams(P||{}))boot()};setTimeout(()=>go({}),2500);try{google.script.url.getLocation(l=>go(l&&l.parameter))}catch(e){go({})}}
+else{const Q=Object.fromEntries(new URLSearchParams(location.search));if(Q.at&&!Q.kiosk)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}if(!takeParams(Q))boot()}
 }
 </script>
 </body>
