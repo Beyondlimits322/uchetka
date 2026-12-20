@@ -457,14 +457,55 @@ a.kpi:hover{border-color:var(--acc-line)}
 @media(max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.step:not(.cur){padding:8px;justify-items:center}.step:not(.cur) b{display:none}.step.cur{grid-column:1/-1;order:-1}.kpis{gap:10px}.kpi{padding:12px 14px}.card{padding:14px}.paygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar select{flex:1 1 140px}.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tfoot tr{border:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .accs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.acc{font:inherit;color:inherit;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card2);cursor:pointer;text-align:left;align-content:start}
-.acc:hover{border-color:var(--acc-line)}.acc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acc-c{font:inherit;color:inherit;display:grid;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card2);cursor:pointer;text-align:left;align-content:start}
+.acc-c:hover{border-color:var(--acc-line)}.acc-c:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .acc-h{display:flex;align-items:center;gap:8px;color:var(--ink2)}.acc-h b{color:var(--ink);font-size:16px}.acc-v{font-size:24px;font-weight:700;letter-spacing:-.01em}
-.acc.neg{border-color:var(--bad)}.acc.neg .acc-v{color:var(--bad)}.acc small{color:var(--mute);font-size:13px}.acc-f{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.acc .bdg{white-space:normal;justify-self:start}
+.acc-c.neg{border-color:var(--bad)}.acc-c.neg .acc-v{color:var(--bad)}.acc-c small{color:var(--mute);font-size:13px}.acc-f{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.acc-c .bdg{white-space:normal;justify-self:start}
 .kvl{display:grid;gap:0}.kvl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}.kvl span{color:var(--mute)}
 .drawer.wide{width:min(1040px,100%)}
 .drop{display:grid;place-items:center;border:2px dashed var(--line2);border-radius:12px;padding:24px;cursor:pointer;text-align:center}.drop input{display:none}.drop>span{display:grid;gap:4px;justify-items:center}.drop small{color:var(--mute)}.drop:hover,.drop.over{border-color:var(--acc);background:var(--acc-soft)}
 .imt td{vertical-align:top}.imt td:first-child{white-space:nowrap}.imt td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.imt select,.imt input{width:100%;margin-top:4px;min-width:170px}.imt tr.dim td{opacity:.62}.imt td:nth-child(3){min-width:240px}
+.wz{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+#wz-body{container-type:inline-size}
+.wz-bdgs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 2px}.wz-bdgs .bdg{white-space:nowrap;text-align:left;justify-self:auto}
+@container (max-width:960px){
+ #wzf2 .wz-t thead{display:none}
+ #wzf2 .scroll{overflow:visible}#wzf2 .wz-t,#wzf2 .wz-t tbody{display:block;width:100%}
+ #wzf2 .wz-t tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 36px;gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ #wzf2 .wz-t td{display:block;padding:0;border:0;text-align:left}
+ #wzf2 .wz-t td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+ #wzf2 .wz-t td:first-child{grid-column:span 2}
+ #wzf2 .wz-t td.wz-del{grid-column:5;grid-row:1;align-self:end}
+ #wzf2 .wz-t td.wz-del::before{content:none}
+ #wzf2 .wz-t input,#wzf2 .wz-t select,#wzf2 .wz-t [data-k]{min-width:0;width:100%}
+ #wzf2 .wz-pin input{width:100%}
+}
+@container (max-width:560px){
+ #wzf2 .wz-t tr{grid-template-columns:repeat(2,minmax(0,1fr));position:relative}
+ #wzf2 .wz-t td:first-child{grid-column:1/-1;padding-right:46px}
+ #wzf2 .wz-t td.wz-del{position:absolute;right:0;top:33px}
+}
+.wz-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:sticky;top:16px}
+.wz-steps button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:10px;padding:10px 12px;cursor:pointer}
+.wz-steps button:hover{background:var(--card)}.wz-steps button.on{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}.wz-steps button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wz-steps small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.wz-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);font-weight:650;font-size:13px}
+.wz-steps .wz-ok .wz-n{background:var(--ok-soft);color:var(--ok)}.wz-steps .on .wz-n{background:var(--acc);color:var(--acc-ink)}
+.wz-body,.wz-body form,.wz-imp{display:grid;gap:14px;align-content:start}.wz-body h2{margin:0;font-size:20px}.wz-body h3{margin:6px 0 0;font-size:16px}
+.wz-body details summary{cursor:pointer}
+.wz-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.wz-t input,.wz-t select{width:100%;min-width:96px}#wzf1 .wz-t th:first-child{width:58%}.wz-t td{vertical-align:middle}.wz-t td.n input{text-align:right}
+.wz-pin{display:flex;gap:2px;align-items:center}.wz-pin input{width:72px;font-variant-numeric:tabular-nums}
+#wzf2 .wz-t td{padding-left:4px;padding-right:4px}#wzf2 .wz-t input,#wzf2 .wz-t select{min-width:0}#wzf2 .wz-t [data-k=name]{min-width:180px}#wzf2 .wz-t [data-k=role]{min-width:122px}#wzf2 .wz-t [data-k=city]{min-width:104px}#wzf2 .wz-t [data-k=graph]{min-width:96px}#wzf2 .wz-t [data-k=shift]{min-width:108px}#wzf2 .wz-t [data-k=plan]{min-width:104px}#wzf2 .wz-t [data-k=pin]{min-width:72px}
+.wz-pins{background:var(--acc-soft);border-color:var(--acc-line);box-shadow:none;display:grid;gap:8px}.wz-pins .tbl td{padding:6px 4px}.mono{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.wz-warn{background:var(--warn-soft);border-color:var(--warn-line);box-shadow:none;margin-bottom:16px;display:grid;gap:8px}
+.wz-row{display:flex;gap:8px;flex-wrap:wrap}.wz-row input{max-width:260px}
+.wz-errs{border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:10px;padding:10px 14px}.wz-errs ul{margin:6px 0;padding-left:18px}
+.wz-sum,.wz-next{margin:0;padding:0;list-style:none;display:grid;gap:8px}.wz-next li{padding-left:14px;border-left:3px solid var(--acc-line)}
+.wz-sum .lnk{display:flex;gap:8px;align-items:center;font:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--mute);text-align:left}
+.wz-sum li.ok .lnk{color:var(--ink)}.wz-sum li.ok svg{color:var(--ok)}.wz-sum li:not(.ok) svg{color:var(--bad)}
+.wz-link{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wz-link code{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;word-break:break-all;font-size:14px}
+@media (max-width:900px){.wz{grid-template-columns:1fr}.wz-steps{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.wz-steps small{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -485,6 +526,7 @@ a.kpi:hover{border-color:var(--acc-line)}
   <aside class="side">
     <div class="logo"><span class="mark">У</span><div><b id="co">Учётка</b><small>продажи · команда · склад</small></div></div>
     <nav aria-label="Разделы">
+      <a href="#start" id="nav-start" hidden><i data-ic="check"></i><span>Первый запуск</span><em class="cnt">!</em></a>
       <a href="#sale"><i data-ic="cart"></i><span>Продажа</span></a>
       <a href="#dash"><i data-ic="chart"></i><span>Сводка</span></a>
       <a href="#log"><i data-ic="receipt"></i><span>Журнал</span><em class="cnt" id="nb-log" hidden></em></a>
@@ -497,7 +539,7 @@ a.kpi:hover{border-color:var(--acc-line)}
       <a href="#audit" class="deskonly"><i data-ic="history"></i><span>Изменения</span></a>
     </nav>
     <div class="side-foot">
-      <div class="demo-box" id="demo-box" hidden><b>Демо-данные</b><span class="mute">Примерная оптовая компания в тенге. Хранится только в этом браузере.</span><button class="btn sm" id="reset" type="button">Сбросить демо</button></div>
+      <div class="demo-box" id="demo-box" hidden><b>Демо-данные</b><span class="mute">Примерная оптовая компания в тенге. Хранится только в этом браузере.</span><button class="btn sm" id="reset" type="button">Сбросить демо</button><button class="btn sm ghost" id="wz-try" type="button" style="white-space:normal;text-align:left">Попробовать первый запуск</button></div>
       <a class="shiftpill" id="me-shift" href="#team" hidden></a>
       <div class="who"><span class="ava" id="me-ava">?</span><div><b id="me-name"></b><small id="me-role"></small></div><button class="btn ghost sm icon" id="logout" type="button" aria-label="Выйти" title="Выйти"><i data-ic="logout"></i></button></div>
     </div>
@@ -777,6 +819,12 @@ a.kpi:hover{border-color:var(--acc-line)}
           <div class="scroll"><table class="tbl stack"><thead><tr><th>Клиент</th><th>Рейтинг</th><th class="n">Покупки, 12 мес.</th><th class="n">Оплата вовремя</th><th class="n">Возвраты, претензии</th><th class="n">Скидка</th><th class="n">Долг</th><th>Последняя</th></tr></thead><tbody id="cl-body"></tbody></table></div>
           <p class="hint" id="cl-rule" style="margin-top:12px"></p>
         </div>
+      </section>
+
+      <section id="v-start" hidden>
+        <div class="phead"><div><h1>Первый запуск</h1><p class="sub">Шесть шагов, около 15 минут. Каждый шаг сохраняется сразу — можно прерваться и вернуться.</p></div></div>
+        <div id="wz-clean"></div>
+        <div class="wz"><ol class="wz-steps" id="wz-steps"></ol><div class="card wz-body" id="wz-body"></div></div>
       </section>
 
       <section id="v-audit" hidden>
@@ -1997,6 +2045,195 @@ function demoStatement(D, now) {
   L.sort(function (a, b) { if (a[0] === 'Дата') return -1; if (b[0] === 'Дата') return 1; var p = function (s) { return s.split('.').reverse().join(''); }; return p(a[0]) < p(b[0]) ? -1 : p(a[0]) > p(b[0]) ? 1 : 0; });
   return L.map(function (r) { return r.map(function (c) { return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n');
 }
+/** Настройки по умолчанию: дописываются в лист «Настройки», если их там нет. */
+var DEFAULT_SETTINGS = [
+  ['Название', 'Моя компания'], ['Валюта', '₸'], ['Срок долга, дней', 14],
+  ['Города', 'Алматы, Астана, Шымкент, Караганда'],
+  ['Telegram токен бота', ''], ['Telegram chat id', ''], ['Час сводки', 9],
+  ['Категория A от', 80], ['Категория B от', 60], ['Скидка A, %', 5], ['Скидка B, %', 2], ['Скидка C, %', 0], ['Порог претензий, %', 10],
+  ['БИН компании', ''], ['Адрес компании', ''], ['Банк компании', ''], ['БИК банка', ''], ['ИИК компании', ''], ['Кбе', '17'], ['Код назначения платежа', '710'],
+  ['Руководитель', ''], ['НДС, %', ''], ['Срок оплаты счёта, дней', 5],
+  ['ABC: A до, %', 80], ['ABC: B до, %', 95], ['XYZ: X до, %', 10], ['XYZ: Y до, %', 25],
+  ['Статьи расходов', 'Аренда, Зарплата, Налоги и платежи, Логистика, Закупки, Маркетинг, Связь, IT, ПО, Комиссии банка, Административные расходы, Ремонт и обслуживание, Представительские, Прочие, Выплаты владельцу'],
+  ['Деньги на начало', ''], ['Дата начала учёта денег', ''], ['Неснижаемый остаток', 0], ['Отсрочка поставщику, дней', 14],
+  ['Допуск опоздания, мин', 5], ['Обед, мин', 60], ['Радиус точки, м', 150], ['Отметка только с экрана', 'Нет'],
+  ['Типы отсутствий', 'Отпуск, Больничный, Отгул, Отпуск без сохранения зарплаты, Неявка без предупреждения, Прогул, Выходной по графику, Другое'],
+  ['Адрес экрана для телефонов', ''],
+  ['Кассы и счета', 'Касса, Kaspi, Расчётный счёт'],
+  ['Куда идут оплаты', 'Наличные → Касса; Kaspi QR → Kaspi; Kaspi перевод → Kaspi; Карта → Kaspi; Безнал → Расчётный счёт']
+];
+
+
+/* ---------- первый запуск: проверки мастера (общие для сервера и демо) ---------- */
+var WIZ_KEY = 'Мастер настройки';
+/** Настройки, которые меняет мастер первого запуска (остальные — в листе «Настройки»). */
+var COMPANY_KEYS = ['Название', 'Города', 'БИН компании', 'Адрес компании', 'Руководитель', 'Банк компании', 'БИК банка', 'ИИК компании', 'НДС, %', 'Кассы и счета', 'Куда идут оплаты'];
+
+/** Проверяет и чистит реквизиты: {ключ: значение} → то же, но аккуратно; ошибка — исключением. */
+function wizSettings(S) {
+  var out = {};
+  Object.keys(S || {}).forEach(function (k) {
+    if (COMPANY_KEYS.indexOf(k) < 0) throw new Error('Настройку «' + k + '» меняют в листе «Настройки»');
+    var v = String(S[k] == null ? '' : S[k]).trim().replace(/\s+/g, ' ').slice(0, 300);
+    if (k === 'Название' && !v) throw new Error('Укажите название компании');
+    if (k === 'БИН компании' && v && !/^\d{12}$/.test(v)) throw new Error('БИН компании — 12 цифр');
+    if (k === 'БИК банка' && v && !/^[A-Z0-9]{8,11}$/i.test(v)) throw new Error('БИК банка — 8 знаков, например KCJBKZKX');
+    if (k === 'ИИК компании') { v = v.replace(/\s/g, '').toUpperCase(); if (v && !/^KZ[0-9A-Z]{18}$/.test(v)) throw new Error('ИИК — 20 знаков, начинается с KZ'); }
+    if (k === 'НДС, %' && v && !(+v >= 0 && +v <= 30)) throw new Error('НДС — число от 0 до 30 или пусто');
+    if (k === 'Города' || k === 'Кассы и счета') {
+      var L = v.split(',').map(function (s) { return s.trim(); }).filter(String), seen = {};
+      if (k === 'Кассы и счета' && !L.length) throw new Error('Нужен хотя бы один счёт');
+      L.forEach(function (s) { if (seen[s.toLowerCase()]) throw new Error('«' + s + '» указано дважды'); seen[s.toLowerCase()] = 1; });
+      v = L.join(', ');
+    }
+    if (k === 'Куда идут оплаты') {
+      var R = v.split(';').map(function (s) { return s.trim(); }).filter(String);
+      R.forEach(function (s) { var p = s.split('→'); if (p.length !== 2 || !p[0].trim() || !p[1].trim()) throw new Error('«Куда идут оплаты» — в виде «Наличные → Касса; Безнал → Расчётный счёт»'); });
+      v = R.map(function (s) { var p = s.split('→'); return p[0].trim() + ' → ' + p[1].trim(); }).join('; ');
+    }
+    out[k] = v;
+  });
+  return out;
+}
+
+/** Имя и PIN владельца при первом запуске: 1234 и одинаковые цифры не годятся. */
+function wizOwner(o) {
+  var name = String(o && o.name || '').trim().replace(/\s+/g, ' '), pin = String(o && o.pin || '').trim();
+  if (!name) throw new Error('Укажите имя владельца');
+  if (name.length > 60) throw new Error('Имя — не длиннее 60 знаков');
+  if (!/^\d{4,8}$/.test(pin)) throw new Error('PIN — от 4 до 8 цифр');
+  if (/^(1234|4321)$/.test(pin) || /^(\d)\1+$/.test(pin)) throw new Error('Этот PIN слишком простой: придумайте другой');
+  return { name: name, pin: pin };
+}
+
+/** Строка сотрудника из мастера: роль Менеджер или Кладовщик, PIN, график и смена. n — номер строки для сообщения. */
+function wizMember(m, n) {
+  var name = String(m && m.name || '').trim().replace(/\s+/g, ' '), line = 'Сотрудник ' + (n + 1) + ': ';
+  if (!name) throw new Error(line + 'укажите имя');
+  if (name.length > 60) throw new Error(line + 'имя — не длиннее 60 знаков');
+  var role = m.role === 'Кладовщик' ? 'Кладовщик' : 'Менеджер', pin = String(m.pin || '').trim();
+  if (!/^\d{4,8}$/.test(pin)) throw new Error(line + name + ' — PIN от 4 до 8 цифр');
+  var g = attGraph(m.graph) || 'Пн–Пт';
+  if (ATT_GRAPHS.indexOf(g) < 0 && !/^\d\/\d$/.test(g)) throw new Error(line + 'неизвестный график: ' + g);
+  var shift = '';
+  if (g !== 'Без графика') {
+    var so = attShift(m.shift || '09:00-18:00');
+    if (!so) throw new Error(line + 'смена — в виде 09:00-18:00');
+    shift = attHM(so.a) + '-' + attHM(so.b);
+  }
+  var mgr = role === 'Менеджер';
+  return { name: name, role: role, pin: pin, city: String(m.city || '').trim().slice(0, 60), plan: Math.max(+m.plan || 0, 0),
+    p1: mgr ? (m.p1 == null || m.p1 === '' ? 3 : +m.p1 || 0) : 0, p2: mgr ? (m.p2 == null || m.p2 === '' ? 5 : +m.p2 || 0) : 0,
+    graph: g, shift: shift, line: line };
+}
+
+/* ---------- первый запуск: загрузка товаров и клиентов из Excel / CSV ---------- */
+
+/* Колонки, которые узнаём по заголовку. Порядок проверки важен: «Цена закупки» — себестоимость, «Мин. остаток» — не остаток. */
+var IMP_COLS = {
+  products: [
+    ['sku', 'Артикул', /артикул|^код|^sku|^арт\.?$/],
+    ['name', 'Наименование', /наименован|^название|^товар|номенклатур|^name/],
+    ['cat', 'Категория', /^категор|^групп|^раздел|^вид товара/],
+    ['cost', 'Себестоимость', /себестоим|закуп|входн|^cost/],
+    ['min', 'Мин. остаток', /^мин/],
+    ['price', 'Цена', /^цена|^стоимость|розн|прайс|^price/],
+    ['stock', 'Остаток', /остат|кол-?во|количеств|наличи|^qty/]
+  ],
+  clients: [
+    ['bin', 'БИН / ИИН', /бин|иин/],
+    ['phone', 'Телефон', /телефон|^тел\.?$|^phone|мобильн|whatsapp/],
+    ['email', 'Email', /e-?mail|почта/],
+    ['iban', 'IBAN', /iban|^иик|^р\/?с|расч[её]тный сч/],
+    ['bank', 'Банк', /^банк/],
+    ['disc', 'Скидка, %', /скидк/],
+    ['note', 'Комментарий', /коммент|примеч/],
+    ['city', 'Город', /^город/],
+    ['address', 'Адрес', /адрес/],
+    ['contact', 'Контактное лицо', /контакт|^фио|^менеджер клиента/],
+    ['name', 'Клиент', /^клиент|наименован|^название|^покупател|^компани|^контрагент|^организаци/]
+  ]
+};
+var IMP_NEED = { products: ['sku', 'name'], clients: ['name'] };
+var IMP_NUM = { price: 1, cost: 1, stock: 1, min: 1, disc: 1 };
+
+/** Какая колонка таблицы что значит: {key: номер колонки}. */
+function impMap(kind, head) {
+  var M = {}, used = {};
+  (head || []).forEach(function (h, i) {
+    var s = String(h == null ? '' : h).trim().toLowerCase().replace(/ё/g, 'е');
+    if (!s) return;
+    for (var k = 0; k < IMP_COLS[kind].length; k++) {
+      var c = IMP_COLS[kind][k];
+      if (!used[c[0]] && c[2].test(s)) { M[c[0]] = i; used[c[0]] = 1; return; }
+    }
+  });
+  return M;
+}
+
+/**
+ * Разбор списка товаров или клиентов: input — текст CSV/TSV или таблица (массив строк из .xlsx).
+ * Заголовки ищутся в первых 15 строках. Возвращает {rows, cols, errs, dup}; rows — объекты с полями из IMP_COLS.
+ */
+function impParse(kind, input) {
+  var T = Array.isArray(input) ? input : stmtTable(input), hi = -1, M = null, best = 0;
+  for (var i = 0; i < Math.min(T.length, 15); i++) {
+    var m = impMap(kind, T[i]), n = Object.keys(m).length;
+    if (IMP_NEED[kind].every(function (k) { return m[k] != null; }) && n > best) { best = n; hi = i; M = m; }
+  }
+  var names = IMP_COLS[kind].reduce(function (o, c) { o[c[0]] = c[1]; return o; }, {});
+  if (hi < 0) return { rows: [], cols: [], errs: ['Не нашли строку с заголовками. Нужны колонки: ' + IMP_NEED[kind].map(function (k) { return '«' + names[k] + '»'; }).join(', ') + '.'], dup: 0 };
+  var rows = [], errs = [], seen = {}, dup = 0;
+  for (var r = hi + 1; r < T.length; r++) {
+    var L = T[r] || [], o = {}, any = false;
+    Object.keys(M).forEach(function (k) {
+      var v = L[M[k]];
+      if (v == null || String(v).trim() === '') return;
+      any = true;
+      if (IMP_NUM[k]) {
+        var x = stmtNum(v);
+        if (x == null) o['bad_' + k] = String(v); else o[k] = x;
+      } else o[k] = String(v).trim().replace(/\s+/g, ' ').slice(0, 300);
+    });
+    if (!any) continue;
+    var line = 'Строка ' + (r + 1) + ': ';
+    var miss = IMP_NEED[kind].filter(function (k) { return !o[k]; });
+    if (miss.length) { errs.push(line + 'нет ' + miss.map(function (k) { return '«' + names[k] + '»'; }).join(' и ')); continue; }
+    var bad = Object.keys(o).filter(function (k) { return k.indexOf('bad_') === 0; });
+    if (bad.length) { errs.push(line + bad.map(function (k) { return '«' + names[k.slice(4)] + '» не число: ' + o[k]; }).join('; ')); continue; }
+    if (kind === 'products') {
+      if (o.price < 0 || o.cost < 0) { errs.push(line + 'цена не может быть меньше нуля'); continue; }
+      if (o.stock != null) o.stock = Math.floor(o.stock);
+      if (o.min != null) o.min = Math.max(0, Math.floor(o.min));
+    }
+    if (kind === 'clients') {
+      if (o.bin) { o.bin = String(o.bin).replace(/\D/g, ''); if (o.bin.length !== 12) { errs.push(line + 'БИН / ИИН — 12 цифр'); continue; } }
+      if (o.disc != null) o.disc = Math.min(Math.max(o.disc, 0), 50);
+    }
+    var key = String(kind === 'products' ? o.sku : o.name).toLowerCase();
+    if (seen[key] != null) { rows[seen[key]] = o; dup++; continue; }
+    seen[key] = rows.length; rows.push(o);
+  }
+  var cols = Object.keys(M).map(function (k) { var h = String(T[hi][M[k]]).trim(); return h.toLowerCase() === names[k].toLowerCase() ? names[k] : h + ' → ' + names[k]; });
+  return { rows: rows, cols: cols, errs: errs, dup: dup };
+}
+
+/** Образец файла для скачивания: заголовки и две строки примера. */
+function impSample(kind) {
+  if (kind === 'products') return 'Артикул;Наименование;Категория;Цена;Себестоимость;Остаток;Мин. остаток\r\nDOM-001;Полотенце банное;Текстиль;4490;2100;120;30\r\nKUH-002;Кружка керамическая;Кухня;2290;900;150;40\r\n';
+  return 'Клиент;БИН / ИИН;Телефон;Город;Адрес;Контактное лицо;Email;Скидка, %\r\nТОО «Пример»;123456789012;+7 701 000 00 00;Алматы;ул. Абая, 1;Иван Петров;info@example.kz;3\r\n';
+}
+
+/** Случайный PIN из 4 цифр, без 1234, 0000 и одинаковых цифр подряд. */
+function impPin(taken) {
+  for (var t = 0; t < 200; t++) {
+    var p = String(1000 + Math.floor(Math.random() * 9000));
+    if (/^(\d)\1+$/.test(p) || /^(1234|4321)$/.test(p) || (taken && taken[p])) continue;
+    return p;
+  }
+  return String(Date.now()).slice(-4);
+}
+
 /* ---------- сотрудники: график, отметки прихода и ухода, отсутствия ----------
  * Один и тот же расчёт для экрана, таблицы и утренней сводки.
  * D.team[i]: graph ('Пн–Пт' | 'Пн–Сб' | 'Ежедневно' | 'N/M' | 'Без графика'), shift ('09:00-18:00'), cycle (первый рабочий день цикла N/M).
@@ -2290,7 +2527,7 @@ const newId=d=>`${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d
 const isOwner=()=>D.me&&D.me.role==='owner';
 const isKeeper=()=>D.me&&D.me.role==='stock';
 const canStock=()=>isOwner()||isKeeper();
-const ROLEV={owner:['sale','dash','log','ana','fin','team','debts','clients','stock','audit'],manager:['sale','dash','log','ana','team','debts','clients'],stock:['stock','team']};
+const ROLEV={owner:['start','sale','dash','log','ana','fin','team','debts','clients','stock','audit'],manager:['sale','dash','log','ana','team','debts','clients'],stock:['stock','team']};
 const OPEN=REQ_OPEN;
 const free=p=>p?(+p.stock||0)-(+p.res||0):0;
 const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -2601,6 +2838,34 @@ const demoApi={
    cnt[act.kind]=(cnt[act.kind]||0)+1;db.bank.push({ref,date:when,acc,sum,who,bin:String(r.bin||'').replace(/\D/g,''),note,how,user:u.name,at:stamp(new Date())})}
   const made=rows.length-cnt.done;if(made)dLog(u,'Выписка загружена',acc,'',`${made} строк: в учёте ${cnt.match}, новых расходов ${cnt.expense}, оплат расходов ${cnt.payExp}, оплат долгов ${cnt.debt}, оплат счетов ${cnt.invoice}, переводов ${cnt.transfer}, поступлений ${cnt.in}, пропущено ${cnt.skip}`);
   dbs();return {cnt,data:dView(u)}},
+ startClean:async(a,w)=>{const u=dOwner(a);if(String(w||'').trim().toUpperCase()!=='ОЧИСТИТЬ')throw Error('Чтобы удалить все данные, введите слово ОЧИСТИТЬ');
+  const S={};DEFAULT_SETTINGS.forEach(([k,v])=>S[k]=String(v));S[WIZ_KEY]='Не пройден';
+  db={products:[],sales:[],debts:[],team:[{name:u.name,pin:String(a.pin).trim(),role:'Владелец',city:'',plan:0,p1:0,p2:0,base:'Выручка',active:true,graph:'Без графика',shift:'',cycle:''}],
+   requests:[],moves:[],audit:[],clients:[],returns:[],claims:[],invoices:[],expenses:[],plans:[],marks:[],shifts:[],absences:[],cash:[],bank:[],settings:S,attSecret:db.attSecret};
+  dLog(u,'Начало с чистого листа','Вся таблица','Данные и настройки','Удалены; запущен мастер первого запуска');dbs();return dView(u)},
+ saveCompany:async(a,x)=>{let u=dOwner(a);x=x||{};const C=wizSettings(x.settings||{}),b=[],c=[];
+  for(const k of Object.keys(C)){const was=String(db.settings[k]??'');if(was===C[k])continue;db.settings[k]=C[k];b.push(k+': '+(was||'—'));c.push(k+': '+(C[k]||'—'))}
+  if(x.owner){const o=wizOwner(x.owner);if(o.name!==u.name&&db.team.some(t=>t.name.toLowerCase()===o.name.toLowerCase()))throw Error(`Сотрудник «${o.name}» уже есть`);
+   const m=db.team.find(t=>t.name===u.name);if(o.name!==u.name){b.push('Владелец: '+u.name);c.push('Владелец: '+o.name)}m.name=o.name;m.pin=o.pin;b.push('PIN владельца');c.push('изменён');u={...u,name:o.name}}
+  if(b.length)dLog(u,'Реквизиты компании','Настройки',b.join('; '),c.join('; '));dbs();return dView(u)},
+ importTeam:async(a,list)=>{const u=dOwner(a);if(!Array.isArray(list)||!list.length)throw Error('Добавьте хотя бы одного сотрудника');if(list.length>200)throw Error('За один раз — не больше 200 сотрудников');
+  const pins={};db.team.forEach(t=>pins[t.pin]=t.name);const seen={},rows=[];
+  list.forEach((m,n)=>{const M=wizMember(m,n),key=M.name.toLowerCase();if(key===u.name.toLowerCase())throw Error(M.line+'это вы — владелец уже в списке');if(seen[key])throw Error(M.line+`«${M.name}» указан дважды`);seen[key]=1;
+   if(pins[M.pin]&&pins[M.pin].toLowerCase()!==key)throw Error(M.line+`PIN ${M.pin} уже у «${pins[M.pin]}»`);pins[M.pin]=M.name;rows.push(M)});
+  let add=0,upd=0;for(const M of rows){const row={name:M.name,pin:M.pin,role:M.role,city:M.city,plan:M.plan,p1:M.p1,p2:M.p2,base:'Выручка',active:true,graph:M.graph,shift:M.shift,cycle:/^\d\/\d$/.test(M.graph)?todayStr():''};
+   const i=db.team.findIndex(t=>t.name.toLowerCase()===M.name.toLowerCase());if(i>=0){db.team[i]=row;upd++}else{db.team.push(row);add++}}
+  dLog(u,'Сотрудники добавлены','Команда','',`Новых ${add}${upd?', обновлено '+upd:''}: `+rows.map(M=>`${M.name} (${M.role.toLowerCase()}${M.city?', '+M.city:''})`).join(', '));dbs();return dView(u)},
+ importRef:async(a,kind,rows)=>{const u=dOwner(a);if(kind!=='products'&&kind!=='clients')throw Error('Неизвестный справочник');if(!Array.isArray(rows)||!rows.length)throw Error('В файле нет строк для загрузки');if(rows.length>5000)throw Error('За один раз — не больше 5 000 строк');
+  const P=kind==='products',L=P?db.products:db.clients,key=o=>String(P?o.sku:o.name).trim().toLowerCase(),has=(o,k)=>o[k]!=null&&String(o[k]).trim()!=='';let add=0,upd=0,mv=0;
+  rows.forEach((o,n)=>{const line=`Строка ${n+1}: `;if(P&&(!has(o,'sku')||!has(o,'name')))throw Error(line+'нужны артикул и наименование');if(!P&&!has(o,'name'))throw Error(line+'нужно название клиента');
+   if(!P&&has(o,'bin')&&!/^\d{12}$/.test(String(o.bin).trim()))throw Error(line+'БИН / ИИН — 12 цифр');for(const k of ['price','cost','stock','min','disc'])if(has(o,k)&&!isFinite(+o[k]))throw Error(line+k+' — не число');if(P&&(+o.price<0||+o.cost<0))throw Error(line+'цена не может быть меньше нуля')});
+  for(const o of rows){const i=L.findIndex(x=>key(x)===key(o)),was=i>=0?L[i]:null;
+   if(P){const np={sku:String(o.sku).trim(),name:String(o.name).trim(),cat:has(o,'cat')?String(o.cat).trim():was?was.cat:'',price:has(o,'price')?+o.price:was?was.price:0,cost:has(o,'cost')?+o.cost:was?was.cost:0,stock:has(o,'stock')?Math.floor(+o.stock):was?was.stock:0,min:has(o,'min')?Math.max(0,Math.floor(+o.min)):was?was.min:0};
+    if(was){np.sku=was.sku;L[i]=np;upd++}else{L.push(np);add++}const d=np.stock-(was?was.stock:0);if(d){dMove('Корректировка','Загрузка из Excel',np,d,np.cost,'',0,u.name,was?'Остаток из файла':'Начальный остаток');mv++}}
+   else{const nc={};['name','bin','phone','city','address','contact','email','bank','iban','disc','note'].forEach(f=>nc[f]=has(o,f)?(f==='disc'?Math.min(Math.max(+o.disc||0,0),50):String(o[f]).trim()):was?(was[f]??''):'');
+    if(was){nc.name=was.name;L[i]=nc;upd++}else{L.push(nc);add++}}}
+  dLog(u,P?'Товары загружены из файла':'Клиенты загружены из файла',P?'Товары':'Клиенты','',`Новых ${add}, обновлено ${upd}`+(mv?`, остатки изменены у ${mv}`:''));dbs();return {added:add,updated:upd,data:dView(u)}},
+ finishSetup:async a=>{const u=dOwner(a);db.settings[WIZ_KEY]='Пройден';dLog(u,'Первый запуск завершён','Мастер настройки','Не пройден','Пройден');dbs();return dView(u)},
  reset:async a=>{db=seed();dbs();sessionStorage.removeItem('uchetka-demo-stmt');return dView(dAuth(a))}
 };
 
@@ -2614,7 +2879,8 @@ const call=inGas?gcall:rcall;
 const gasApi={saveExpense:(a,x)=>call('saveExpense',a,x),payExpense:(a,i,p)=>call('payExpense',a,i,p),deleteExpense:(a,i)=>call('deleteExpense',a,i),savePlan:(a,n,m,v)=>call('savePlan',a,n,m,v),getTeamNames:()=>call('getTeamNames'),login:a=>call('login',a),getData:a=>call('getData',a),setRequestStatus:(a,i,s)=>call('setRequestStatus',a,i,s),addReceipt:(a,r)=>call('addReceipt',a,r),saveInventory:(a,v)=>call('saveInventory',a,v),saveClient:(a,c,n)=>call('saveClient',a,c,n),addReturn:(a,r)=>call('addReturn',a,r),saveClaim:(a,c)=>call('saveClaim',a,c),addSale:(a,s)=>call('addSale',a,s),addInvoice:(a,v)=>call('addInvoice',a,v),payInvoice:(a,i,p)=>call('payInvoice',a,i,p),cancelInvoice:(a,i,w)=>call('cancelInvoice',a,i,w),addDebt:(a,e)=>call('addDebt',a,e),deleteSale:(a,i)=>call('deleteSale',a,i),saveProduct:(a,p,n)=>call('saveProduct',a,p,n),saveMember:(a,m,n)=>call('saveMember',a,m,n),sendDigest:a=>call('sendDigest',a),
  attMark:(a,t,g,k)=>call('attMark',a,t,g,k),attFix:(a,x)=>call('attFix',a,x),saveShift:(a,n,d,v,o)=>call('saveShift',a,n,d,v,o),saveAbsence:(a,x)=>call('saveAbsence',a,x),decideAbsence:(a,i,k,o)=>call('decideAbsence',a,i,k,o),
  deleteAbsence:(a,i)=>call('deleteAbsence',a,i),attPoints:a=>call('attPoints',a),attSetPoint:(a,c,la,lo)=>call('attSetPoint',a,c,la,lo),attReset:a=>call('attReset',a),
- saveCash:(a,x)=>call('saveCash',a,x),deleteCash:(a,i)=>call('deleteCash',a,i),setCashStart:(a,b,d)=>call('setCashStart',a,b,d),importStatement:(a,c,r)=>call('importStatement',a,c,r)};
+ saveCash:(a,x)=>call('saveCash',a,x),deleteCash:(a,i)=>call('deleteCash',a,i),setCashStart:(a,b,d)=>call('setCashStart',a,b,d),importStatement:(a,c,r)=>call('importStatement',a,c,r),
+ startClean:(a,w)=>call('startClean',a,w),saveCompany:(a,x)=>call('saveCompany',a,x),importTeam:(a,l)=>call('importTeam',a,l),importRef:(a,k,r)=>call('importRef',a,k,r),finishSetup:a=>call('finishSetup',a)};
 const api=isGas?gasApi:demoApi;
 let AUTH=store.get('u-auth',null);
 
@@ -2789,6 +3055,8 @@ $('#chart').addEventListener('pointerleave',()=>{$('#tip').hidden=true;const hl=
 
 function renderSetup(){const box=$('#setup');
  if(!isOwner()||store.get('u-setup-off',false)){box.hidden=true;return}
+ if(wizOn()){const left=[0,1,2,3].filter(i=>!wzDone(i)).map(i=>WZ_STEPS[i][0].toLowerCase());box.hidden=false;
+  box.innerHTML=`<div class="card-h" style="margin:0"><div><h2>Настройка не завершена</h2><p class="sub" style="margin-top:2px">${left.length?'Осталось: '+esc(left.join(', '))+'.':'Все шаги заполнены — осталось нажать «Завершить настройку».'}</p></div><a class="btn primary sm" href="#start">Продолжить настройку</a></div><div class="prog"><i style="width:${(4-left.length)/4*100}%"></i></div>`;return}
  const S=[['Добавьте товары','Вручную или вставьте список в лист «Товары».','#stock','Открыть склад',D.products.length>0],
   ['Добавьте менеджеров','Имя, город, PIN, план и процент.','#team','К команде',D.team.filter(t=>t.role!=='Владелец').length>0],
   ['Первая продажа','Плитка товара → «Оплатить».','#sale','К кассе',D.sales.length>0],
@@ -3262,7 +3530,7 @@ const accIcon=n=>/касс|налич/i.test(n)?'cash':/kaspi|карт/i.test(n)
 const ACC_HINT={'Касса':'наличные','Kaspi':'Kaspi QR, переводы, карты','Расчётный счёт':'безнал, счета на оплату'};
 function accHint(n){const M=cashMap(D.settings),p=Object.keys(M).filter(k=>M[k]===n);return p.length?p.join(', '):ACC_HINT[n]||''}
 function renderAccs(){const C=FS&&FS.cash;if(!C)return;const el=$('#cs-accs');
- el.innerHTML=C.list.map(x=>`<button type="button" class="acc${x.bal<0?' neg':''}" data-acc="${esc(x.name)}"><span class="acc-h">${ic(x.legacy?'coins':accIcon(x.name))}<b>${esc(x.name)}</b></span>
+ el.innerHTML=C.list.map(x=>`<button type="button" class="acc-c${x.bal<0?' neg':''}" data-acc="${esc(x.name)}"><span class="acc-h">${ic(x.legacy?'coins':accIcon(x.name))}<b>${esc(x.name)}</b></span>
   <span class="acc-v num">${esc(money(x.bal))}</span>
   <small>${x.legacy?'общий остаток на начало — разнесите по счетам':`${esc(accHint(x.name))}`}</small>
   <span class="acc-f"><span class="pc ok">+${esc(shm(x.in30))}</span><span class="pc bad">−${esc(shm(x.out30))}</span></span><small>за 30 дней${x.tr30?` · переводы ${x.tr30>0?'+':'−'}${esc(shm(Math.abs(x.tr30)))}`:''}</small>
@@ -3335,11 +3603,11 @@ async function saveStart(e){e.preventDefault();const by={};$$('[data-cst]').forE
 /* выписка: файл → строки → сопоставление → что записать */
 let IM=null;
 async function readXlsx(buf){const u8=new Uint8Array(buf),dv=new DataView(buf);let eo=-1;for(let i=u8.length-22;i>=0&&i>u8.length-70000;i--)if(dv.getUint32(i,true)===0x06054b50){eo=i;break}
- if(eo<0)throw Error('Файл не похож на .xlsx. Сохраните выписку как .xlsx или CSV.');const n=dv.getUint16(eo+10,true);let p=dv.getUint32(eo+16,true);const F={};
+ if(eo<0)throw Error('Файл не похож на .xlsx. Сохраните его как .xlsx или CSV.');const n=dv.getUint16(eo+10,true);let p=dv.getUint32(eo+16,true);const F={};
  for(let k=0;k<n;k++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
   F[new TextDecoder().decode(u8.subarray(p+46,p+46+nl))]={m,cs,lo};p+=46+nl+el+cl}
  const get=async name=>{const f=F[name];if(!f)return null;const ln=dv.getUint16(f.lo+26,true),le=dv.getUint16(f.lo+28,true),st=f.lo+30+ln+le,data=u8.subarray(st,st+f.cs);
-  if(f.m===0)return new TextDecoder().decode(data);if(f.m!==8||!window.DecompressionStream)throw Error('Не получилось распаковать .xlsx в этом браузере. Сохраните выписку как CSV.');
+  if(f.m===0)return new TextDecoder().decode(data);if(f.m!==8||!window.DecompressionStream)throw Error('Не получилось распаковать .xlsx в этом браузере. Сохраните файл как CSV.');
   return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()};
  const X=s=>new DOMParser().parseFromString(s,'application/xml'),ss=await get('xl/sharedStrings.xml'),SS=ss?[...X(ss).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
  const wb=await get('xl/workbook.xml'),rels=await get('xl/_rels/workbook.xml.rels');let path='xl/worksheets/sheet1.xml';
@@ -3392,6 +3660,141 @@ async function imSave(){const R=IM.rows.filter(r=>r.act.kind!=='done');const bad
  const rows=R.map(({date,sum,who,bin,note,no,ref,act})=>({date,sum,who,bin,note,no,ref,act}));let res=null;
  const ok=await run(async()=>{res=await api.importStatement(AUTH,IM.acc,rows);setData(res.data)});
  if(ok&&res){const n=res.cnt,made=rows.length-n.done;$('#drawer').close();renderFin();toast(`Выписка записана: ${made} ${plural(made,'строка','строки','строк')}, новых операций ${made-n.match-n.skip}`)}}
+
+/* ---------- первый запуск: мастер владельца ---------- */
+const wizOn=()=>isOwner()&&!!D.settings&&D.settings[WIZ_KEY]==='Не пройден';
+let WZ={step:0,pins:[],imp:{},seen:false};
+const WZ_STEPS=[['Компания и владелец','Название, ваш PIN, реквизиты'],['Деньги','Счета и остатки на начало'],['Сотрудники','Кто работает и их PIN'],['Товары','Загрузка из Excel'],['Клиенты','Из Excel, можно пропустить'],['Готово','Ссылка, PIN и что дальше']];
+const WZ_DEMO={
+ products:'Код;Номенклатура;Группа;Цена продажи;Цена закупки;Кол-во;Мин.\r\nTX-101;Полотенце махровое 70×140;Текстиль;5490;2600;80;20\r\nTX-102;Комплект постельного белья, евро;Текстиль;18990;9800;35;10\r\nTX-103;Плед вязаный;Текстиль;12490;6100;24;8\r\nKT-201;Сковорода 28 см;Кухня;9990;5200;40;10\r\nKT-202;Набор кастрюль, 3 шт.;Кухня;27490;15800;12;5\r\nKT-203;Чайник эмалированный;Кухня;6490;3300;30;10\r\nDC-301;Часы настенные;Декор;7990;3600;18;6\r\nDC-302;Зеркало в раме;Декор;14990;7400;9;4\r\nST-401;Корзина плетёная;Хранение;4290;1900;50;15\r\nST-402;Контейнеры для круп, 5 шт.;Хранение;5990;2800;0;10\r\n',
+ clients:'Контрагент;БИН;Телефон;Город;Адрес;Контактное лицо\r\nТОО «Достык Маркет»;150940022213;+7 701 555 12 40;Алматы;пр. Достык, 52;Асем Ахметова\r\nИП Жумабаева Г.;880411400317;+7 705 555 31 18;Астана;ул. Кенесары, 14;Гульнара Жумабаева\r\nМагазин «Береке»;;+7 705 555 07 70;Шымкент;ул. Байтурсынова, 3;Ерлан\r\nТОО «Арман Трейд»;160240031176;+7 777 555 90 21;Караганда;ул. Ерубаева, 40;Арман Сейтов\r\n'};
+const wzWeak=()=>/^(1234|4321)$|^(\d)\2+$/.test(String(AUTH&&AUTH.pin||''));
+function wzDone(i){const S=D.settings||{};return i===0?!!S['Название']&&S['Название']!=='Моя компания'&&!wzWeak():i===1?cashStarts(S).set:i===2?D.team.length>1:i===3?D.products.length>0:i===4?D.clients.length>0:false}
+const wzTaken=()=>{const t={};(WZ.team||[]).forEach(m=>t[m.pin]=1);WZ.pins.forEach(m=>t[m.pin]=1);if(AUTH)t[AUTH.pin]=1;return t};
+const wzBlank=()=>({name:'',role:'Менеджер',city:(String(D.settings['Города']||'').split(',')[0]||'').trim(),graph:'Пн–Пт',shift:'09:00-18:00',plan:'',pin:impPin(wzTaken())});
+const wzF=(k,label,ph='',extra='')=>`<label class="field">${esc(label)}<input data-set="${esc(k)}" value="${esc(D.settings[k]??'')}" placeholder="${esc(ph)}" ${extra}></label>`;
+const wzFoot=(back,next)=>`<div class="wz-f">${back!=null?`<button class="btn ghost" type="button" data-wz="${back}">Назад</button>`:''}${next}</div>`;
+
+function renderWiz(){if(!isOwner()||!$('#v-start'))return;
+ const dirty=D.sales.length+D.invoices.length+D.expenses.length+D.marks.length;
+ $('#wz-clean').innerHTML=dirty?`<div class="card wz-warn"><b>В таблице уже есть данные:</b> ${D.sales.length} ${plural(D.sales.length,'строка','строки','строк')} продаж, ${D.products.length} ${plural(D.products.length,'товар','товара','товаров')}, ${D.clients.length} ${plural(D.clients.length,'клиент','клиента','клиентов')}, ${D.team.length} в команде.
+  <p class="hint">Если это демо или пробные записи — начните с чистого листа: всё удалится, останетесь вы с прежним PIN, настройки вернутся к исходным. Действие попадёт в журнал изменений.</p>
+  <div class="wz-row"><input id="wz-word" placeholder="Введите слово ОЧИСТИТЬ" autocomplete="off"><button class="btn danger" type="button" id="wz-cleanbtn">${ic('trash','s')}Удалить всё и начать заново</button></div></div>`:'';
+ $('#wz-steps').innerHTML=WZ_STEPS.map(([t,s],i)=>`<li><button type="button" data-wz="${i}" class="${i===WZ.step?'on':''}${wzDone(i)?' wz-ok':''}"${i===WZ.step?' aria-current="step"':''}><span class="wz-n">${wzDone(i)?ic('check','s'):i+1}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></button></li>`).join('');
+ $('#wz-body').innerHTML=[wz0,wz1,wz2,()=>wzImp('products'),()=>wzImp('clients'),wz5][WZ.step]()}
+function wzGo(i){if(WZ.step===1&&$('#wzf1'))wzSync1();if(WZ.step===2&&$('#wzf2'))wzSync2();WZ.step=Math.max(0,Math.min(5,+i||0));renderWiz();window.scrollTo(0,0)}
+
+/* шаг 1: компания и владелец */
+function wz0(){const S=D.settings,nm=S['Название']==='Моя компания'?'':S['Название']||'';
+ return `<form id="wzf0" novalidate><h2>Компания и владелец</h2>
+ <div class="two-f"><label class="field">Название компании<input id="wz-co" value="${esc(nm)}" placeholder="ТОО «Ваша компания»"></label>${wzF('Города','Города, где работаете — через запятую','Алматы, Астана')}</div>
+ <h3>Ваш вход</h3><p class="hint">${!wzWeak()?'PIN уже изменён. Оставьте поля пустыми или задайте новый.':'Сейчас вы вошли с PIN из инструкции. Придумайте свой: 4–8 цифр, его будете знать только вы.'}</p>
+ <div class="two-f"><label class="field">Ваше имя<input id="wz-on" value="${esc(D.me.name||'')}" autocomplete="name"></label><label class="field">Новый PIN<input id="wz-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="4–8 цифр"></label><label class="field">PIN ещё раз<input id="wz-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label></div>
+ <details${S['БИН компании']?' open':''}><summary><b>Реквизиты для счетов на оплату</b> <span class="mute">— можно заполнить позже</span></summary>
+ <div class="two-f" style="margin-top:12px">${wzF('БИН компании','БИН','12 цифр','inputmode="numeric" maxlength="12"')}${wzF('Руководитель','Руководитель','Фамилия И. О.')}${wzF('Адрес компании','Юридический адрес','г. Алматы, ул. …')}${wzF('Банк компании','Банк','АО «Kaspi Bank»')}${wzF('БИК банка','БИК','CASPKZKA')}${wzF('ИИК компании','ИИК (расчётный счёт)','KZ… 20 знаков')}${wzF('НДС, %','НДС, %','пусто — без НДС','inputmode="decimal"')}</div></details>
+ <p class="err" id="wz-err" role="alert"></p>${wzFoot(null,'<button class="btn primary">Сохранить и дальше</button>')}</form>`}
+async function wzSave0(){const err=$('#wz-err');err.textContent='';
+ const settings={'Название':$('#wz-co').value};$$('#wzf0 [data-set]').forEach(i=>settings[i.dataset.set]=i.value);
+ const name=$('#wz-on').value.trim().replace(/\s+/g,' '),p1=$('#wz-p1').value.trim(),p2=$('#wz-p2').value.trim();let owner=null;
+ if(p1||p2){if(p1!==p2){err.textContent='PIN не совпадают — введите одинаковые';$('#wz-p2').focus();return}owner={name,pin:p1}}
+ else if(wzWeak()){err.textContent='Придумайте новый PIN: PIN из инструкции знает каждый, кто её видел';$('#wz-p1').focus();return}
+ else if(name!==D.me.name)owner={name,pin:AUTH.pin};
+ try{wizSettings(settings);if(owner)wizOwner(owner)}catch(x){err.textContent=x.message;return}
+ const ok=await run(async()=>{const d=await api.saveCompany(AUTH,{settings,owner});if(owner){AUTH={name:owner.name,pin:owner.pin};store.set('u-auth',AUTH)}setData(d);return true},'Компания сохранена');
+ if(ok)wzGo(1)}
+
+/* шаг 2: деньги */
+function wz1(){const S=D.settings,st=cashStarts(S),M=cashMap(S),d=String(S['Дата начала учёта денег']||'').slice(0,10)||todayStr();
+ if(!WZ.accs)WZ.accs=cashAccs(S).map(n=>({n,v:st.by[n]!=null&&st.set?String(st.by[n]):''}));const names=WZ.accs.map(x=>x.n).filter(Boolean);
+ return `<form id="wzf1" novalidate><h2>Деньги</h2><p class="hint">Где лежат деньги компании и сколько там на дату начала учёта. С этого дня система считает остаток по каждому счёту отдельно: продажи, оплаты долгов и расходы попадают на счёт по способу оплаты.</p>
+ <label class="field" style="max-width:240px">Дата начала учёта<input type="date" id="wz-d" value="${esc(d)}" max="${todayStr()}"></label>
+ <table class="tbl wz-t"><thead><tr><th>Касса или счёт</th><th class="n">Остаток на эту дату, ₸</th><th></th></tr></thead><tbody>
+ ${WZ.accs.map((x,i)=>`<tr><td><input data-an="${i}" value="${esc(x.n)}" placeholder="Например, Halyk"></td><td class="n"><input data-av="${i}" value="${esc(x.v)}" inputmode="decimal" placeholder="0"></td><td>${WZ.accs.length>1?`<button class="btn ghost sm icon" type="button" data-adel="${i}" aria-label="Убрать ${esc(x.n)}" title="Убрать">${ic('x')}</button>`:''}</td></tr>`).join('')}</tbody></table>
+ <div><button class="btn sm" type="button" id="wz-aadd">${ic('plus','s')}Ещё касса или счёт</button></div>
+ <h3>Куда идут оплаты</h3><p class="hint">Какой способ оплаты на кассе попадает на какой счёт.</p>
+ <div class="two-f">${CASH_PAYS.map(p=>{const cur=cashAccOf(S,p,M);return `<label class="field">${esc(p)}<select data-pm="${esc(p)}">${opts(names,names.includes(cur)?cur:names[names.length-1])}</select></label>`}).join('')}</div>
+ <p class="err" id="wz-err" role="alert"></p>${wzFoot(0,'<button class="btn primary">Сохранить и дальше</button>')}</form>`}
+function wzSync1(){const pm={};$$('#wzf1 [data-pm]').forEach(s=>pm[s.dataset.pm]=s.value);WZ.pm=pm;WZ.accs=$$('#wzf1 [data-an]').map((i,k)=>({n:i.value.trim().replace(/\s+/g,' '),v:$(`#wzf1 [data-av="${k}"]`).value.trim()}))}
+async function wzSave1(){wzSync1();const err=$('#wz-err');err.textContent='';const A=WZ.accs.filter(x=>x.n),date=$('#wz-d').value,by={};
+ if(!A.length){err.textContent='Нужен хотя бы один счёт';return}if(A.some(x=>/[,;→]/.test(x.n))){err.textContent='В названии счёта не должно быть запятых, «;» и стрелок';return}
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||date>todayStr()){err.textContent='Укажите дату начала учёта — сегодня или раньше';return}
+ for(const x of A){const v=x.v===''?0:stmtNum(x.v);if(v==null){err.textContent=`Остаток «${x.n}» — не число`;return}by[x.n]=v}
+ const names=A.map(x=>x.n),settings={'Кассы и счета':names.join(', '),'Куда идут оплаты':CASH_PAYS.map(p=>p+' → '+(names.includes(WZ.pm[p])?WZ.pm[p]:names[names.length-1])).join('; ')};
+ try{wizSettings(settings)}catch(x){err.textContent=x.message;return}
+ const ok=await run(async()=>{setData(await api.saveCompany(AUTH,{settings}));setData(await api.setCashStart(AUTH,by,date));return true},'Счета и остатки сохранены');
+ if(ok){WZ.accs=null;wzGo(2)}}
+
+/* шаг 3: сотрудники */
+function wz2(){const others=D.team.filter(t=>t.name!==D.me.name),cities=String(D.settings['Города']||'').split(',').map(s=>s.trim()).filter(Boolean);
+ if(!WZ.team)WZ.team=others.length?[]:[wzBlank(),wzBlank()];
+ return `<form id="wzf2" novalidate><h2>Сотрудники</h2><p class="hint">Менеджер продаёт и видит только свои продажи и свой процент. Кладовщик собирает заявки и принимает товар, денег не видит. PIN придуман за вас — его можно поменять.</p>
+ ${others.length?`<p class="hint"><b>Уже в команде:</b> ${others.map(t=>esc(t.name)+' — '+esc(String(t.role).toLowerCase())).join(', ')}. Изменить их можно в разделе «Сотрудники».</p>`:''}
+ ${WZ.team.length?`<div class="scroll"><table class="tbl wz-t"><thead><tr><th>Имя и фамилия</th><th>Роль</th><th>Город</th><th>График</th><th>Смена</th><th class="n">План в месяц, ₸</th><th>PIN</th><th></th></tr></thead><tbody>
+ ${WZ.team.map((m,i)=>`<tr data-i="${i}"><td data-l="Имя и фамилия"><input data-k="name" value="${esc(m.name)}" placeholder="Айгерим Касымова" aria-label="Имя"></td><td data-l="Роль"><select data-k="role" aria-label="Роль">${opts(['Менеджер','Кладовщик'],m.role)}</select></td>
+  <td data-l="Город"><input data-k="city" list="wz-cities" value="${esc(m.city)}" aria-label="Город"></td><td data-l="График"><select data-k="graph" aria-label="График">${opts(ATT_GRAPHS,m.graph)}</select></td>
+  <td data-l="Смена"><input data-k="shift" value="${esc(m.shift)}" placeholder="09:00-18:00" aria-label="Смена"${m.graph==='Без графика'?' disabled':''}></td><td class="n" data-l="План, ₸"><input data-k="plan" value="${esc(m.plan)}" inputmode="decimal" placeholder="0" aria-label="План"${m.role!=='Менеджер'?' disabled':''}></td>
+  <td data-l="PIN"><span class="wz-pin"><input data-k="pin" value="${esc(m.pin)}" inputmode="numeric" maxlength="8" aria-label="PIN"><button class="btn ghost sm icon" type="button" data-repin="${i}" title="Другой PIN" aria-label="Другой PIN">${ic('undo','s')}</button></span></td>
+  <td class="wz-del"><button class="btn ghost sm icon" type="button" data-tdel="${i}" title="Убрать строку" aria-label="Убрать строку">${ic('x')}</button></td></tr>`).join('')}
+ </tbody></table></div>`:''}<datalist id="wz-cities">${cities.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <div><button class="btn sm" type="button" id="wz-tadd">${ic('plus','s')}${WZ.team.length?'Ещё сотрудник':'Добавить сотрудников'}</button></div>
+ ${wzPins()}
+ <p class="err" id="wz-err" role="alert"></p>${wzFoot(1,WZ.team.length?'<button class="btn primary">Сохранить сотрудников</button>':`<button class="btn primary" type="button" data-wz="3">${others.length?'Дальше':'Пропустить'}</button>`)}</form>`}
+function wzSync2(){$$('#wzf2 tr[data-i]').forEach(tr=>{const m=WZ.team[+tr.dataset.i];if(m)$$('[data-k]',tr).forEach(i=>m[i.dataset.k]=i.value)})}
+async function wzSave2(){wzSync2();const err=$('#wz-err');err.textContent='';const L=WZ.team.filter(m=>m.name.trim());if(!L.length){WZ.team=[];wzGo(3);return}
+ try{L.forEach((m,n)=>wizMember(m,n))}catch(x){err.textContent=x.message;return}
+ const list=L.map(m=>({name:m.name,role:m.role,city:m.city,graph:m.graph,shift:m.shift,plan:m.role==='Менеджер'?stmtNum(m.plan)||0:0,pin:m.pin}));
+ const ok=await run(async()=>{setData(await api.importTeam(AUTH,list));return true},'Сотрудники добавлены — раздайте им PIN');
+ if(ok){L.forEach(m=>{const M=wizMember(m,0);WZ.pins=WZ.pins.filter(p=>p.name!==M.name).concat({name:M.name,role:M.role,pin:M.pin})});WZ.team=[];renderWiz()}}
+function wzPins(){if(!WZ.pins.length)return '';
+ return `<div class="card wz-pins"><b>PIN для раздачи</b><p class="hint">Передайте каждому его PIN лично. Посмотреть PIN позже нельзя — только задать новый в карточке сотрудника.</p>
+ <table class="tbl"><tbody>${WZ.pins.map(p=>`<tr><td>${esc(p.name)}</td><td class="mute">${esc(String(p.role).toLowerCase())}</td><td class="n"><b class="mono">${esc(p.pin)}</b></td></tr>`).join('')}</tbody></table>
+ <div><button class="btn sm" type="button" id="wz-pcopy">${ic('copy','s')}Скопировать список</button></div></div>`}
+
+/* шаги 4–5: товары и клиенты из файла */
+function wzImp(kind){const P=kind==='products',I=WZ.imp[kind],have=P?D.products.length:D.clients.length,st=WZ.step;
+ let h=`<div class="wz-imp"><h2>${P?'Товары':'Клиенты'}</h2><p class="hint">${P?'Загрузите список из Excel или выгрузки 1С: артикул, наименование, цена, себестоимость, остаток. Колонки узнаются по заголовкам, порядок неважен; лишние колонки пропускаются.':'Загрузите список клиентов: название, БИН, телефон, город, адрес. Обязательна только колонка с названием. Шаг можно пропустить — клиенты появляются сами при продажах.'}</p>
+ ${have?`<p class="hint"><b>Сейчас в системе ${have} ${P?plural(have,'товар','товара','товаров'):plural(have,'клиент','клиента','клиентов')}.</b> Совпадающие по ${P?'артикулу':'названию'} обновятся, новые добавятся.</p>`:''}`;
+ if(!I){h+=`<label class="drop" id="wz-drop"><input type="file" id="wz-file" data-kind="${kind}" accept=".xlsx,.csv,.txt,.tsv"><span>${ic('file')}<b>Выберите файл</b><small>или перетащите сюда · .xlsx или .csv</small></span></label>
+  <details><summary class="mute">Вставить строки из Excel</summary><textarea id="wz-paste" rows="5" placeholder="Скопируйте таблицу вместе со строкой заголовков и вставьте сюда"></textarea><button class="btn sm" type="button" id="wz-parse" data-kind="${kind}">Разобрать</button></details>
+  <div class="chips"><button class="btn sm ghost" type="button" id="wz-sample" data-kind="${kind}">${ic('file','s')}Скачать образец файла</button>${isGas?'':`<button class="btn sm ghost" type="button" id="wz-demo" data-kind="${kind}">Взять пример</button>`}</div>`}
+ else{const R=I.rows,cols=P?[['sku','Артикул'],['name','Наименование'],['cat','Категория'],['price','Цена',1],['cost','Себестоимость',1],['stock','Остаток']]:[['name','Клиент'],['bin','БИН / ИИН'],['phone','Телефон'],['city','Город'],['address','Адрес'],['contact','Контакт']];
+  const keyOf=o=>String(P?o.sku:o.name).trim().toLowerCase(),exist=new Set((P?D.products.map(p=>p.sku):D.clients.map(c=>c.name)).map(s=>String(s).trim().toLowerCase())),upd=R.filter(o=>exist.has(keyOf(o))).length;
+  h+=`<div class="wz-bdgs"><span class="bdg ok">${P?'товаров':'клиентов'} в файле: ${R.length}</span>${upd?`<span class="bdg nt">обновятся: ${upd}</span><span class="bdg acc">новых: ${R.length-upd}</span>`:''}${I.errs.length?`<span class="bdg bad">с ошибками: ${I.errs.length}</span>`:''}${I.dup?`<span class="bdg warn">повторы в файле: ${I.dup} — взята последняя строка</span>`:''}</div>
+  <p class="hint">Колонки файла: ${I.cols.map(esc).join(', ')}.</p>
+  ${I.errs.length?`<div class="wz-errs"><b>Эти строки не загрузятся:</b><ul>${I.errs.slice(0,8).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>${I.errs.length>8?`<p class="hint">и ещё ${I.errs.length-8}</p>`:''}<p class="hint">Исправьте их в файле и загрузите снова — или загрузите остальные сейчас.</p></div>`:''}
+  ${R.length?`<div class="scroll"><table class="tbl"><thead><tr>${cols.map(c=>`<th${c[2]?' class="n"':''}>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${R.slice(0,8).map(o=>`<tr>${cols.map(c=>`<td${c[2]?' class="n"':''}>${o[c[0]]==null||o[c[0]]===''?'<span class="mute">—</span>':c[2]?esc(money(o[c[0]])):esc(o[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${R.length>8?`<p class="hint">Показаны первые 8 из ${R.length}.</p>`:''}`:''}
+  <div class="chips"><button class="btn sm ghost" type="button" id="wz-back" data-kind="${kind}">Другой файл</button>${R.length?`<button class="btn sm primary" type="button" id="wz-load" data-kind="${kind}">${ic('check','s')}Загрузить ${R.length} ${P?plural(R.length,'товар','товара','товаров'):plural(R.length,'клиента','клиента','клиентов')}</button>`:''}</div>`}
+ return h+`<p class="err" id="wz-err" role="alert"></p>${wzFoot(st-1,`<button class="btn${have?' primary':''}" type="button" data-wz="${st+1}">${have?'Дальше':'Пропустить'}</button>`)}</div>`}
+async function fileTable(f){if(/\.xls$/i.test(f.name))throw Error('Старый формат .xls не поддерживается: сохраните файл как .xlsx или CSV.');
+ if(/\.xlsx$/i.test(f.name))return await readXlsx(await f.arrayBuffer());const b=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1251').decode(b);return t}
+async function wzLoad(kind,src){const err=$('#wz-err');if(err)err.textContent='';try{const T=src instanceof File?await fileTable(src):src;const P=impParse(kind,T);
+ if(!P.cols.length)throw Error(P.errs[0]);WZ.imp[kind]=P;renderWiz()}catch(e){if($('#wz-err'))$('#wz-err').textContent=e.message||String(e)}}
+async function wzImport(kind){const I=WZ.imp[kind];if(!I||!I.rows.length)return;const P=kind==='products';
+ const ok=await run(async()=>{const r=await api.importRef(AUTH,kind,I.rows);setData(r.data);toast(`${P?'Товары':'Клиенты'}: добавлено ${r.added}, обновлено ${r.updated}`);return true});
+ if(ok){WZ.imp[kind]=null;renderWiz()}}
+function wzSample(kind){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+impSample(kind)],{type:'text/csv;charset=utf-8'}));a.download=kind==='products'?'товары-образец.csv':'клиенты-образец.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* шаг 6: готово */
+const wzUrl=()=>String(D.settings['Адрес экрана для телефонов']||D.appUrl||'').trim()||(isGas&&!API_URL?'':location.origin+location.pathname);
+function wz5(){const url=wzUrl(),miss=[0,1,2,3].filter(i=>!wzDone(i));
+ return `<h2>Готово к работе</h2>
+ <ul class="wz-sum">${WZ_STEPS.slice(0,5).map(([t],i)=>`<li class="${wzDone(i)?'ok':''}"><button class="lnk" type="button" data-wz="${i}">${wzDone(i)?ic('check','s'):ic('x','s')}<span>${esc(t)}${wzDone(i)?'':i===4?' — пропущено, можно позже':' — не заполнено'}</span></button></li>`).join('')}</ul>
+ <h3>Ссылка для сотрудников</h3>${url?`<div class="wz-link"><code id="wz-url">${esc(url)}</code><button class="btn sm" type="button" id="wz-lcopy">${ic('copy','s')}Скопировать</button></div><p class="hint">Отправьте её в рабочий чат, а PIN — каждому лично. Вход с телефона без Google-аккаунта.</p>`:'<p class="hint">Ссылку даст тот, кто устанавливал систему: меню таблицы «Учётка → Ссылка на веб-приложение».</p>'}
+ ${wzPins()}
+ <h3>Что дальше</h3><ul class="wz-next">
+  <li><b>QR-коды для отметки прихода</b> — «Сотрудники → QR-коды»: распечатайте и повесьте у входа на каждой точке.</li>
+  <li><b>Утренняя сводка в Telegram</b> — меню таблицы «Учётка → Включить утреннюю сводку в Telegram».</li>
+  <li><b>Банковская выписка</b> — «Финансы → Деньги → Загрузить выписку», раз в неделю.</li>
+  <li><b>Планы менеджеров</b> — «Анализ → План на месяц».</li></ul>
+ <p class="err" id="wz-err" role="alert"></p>${wzFoot(4,`<button class="btn primary" type="button" id="wz-finish"${miss.includes(0)?' disabled title="Сначала заполните шаг «Компания и владелец»"':''}>${ic('check','s')}Завершить настройку</button>`)}`}
+async function wzFinish(){const miss=[1,2,3].filter(i=>!wzDone(i)).map(i=>WZ_STEPS[i][0]);
+ if(miss.length&&!await ask('Завершить настройку?',`Не заполнено: ${miss.join(', ')}. Это можно сделать позже в разделах «Финансы», «Сотрудники» и «Склад».`,'Завершить'))return;
+ const ok=await run(async()=>{setData(await api.finishSetup(AUTH));return true},'Настройка завершена — можно работать');
+ if(ok){WZ={step:0,pins:[],imp:{},seen:true};location.hash='#dash'}}
+async function wzClean(word){if(String(word||'').trim().toUpperCase()!=='ОЧИСТИТЬ'){toast('Введите слово ОЧИСТИТЬ — это защита от случайного нажатия');return}
+ if(!await ask('Удалить все данные?','Удалятся товары, продажи, клиенты, сотрудники, деньги и журнал. Останетесь вы с прежним PIN. Отменить это нельзя.','Удалить всё'))return;
+ const ok=await run(async()=>{setData(await api.startClean(AUTH,word));return true},'Данные удалены — начните с шага «Компания»');
+ if(ok){WZ={step:0,pins:[],imp:{},seen:true};cart=[];saveCart();if(location.hash!=='#start')location.hash='#start';else renderWiz()}}
 
 /* долги: нам должны и мы должны */
 function renderFinDebt(){const R=FS.recv,B=R.buckets,tot=R.tot||1,ov=FS.pay.list.filter(o=>o.over);
@@ -4083,7 +4486,7 @@ async function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('
 async function doLogin(a){$('#lg-err').textContent='';$('#lg-go').disabled=true;$('#lg-go').textContent='Вхожу…';
  try{const d=await api.login(a);AUTH=a;store.set('u-auth',a);setData(d);$('#login').hidden=true;$('#app').hidden=false;route();afterLogin()}
  catch(e){$('#lg-err').textContent=e.message||String(e)}finally{$('#lg-go').disabled=false;$('#lg-go').textContent='Войти'}}
-function logout(){AUTH=null;store.del('u-auth');cart=[];saveCart();showLogin()}
+function logout(){WZ={step:0,pins:[],imp:{},seen:false};AUTH=null;store.del('u-auth');cart=[];saveCart();showLogin()}
 
 const ROLE_RU={owner:'Владелец',manager:'Менеджер',stock:'Кладовщик'};
 const views=()=>ROLEV[D.me.role]||ROLEV.manager;
@@ -4091,7 +4494,7 @@ function setData(d){D=d||{};for(const k of ['products','sales','debts','team','r
  LG=buildLedger();RQ=buildRQ();RC=receipts();IV=buildIV();FS=isOwner()?finStats(D,new Date(),60):null;finBadge();
  const name=D.settings['Название']||'Учётка';$('#co').textContent=name;$('#co-m').textContent=name;$('#lg-co').textContent=name;
  const own=isOwner(),V=views();$('#me-name').textContent=D.me.name||'';$('#me-role').textContent=(ROLE_RU[D.me.role]||'Менеджер')+(D.me.city?' · '+D.me.city:'');$('#me-ava').textContent=ini(D.me.name);$('#me-m').textContent=own?'владелец':String(D.me.name||'').split(' ')[0];
- $$('nav a').forEach(a=>{a.hidden=!V.includes(a.getAttribute('href').slice(1))});
+ $$('nav a').forEach(a=>{a.hidden=!V.includes(a.getAttribute('href').slice(1))});$('#nav-start').hidden=!wizOn();
  $('#nav-team').textContent=own?'Сотрудники':'Моё';$('#d-team').hidden=!own;$('nav a[href="#team"]').classList.toggle('deskonly',own);
  const owe=LG.clients.filter(x=>x.bal>0).length,nb=$('#nb-debts');nb.hidden=!owe;nb.textContent=owe;
  const op=[...RQ.values()].filter(q=>OPEN[q.status]).length,ns=$('#nb-stock');ns.hidden=!op||!canStock();ns.textContent=op;ns.style.background='var(--acc-soft)';ns.style.color='var(--acc)';
@@ -4101,11 +4504,12 @@ function setData(d){D=d||{};for(const k of ['products','sales','debts','team','r
  if(V.includes('stock'))renderStock();
  if(V.includes('team'))renderTeam();renderShiftPill();
  if(V.includes('audit')){renderAuditFilters();renderAudit()}}
-const VIEWS=['sale','dash','log','ana','fin','team','debts','clients','stock','audit'];
+const VIEWS=['start','sale','dash','log','ana','fin','team','debts','clients','stock','audit'];
 function route(){if(!$('#login').hidden)return;const V=views();let v=location.hash.slice(1);if(!V.includes(v))v=isOwner()?'dash':V[0];
+ if(wizOn()&&!WZ.seen){WZ.seen=true;v='start';if(location.hash!=='#start')history.replaceState(null,'','#start')}if(v==='start'&&!wizOn())v=isOwner()?'dash':V[0];
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});openCart(false);
  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='dash')drawChart();if(v==='team')renderTeam();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();window.scrollTo(0,0)}
+ if(v==='start')renderWiz();if(v==='dash')drawChart();if(v==='team')renderTeam();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- события ---------- */
@@ -4242,6 +4646,33 @@ $('#fn-tab').addEventListener('click',e=>{const b=e.target.closest('[data-v]');i
 $('#fn-mon').addEventListener('change',e=>{fnMon=+e.target.value;renderFin()});
 $('#fn-h').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){fnH=+b.dataset.p;store.set('u-fnh',fnH);renderFin()}});
 $('#fn-new').addEventListener('click',()=>openExpense(null));
+$('#v-start').addEventListener('click',e=>{const t=e.target.closest('[data-wz],#wz-aadd,[data-adel],#wz-tadd,[data-tdel],[data-repin],#wz-pcopy,#wz-parse,#wz-sample,#wz-demo,#wz-back,#wz-load,#wz-lcopy,#wz-finish,#wz-cleanbtn');if(!t)return;
+ if(t.dataset.wz!=null){wzGo(t.dataset.wz);return}
+ if(t.id==='wz-aadd'){wzSync1();WZ.accs.push({n:'',v:''});renderWiz();const L=$$('#wzf1 [data-an]');L[L.length-1].focus();return}
+ if(t.dataset.adel!=null){wzSync1();WZ.accs.splice(+t.dataset.adel,1);renderWiz();return}
+ if(t.id==='wz-tadd'){wzSync2();WZ.team.push(wzBlank());renderWiz();const L=$$('#wzf2 [data-k="name"]');L[L.length-1].focus();return}
+ if(t.dataset.tdel!=null){wzSync2();WZ.team.splice(+t.dataset.tdel,1);renderWiz();return}
+ if(t.dataset.repin!=null){wzSync2();WZ.team[+t.dataset.repin].pin=impPin(wzTaken());renderWiz();return}
+ if(t.id==='wz-pcopy'){copyText(WZ.pins.map(p=>`${p.name} — PIN ${p.pin}`).join('\n'),'Список PIN скопирован');return}
+ if(t.id==='wz-lcopy'){copyText(wzUrl(),'Ссылка скопирована');return}
+ if(t.id==='wz-parse'){const v=$('#wz-paste').value.trim();if(v)wzLoad(t.dataset.kind,v);return}
+ if(t.id==='wz-sample'){wzSample(t.dataset.kind);return}
+ if(t.id==='wz-demo'){wzLoad(t.dataset.kind,WZ_DEMO[t.dataset.kind]);return}
+ if(t.id==='wz-back'){WZ.imp[t.dataset.kind]=null;renderWiz();return}
+ if(t.id==='wz-load'){wzImport(t.dataset.kind);return}
+ if(t.id==='wz-finish'){wzFinish();return}
+ if(t.id==='wz-cleanbtn'){wzClean($('#wz-word').value);return}});
+$('#v-start').addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;if(id==='wzf0')wzSave0();else if(id==='wzf1')wzSave1();else if(id==='wzf2')wzSave2()});
+$('#v-start').addEventListener('change',e=>{const t=e.target;if(t.id==='wz-file'&&t.files[0]){wzLoad(t.dataset.kind,t.files[0]);return}
+ if(t.dataset.an!=null){wzSync1();renderWiz();return}
+ if(t.closest('#wzf2')&&(t.dataset.k==='role'||t.dataset.k==='graph')){wzSync2();renderWiz()}});
+$('#v-start').addEventListener('dragover',e=>{const d=e.target.closest('#wz-drop');if(d){e.preventDefault();d.classList.add('over')}});
+$('#v-start').addEventListener('dragleave',e=>{const d=e.target.closest('#wz-drop');if(d)d.classList.remove('over')});
+$('#v-start').addEventListener('drop',e=>{const d=e.target.closest('#wz-drop');if(!d)return;e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0],i=$('#wz-file');if(f&&i)wzLoad(i.dataset.kind,f)});
+$('#wz-try').addEventListener('click',async()=>{if(!isOwner()){toast('Войдите как владелец (PIN 1234)');return}
+ if(!await ask('Попробовать первый запуск?','Демо-данные удалятся, и откроется мастер, как у нового клиента. Вернуть пример можно кнопкой «Сбросить демо».','Начать с нуля'))return;
+ const ok=await run(async()=>{setData(await api.startClean(AUTH,'ОЧИСТИТЬ'));return true});if(ok){WZ={step:0,pins:[],imp:{},seen:true};cart=[];saveCart();if(location.hash!=='#start')location.hash='#start';else route()}});
+
 $('#cs-move').addEventListener('click',()=>openMove('Перевод'));$('#cs-recon').addEventListener('click',()=>openRecon());$('#cs-import').addEventListener('click',()=>openImport());$('#cs-start').addEventListener('click',openStart);
 $('#cs-accs').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const x=FS.cash.list.find(a=>a.name===b.dataset.acc);if(x&&x.legacy)openStart();else openAcc(b.dataset.acc)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goacc]');if(!g)return;fnTab='cash';store.set('u-fntab',fnTab);setTimeout(()=>{if(FS&&FS.cash)openAcc(g.dataset.goacc)},60)});
