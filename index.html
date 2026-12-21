@@ -505,6 +505,9 @@ a.kpi:hover{border-color:var(--acc-line)}
 .wz-sum .lnk{display:flex;gap:8px;align-items:center;font:inherit;background:none;border:0;padding:0;cursor:pointer;color:var(--mute);text-align:left}
 .wz-sum li.ok .lnk{color:var(--ink)}.wz-sum li.ok svg{color:var(--ok)}.wz-sum li:not(.ok) svg{color:var(--bad)}
 .wz-link{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wz-link code{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;word-break:break-all;font-size:14px}
+#set-body,#set-f{display:grid;gap:16px}#set-body{max-width:980px}#set-body .hint{margin:4px 0 14px}#set-body .field.wide{grid-column:1/-1}#set-body textarea{width:100%;resize:vertical}#set-body .two-f{align-items:start;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}#set-body .field small{font-weight:400}#set-body .wide{grid-column:1/-1}.set-sub{display:block;font-size:14px;font-weight:550;color:var(--ink2);margin:4px 0 8px}#set-body #set-map{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#set-own .wz-f{margin-top:18px}#set-body .card>.hint:last-child{margin-bottom:0}
+.set-bar{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 8px 30px rgba(20,25,40,.14);z-index:5}.set-bar .err{margin-right:auto}.set-bar[hidden]{display:none}
+@media (max-width:900px){.set-bar{bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media (max-width:900px){.wz{grid-template-columns:1fr}.wz-steps{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.wz-steps small{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -513,7 +516,7 @@ a.kpi:hover{border-color:var(--acc-line)}
 <div class="login" id="login">
   <form class="lcard" id="lform" novalidate>
     <div class="logo"><span class="mark">У</span><div><b id="lg-co">Учётка</b><small>продажи · команда · склад</small></div></div>
-    <div><h1>Вход</h1><p class="sub">Выберите себя и введите PIN. Его выдаёт владелец.</p><p class="hint" id="lg-at" hidden style="color:var(--acc);font-weight:550;margin:6px 0 0">Войдите, чтобы отметить приход или уход.</p></div>
+    <div><h1>Вход</h1><p id="lg-sub" class="sub">Выберите себя и введите PIN. Его выдаёт владелец.</p><p class="hint" id="lg-at" hidden style="color:var(--acc);font-weight:550;margin:6px 0 0">Войдите, чтобы отметить приход или уход.</p></div>
     <label class="field">Сотрудник<select id="lg-name"></select></label>
     <label class="field">PIN<input id="lg-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••"></label>
     <p class="err" id="lg-err" role="alert"></p>
@@ -537,6 +540,7 @@ a.kpi:hover{border-color:var(--acc-line)}
       <a href="#clients"><i data-ic="star"></i><span>Клиенты</span></a>
       <a href="#stock"><i data-ic="box"></i><span>Склад</span><em class="cnt" id="nb-stock" hidden></em></a>
       <a href="#audit" class="deskonly"><i data-ic="history"></i><span>Изменения</span></a>
+      <a href="#set" class="deskonly"><i data-ic="gear"></i><span>Настройки</span></a>
     </nav>
     <div class="side-foot">
       <div class="demo-box" id="demo-box" hidden><b>Демо-данные</b><span class="mute">Примерная оптовая компания в тенге. Хранится только в этом браузере.</span><button class="btn sm" id="reset" type="button">Сбросить демо</button><button class="btn sm ghost" id="wz-try" type="button" style="white-space:normal;text-align:left">Попробовать первый запуск</button></div>
@@ -546,7 +550,7 @@ a.kpi:hover{border-color:var(--acc-line)}
   </aside>
 
   <div>
-    <div class="mtop"><span class="mark">У</span><b id="co-m">Учётка</b><span class="r"><span class="bdg nt" id="demo-m" hidden>демо</span><a class="bdg" id="me-shift-m" href="#team" hidden style="text-decoration:none"></a><span class="bdg acc" id="me-m"></span><button class="btn ghost sm icon" id="logout-m" type="button" aria-label="Выйти"><i data-ic="logout"></i></button></span></div>
+    <div class="mtop"><span class="mark">У</span><b id="co-m">Учётка</b><span class="r"><span class="bdg nt" id="demo-m" hidden>демо</span><a class="bdg" id="me-shift-m" href="#team" hidden style="text-decoration:none"></a><span class="bdg acc" id="me-m"></span><a class="btn ghost sm icon" id="set-m" href="#set" aria-label="Настройки" title="Настройки" hidden><i data-ic="gear"></i></a><button class="btn ghost sm icon" id="logout-m" type="button" aria-label="Выйти"><i data-ic="logout"></i></button></span></div>
     <main>
       <section id="v-sale" hidden>
         <div class="pos">
@@ -745,7 +749,7 @@ a.kpi:hover{border-color:var(--acc-line)}
           <div class="alegend"><span><i class="gc ok">8,5</i>отработано часов</span><span><i class="gc lt">8</i>опоздание или ранний уход</span><span><i class="gc bad">?</i>нет отметок и причины</span><span><i class="gc abs">ОТ</i>отпуск, больничный, отгул…</span><span><i class="gc bad">ПР</i>прогул, неявка</span><span><i class="gc pl">9–18</i>смена по графику</span><span><i class="gc off">·</i>выходной</span><span><i class="gc ov pl">9–18</i>замена в графике</span><span><i class="gc rq pl">9–18</i>заявка ждёт решения</span></div></div></div>
         <div id="t-sheet" hidden><div class="card"><div class="card-h"><h2 id="sh-h">Табель</h2><button class="btn sm" id="sh-copy" type="button"><i data-ic="copy"></i>Скопировать для Excel</button></div>
           <div class="scroll"><table class="tbl" id="sh-tbl"></table></div><div class="alegend" id="sh-leg"></div>
-          <p class="hint" style="margin-top:10px">Часы — по отметкам, минус обед (лист «Настройки», «Обед, мин»), если день длиннее 5 часов. Опоздание — приход позже начала смены больше чем на допуск («Допуск опоздания, мин»). Если уход не отмечен, часы считаются до конца смены. В копии для Excel — табель по дням: Я и часы, В — выходной, коды отсутствий.</p></div></div>
+          <p class="hint" style="margin-top:10px">Часы — по отметкам, минус обед (раздел «Настройки», «Обед, мин»), если день длиннее 5 часов. Опоздание — приход позже начала смены больше чем на допуск («Допуск опоздания, мин»). Если уход не отмечен, часы считаются до конца смены. В копии для Excel — табель по дням: Я и часы, В — выходной, коды отсутствий.</p></div></div>
         <div id="t-me" hidden>
           <div class="card" id="me-today" style="margin-bottom:14px"></div>
           <div class="kpis" id="me-kpis"></div>
@@ -825,6 +829,11 @@ a.kpi:hover{border-color:var(--acc-line)}
         <div class="phead"><div><h1>Первый запуск</h1><p class="sub">Шесть шагов, около 15 минут. Каждый шаг сохраняется сразу — можно прерваться и вернуться.</p></div></div>
         <div id="wz-clean"></div>
         <div class="wz"><ol class="wz-steps" id="wz-steps"></ol><div class="card wz-body" id="wz-body"></div></div>
+      </section>
+
+      <section id="v-set" hidden>
+        <div class="phead"><div><h1>Настройки</h1><p class="sub">Видит и меняет только владелец. Каждое изменение попадает в журнал.</p></div></div>
+        <div id="set-body"></div>
       </section>
 
       <section id="v-audit" hidden>
@@ -2066,14 +2075,14 @@ var DEFAULT_SETTINGS = [
 
 /* ---------- первый запуск: проверки мастера (общие для сервера и демо) ---------- */
 var WIZ_KEY = 'Мастер настройки';
-/** Настройки, которые меняет мастер первого запуска (остальные — в листе «Настройки»). */
+/** Настройки, которые меняет мастер первого запуска (остальные — в разделе «Настройки»). */
 var COMPANY_KEYS = ['Название', 'Города', 'БИН компании', 'Адрес компании', 'Руководитель', 'Банк компании', 'БИК банка', 'ИИК компании', 'НДС, %', 'Кассы и счета', 'Куда идут оплаты'];
 
 /** Проверяет и чистит реквизиты: {ключ: значение} → то же, но аккуратно; ошибка — исключением. */
 function wizSettings(S) {
   var out = {};
   Object.keys(S || {}).forEach(function (k) {
-    if (COMPANY_KEYS.indexOf(k) < 0) throw new Error('Настройку «' + k + '» меняют в листе «Настройки»');
+    if (COMPANY_KEYS.indexOf(k) < 0) throw new Error('Настройку «' + k + '» меняют в разделе «Настройки»');
     var v = String(S[k] == null ? '' : S[k]).trim().replace(/\s+/g, ' ').slice(0, 300);
     if (k === 'Название' && !v) throw new Error('Укажите название компании');
     if (k === 'БИН компании' && v && !/^\d{12}$/.test(v)) throw new Error('БИН компании — 12 цифр');
@@ -2125,6 +2134,59 @@ function wizMember(m, n) {
   return { name: name, role: role, pin: pin, city: String(m.city || '').trim().slice(0, 60), plan: Math.max(+m.plan || 0, 0),
     p1: mgr ? (m.p1 == null || m.p1 === '' ? 3 : +m.p1 || 0) : 0, p2: mgr ? (m.p2 == null || m.p2 === '' ? 5 : +m.p2 || 0) : 0,
     graph: g, shift: shift, line: line };
+}
+
+/* ---------- раздел «Настройки»: поля и проверки (общие для сервера и экрана) ---------- */
+var PIN_KEY = 'PIN владельца'; /* «Выдан» — PIN из приглашения, его знает не только владелец */
+/** Группы: [заголовок, пояснение, поля]. Поле: [ключ, подпись, вид, мин, макс, подсказка]. Вид: t — текст, l — список, m — способ оплаты → счёт (на экране выбор), n — число, y — Да/Нет. */
+var SET_GROUPS = [
+  ['Компания', 'Название видно сотрудникам при входе, города — в продажах и точках отметки.', [
+    ['Название', 'Название', 't'], ['Города', 'Города через запятую', 't']]],
+  ['Реквизиты для счетов на оплату', 'Печатаются в счёте.', [
+    ['БИН компании', 'БИН', 't', 0, 0, '12 цифр'], ['Руководитель', 'Руководитель', 't', 0, 0, 'Фамилия И. О.'], ['Адрес компании', 'Юридический адрес', 't'], ['Банк компании', 'Банк', 't'], ['БИК банка', 'БИК', 't'],
+    ['ИИК компании', 'ИИК (расчётный счёт)', 't', 0, 0, 'KZ… 20 знаков'], ['Кбе', 'Кбе', 't'], ['Код назначения платежа', 'Код назначения платежа', 't'], ['НДС, %', 'НДС, %', 't', 0, 0, 'пусто — без НДС'], ['Срок оплаты счёта, дней', 'Срок оплаты счёта, дней', 'n', 1, 365]]],
+  ['Деньги', 'Остатки на начало меняются в «Финансах».', [
+    ['Кассы и счета', 'Кассы и счета через запятую', 'l'], ['Куда идут оплаты', 'Куда идут оплаты', 'm'], ['Статьи расходов', 'Статьи расходов через запятую', 'l'],
+    ['Неснижаемый остаток', 'Неснижаемый остаток, ₸', 'n', 0, 1e12, 'ниже него — предупреждение'], ['Отсрочка поставщику, дней', 'Отсрочка поставщику, дней', 'n', 0, 365]]],
+  ['Клиенты и долги', 'Категория клиента считается по рейтингу от 0 до 100, скидка подставляется на кассе.', [
+    ['Срок долга, дней', 'Срок долга, дней', 'n', 1, 365], ['Категория A от', 'Категория A — рейтинг от', 'n', 1, 100], ['Категория B от', 'Категория B — рейтинг от', 'n', 0, 99],
+    ['Скидка A, %', 'Скидка A, %', 'n', 0, 50], ['Скидка B, %', 'Скидка B, %', 'n', 0, 50], ['Скидка C, %', 'Скидка C, %', 'n', 0, 50], ['Порог претензий, %', 'Порог претензий, %', 'n', 1, 100]]],
+  ['Сотрудники', 'Правила для отметок и табеля.', [
+    ['Допуск опоздания, мин', 'Допуск опоздания, мин', 'n', 0, 120], ['Обед, мин', 'Обед, мин', 'n', 0, 180, 'вычитается из дня длиннее 5 часов'], ['Радиус точки, м', 'Радиус точки, м', 'n', 20, 5000],
+    ['Отметка только с экрана', 'Код только с экрана', 'y'], ['Типы отсутствий', 'Виды отсутствий через запятую', 'l']]],
+  ['Анализ ABC / XYZ', 'Границы групп товаров.', [
+    ['ABC: A до, %', 'A — до, % выручки', 'n', 1, 99], ['ABC: B до, %', 'B — до, % выручки', 'n', 2, 100], ['XYZ: X до, %', 'X — разброс до, %', 'n', 1, 200], ['XYZ: Y до, %', 'Y — разброс до, %', 'n', 2, 300]]],
+  ['Утренняя сводка', 'Приходит владельцу в Telegram.', [['Час сводки', 'Час отправки', 'n', 0, 23]]]
+];
+
+/** Проверить настройки с экрана: S — изменённые, now — текущие. Возвращает аккуратные значения, ошибка — исключением. */
+function setCheck(S, now) {
+  var F = {}, out = {}, co = {};
+  SET_GROUPS.forEach(function (g) { g[2].forEach(function (f) { F[f[0]] = f; }); });
+  Object.keys(S || {}).forEach(function (k) {
+    var f = F[k], v = String(S[k] == null ? '' : S[k]).trim().replace(/\s+/g, ' ');
+    if (!f) throw new Error('Неизвестная настройка: ' + k);
+    if (v.length > 300) throw new Error('«' + f[1] + '» — не длиннее 300 знаков');
+    if (COMPANY_KEYS.indexOf(k) >= 0) { co[k] = v; return; }
+    if (f[2] === 'n') {
+      var n = stmtNum(v);
+      if (v === '' || n == null || n < f[3] || n > f[4]) throw new Error('«' + f[1] + '» — число от ' + f[3] + ' до ' + (f[4] >= 1e12 ? '…' : f[4]));
+      if (/дней|мин|, м$|Час/.test(k) && n !== Math.round(n)) throw new Error('«' + f[1] + '» — целое число');
+      v = String(n);
+    } else if (f[2] === 'y') v = v === 'Да' ? 'Да' : 'Нет';
+    else if (f[2] === 'l') { v = v.split(',').map(function (s) { return s.trim(); }).filter(Boolean).join(', '); if (!v) throw new Error('«' + f[1] + '» — нужно хотя бы одно значение'); }
+    out[k] = v;
+  });
+  co = wizSettings(co);
+  Object.keys(co).forEach(function (k) { out[k] = co[k]; });
+  var all = {}, k; for (k in now || {}) all[k] = now[k]; for (k in out) all[k] = out[k];
+  var less = function (a, b) { if ((out[a] != null || out[b] != null) && !(+all[a] < +all[b])) throw new Error('«' + F[a][1] + '» должно быть меньше, чем «' + F[b][1] + '»'); };
+  less('Категория B от', 'Категория A от'); less('ABC: A до, %', 'ABC: B до, %'); less('XYZ: X до, %', 'XYZ: Y до, %');
+  if (out['Кассы и счета'] != null || out['Куда идут оплаты'] != null) {
+    var A = cashAccs(all);
+    String(all['Куда идут оплаты'] || '').split(';').forEach(function (s) { var p = s.split('→'); if (p.length === 2 && A.indexOf(p[1].trim()) < 0) throw new Error('Оплата «' + p[0].trim() + '» идёт на счёт «' + p[1].trim() + '», а такого счёта нет в списке'); });
+  }
+  return out;
 }
 
 /* ---------- первый запуск: загрузка товаров и клиентов из Excel / CSV ---------- */
@@ -2318,7 +2380,9 @@ function attPlan(I, m, ds) {
  * 'wait' — смена вот-вот начнётся или ещё в пределах допуска; 'plan' — будущий рабочий день; 'none' — без графика.
  */
 function attDay(I, O, m, ds, now) {
-  var P = attPlan(I, m, ds), marks = I.mk[m.name + '|' + ds] || [], today = attYmd(now), nowMin = attMin(ds, attYmd(now) + 'T' + now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds());
+  var marks = I.mk[m.name + '|' + ds] || [], P = attPlan(I, m, ds), today = attYmd(now), nowMin = attMin(ds, attYmd(now) + 'T' + now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds());
+  /* до начала работы и в первый день (сотрудника могли завести посреди смены) график не требует отметки */
+  if (m.since && ds <= m.since && !marks.length) P = null;
   var r = { ds: ds, name: m.name, plan: P && !P.off ? P : null, off: !!(P && P.off), ov: P && P.ov || null, abs: null, req: null, marks: marks,
     inT: null, outT: null, late: 0, early: 0, work: 0, pmin: 0, open: false, noOut: false, far: false, st: '' };
   (I.ab[m.name] || []).forEach(function (x) { if (x.from <= ds && x.to >= ds) { if (x.status === 'Заявка') r.req = x; else r.abs = x; } });
@@ -2481,7 +2545,10 @@ const dm=d=>d.getDate()+' '+MON[d.getMonth()];
 const ddmm=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
-const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* код компании из ссылки ?c=…; у каждой компании в этом браузере своя память (вход, чек, вкладки) */
+const CO=(String(new URLSearchParams(location.search).get('c')||'').match(/^[a-z0-9-]{3,40}$/)||[''])[0].replace(/^main$/,''),lsk=k=>CO?CO+':'+k:k;
+const selfUrl=()=>location.origin+location.pathname+(CO?'?c='+CO:''),addQ=(u,q)=>u+(u.includes('?')?'&':'?')+q;
+const store={get(k,f){try{const v=localStorage.getItem(lsk(k));return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(lsk(k),JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(lsk(k))}catch(e){}}};
 const cl=o=>JSON.parse(JSON.stringify(o));
 const ini=s=>{const w=String(s||'?').replace(/[«»"]/g,'').replace(/^(ТОО|ИП|ООО)\s+/,'').trim().split(/\s+/);return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
 
@@ -2493,6 +2560,7 @@ const ICON={cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><
  box:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',minus:'<path d="M5 12h14"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+ gear:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
  cash:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',card:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
  phone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -2527,7 +2595,7 @@ const newId=d=>`${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d
 const isOwner=()=>D.me&&D.me.role==='owner';
 const isKeeper=()=>D.me&&D.me.role==='stock';
 const canStock=()=>isOwner()||isKeeper();
-const ROLEV={owner:['start','sale','dash','log','ana','fin','team','debts','clients','stock','audit'],manager:['sale','dash','log','ana','team','debts','clients'],stock:['stock','team']};
+const ROLEV={owner:['start','sale','dash','log','ana','fin','team','debts','clients','stock','audit','set'],manager:['sale','dash','log','ana','team','debts','clients'],stock:['stock','team']};
 const OPEN=REQ_OPEN;
 const free=p=>p?(+p.stock||0)-(+p.res||0):0;
 const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -2627,6 +2695,7 @@ async function dAttCheck(at){at=String(at||'').trim();const sec=dSec(),pts=attCi
   for(const c of pts){const pk=(await hmacB64(sec,'p:'+encodeURIComponent(c))).slice(0,12);if((await hmacB64(pk,String(w))).slice(0,10)===m[2])return {city:c,how:'Экран'}}throw Error('QR-код не подходит. Отсканируйте код на экране у входа.')}
  throw Error('Это не QR-код отметки')}
 const demoApi={
+ hello:async()=>{dbl();return {name:db.settings['Название'],team:db.team.filter(t=>t.active!==false).map(t=>t.name)}},
  getTeamNames:async()=>{dbl();return db.team.filter(t=>t.active!==false).map(t=>t.name)},
  login:async a=>{let u;try{u=dAuth(a)}catch(e){if(a&&a.name&&db){dLog({name:String(a.name),roleName:''},'Неудачный вход','Вход в систему','','Неверный PIN');dbs()}throw e}
   dLog(u,'Вход','Вход в систему');dbs();return dView(u)},
@@ -2745,7 +2814,7 @@ const demoApi={
   const role=RL[m.role]?m.role:'Менеджер';if(name===u.name&&role!=='Владелец')throw Error('Нельзя снять роль владельца с себя');
   const g=attGraph(m.graph);if(g&&!ATT_GRAPHS.includes(g)&&!/^\d\/\d$/.test(g))throw Error('Неизвестный график: '+g);let shift='',cycle='';
   if(g&&g!=='Без графика'){const so=attShift(m.shift||'09:00-18:00');if(!so)throw Error('Смена — в виде 09:00-18:00');shift=attHM(so.a)+'-'+attHM(so.b);if(/^\d\/\d$/.test(g))cycle=/^\d{4}-\d\d-\d\d$/.test(m.cycle||'')?m.cycle:todayStr()}
-  const row={name,pin,role,city:m.city,plan:+m.plan||0,p1:+m.p1||0,p2:+m.p2||0,base:m.base==='Прибыль'?'Прибыль':'Выручка',active:m.active!==false,graph:g||'Без графика',shift,cycle};
+  const row={name,pin,role,city:m.city,plan:+m.plan||0,p1:+m.p1||0,p2:+m.p2||0,base:m.base==='Прибыль'?'Прибыль':'Выручка',active:m.active!==false,graph:g||'Без графика',shift,cycle,since:/^\d{4}-\d\d-\d\d$/.test(m.since||'')?m.since:i>=0?db.team[i].since||'':todayStr()};
   if(i>=0){const was=Object.assign({graph:'Без графика',shift:'',cycle:''},db.team[i]);let [b,c]=diffs([['Роль','role'],['Город','city'],['План','plan'],['% до плана','p1'],['% сверх плана','p2'],['База','base'],['Доступ','active'],['График','graph'],['Смена','shift'],['Цикл с','cycle']],was,row);
    if(was.pin!==pin){b=(b?b+'; ':'')+'PIN';c=(c?c+'; ':'')+'PIN изменён'}db.team[i]=row;if(b)dLog(u,'Сотрудник изменён',name,b,c)}
   else{db.team.push(row);dLog(u,'Новый сотрудник',name,'',role+', '+(m.city||'—'))}
@@ -2820,7 +2889,7 @@ const demoApi={
   const done=new Set(db.bank.map(b=>b.ref)),pay=cashPayFor(S,acc),td=todayStr(),cnt={match:0,expense:0,payExp:0,debt:0,invoice:0,transfer:0,in:0,skip:0,done:0};
   for(const r of rows){const ref=String(r.ref||''),act=r.act||{},sum=Math.round((+r.sum||0)*100)/100,abs=Math.abs(sum);
    if(!/^В[0-9a-z]+$/.test(ref)||!sum||!/^\d{4}-\d\d-\d\d$/.test(String(r.date))||r.date>td)throw Error('Неверная строка выписки: '+(r.date||'')+' '+(r.sum||''));
-   if(done.has(ref)){cnt.done++;continue}done.add(ref);const when=r.date+'T12:00',who=String(r.who||'').trim().slice(0,200),note=String(r.note||'').trim().slice(0,500);let how='';
+   if(done.has(ref)){cnt.done++;continue}done.add(ref);const when=r.date===todayStr()?stamp(new Date()):r.date+'T12:00',who=String(r.who||'').trim().slice(0,200),note=String(r.note||'').trim().slice(0,500);let how='';
    if(act.kind==='match')how='Уже в учёте: '+String(act.what||'').slice(0,200);
    else if(act.kind==='skip')how='Пропущено';
    else if(act.kind==='expense'){if(sum>=0)throw Error('Расход — только для списаний');const cat=cats.includes(act.cat)?act.cat:'Прочие',id=dExpId();
@@ -2838,6 +2907,10 @@ const demoApi={
    cnt[act.kind]=(cnt[act.kind]||0)+1;db.bank.push({ref,date:when,acc,sum,who,bin:String(r.bin||'').replace(/\D/g,''),note,how,user:u.name,at:stamp(new Date())})}
   const made=rows.length-cnt.done;if(made)dLog(u,'Выписка загружена',acc,'',`${made} строк: в учёте ${cnt.match}, новых расходов ${cnt.expense}, оплат расходов ${cnt.payExp}, оплат долгов ${cnt.debt}, оплат счетов ${cnt.invoice}, переводов ${cnt.transfer}, поступлений ${cnt.in}, пропущено ${cnt.skip}`);
   dbs();return {cnt,data:dView(u)}},
+ saveSettings:async(a,x)=>{const u=dOwner(a),C=setCheck(x,db.settings),b=[],c=[];if(C['Кассы и счета']!=null){const left=cashAccs({...db.settings,...C}),used=new Set([...(db.cash||[]).flatMap(e=>[e.from,e.to]),...(db.bank||[]).map(r=>r.acc)]);
+   for(const n of cashAccs(db.settings))if(!left.includes(n)&&(used.has(n)||+db.settings['На начало: '+n]))throw Error('По счёту «'+n+'» уже есть операции или остаток — убрать или переименовать его нельзя')}
+  for(const k of Object.keys(C)){const was=String(db.settings[k]??'');if(was===C[k])continue;db.settings[k]=C[k];b.push(k+': '+(was||'—'));c.push(k+': '+(C[k]||'—'))}
+  if(b.length)dLog(u,'Настройки изменены','Настройки',b.join('; '),c.join('; '));dbs();return dView(u)},
  startClean:async(a,w)=>{const u=dOwner(a);if(String(w||'').trim().toUpperCase()!=='ОЧИСТИТЬ')throw Error('Чтобы удалить все данные, введите слово ОЧИСТИТЬ');
   const S={};DEFAULT_SETTINGS.forEach(([k,v])=>S[k]=String(v));S[WIZ_KEY]='Не пройден';
   db={products:[],sales:[],debts:[],team:[{name:u.name,pin:String(a.pin).trim(),role:'Владелец',city:'',plan:0,p1:0,p2:0,base:'Выручка',active:true,graph:'Без графика',shift:'',cycle:''}],
@@ -2852,8 +2925,8 @@ const demoApi={
   const pins={};db.team.forEach(t=>pins[t.pin]=t.name);const seen={},rows=[];
   list.forEach((m,n)=>{const M=wizMember(m,n),key=M.name.toLowerCase();if(key===u.name.toLowerCase())throw Error(M.line+'это вы — владелец уже в списке');if(seen[key])throw Error(M.line+`«${M.name}» указан дважды`);seen[key]=1;
    if(pins[M.pin]&&pins[M.pin].toLowerCase()!==key)throw Error(M.line+`PIN ${M.pin} уже у «${pins[M.pin]}»`);pins[M.pin]=M.name;rows.push(M)});
-  let add=0,upd=0;for(const M of rows){const row={name:M.name,pin:M.pin,role:M.role,city:M.city,plan:M.plan,p1:M.p1,p2:M.p2,base:'Выручка',active:true,graph:M.graph,shift:M.shift,cycle:/^\d\/\d$/.test(M.graph)?todayStr():''};
-   const i=db.team.findIndex(t=>t.name.toLowerCase()===M.name.toLowerCase());if(i>=0){db.team[i]=row;upd++}else{db.team.push(row);add++}}
+  let add=0,upd=0;for(const M of rows){const row={name:M.name,pin:M.pin,role:M.role,city:M.city,plan:M.plan,p1:M.p1,p2:M.p2,base:'Выручка',active:true,graph:M.graph,shift:M.shift,cycle:/^\d\/\d$/.test(M.graph)?todayStr():'',since:todayStr()};
+   const i=db.team.findIndex(t=>t.name.toLowerCase()===M.name.toLowerCase());if(i>=0){row.since=db.team[i].since||'';db.team[i]=row;upd++}else{db.team.push(row);add++}}
   dLog(u,'Сотрудники добавлены','Команда','',`Новых ${add}${upd?', обновлено '+upd:''}: `+rows.map(M=>`${M.name} (${M.role.toLowerCase()}${M.city?', '+M.city:''})`).join(', '));dbs();return dView(u)},
  importRef:async(a,kind,rows)=>{const u=dOwner(a);if(kind!=='products'&&kind!=='clients')throw Error('Неизвестный справочник');if(!Array.isArray(rows)||!rows.length)throw Error('В файле нет строк для загрузки');if(rows.length>5000)throw Error('За один раз — не больше 5 000 строк');
   const P=kind==='products',L=P?db.products:db.clients,key=o=>String(P?o.sku:o.name).trim().toLowerCase(),has=(o,k)=>o[k]!=null&&String(o[k]).trim()!=='';let add=0,upd=0,mv=0;
@@ -2873,14 +2946,15 @@ const demoApi={
 /* Внутри таблицы — google.script.run; на своей странице — тот же набор функций через JSON-API (doPost) по адресу window.UCHETKA_API. */
 const inGas=!!(window.google&&google.script&&google.script.run),API_URL=String(window.UCHETKA_API||''),isGas=inGas||!!API_URL;
 const gcall=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e instanceof Error?e:Error(String(e&&e.message||e))))[fn](...a));
-const rcall=async(fn,...a)=>{let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})})}catch(e){throw Error('Нет связи с таблицей. Проверьте интернет.')}
- const j=await r.json().catch(()=>null);if(!j)throw Error('Таблица ответила с ошибкой ('+r.status+')');if(!j.ok)throw Error(j.error||'Ошибка');return j.data};
+const rcall=async(fn,...a)=>{let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({c:CO,fn,args:a})})}catch(e){throw Error('Нет связи. Проверьте интернет.')}
+ const j=await r.json().catch(()=>null);if(!j)throw Error('Сервер ответил с ошибкой ('+r.status+'). Повторите через минуту.');if(!j.ok)throw Error(j.error||'Ошибка');return j.data};
 const call=inGas?gcall:rcall;
 const gasApi={saveExpense:(a,x)=>call('saveExpense',a,x),payExpense:(a,i,p)=>call('payExpense',a,i,p),deleteExpense:(a,i)=>call('deleteExpense',a,i),savePlan:(a,n,m,v)=>call('savePlan',a,n,m,v),getTeamNames:()=>call('getTeamNames'),login:a=>call('login',a),getData:a=>call('getData',a),setRequestStatus:(a,i,s)=>call('setRequestStatus',a,i,s),addReceipt:(a,r)=>call('addReceipt',a,r),saveInventory:(a,v)=>call('saveInventory',a,v),saveClient:(a,c,n)=>call('saveClient',a,c,n),addReturn:(a,r)=>call('addReturn',a,r),saveClaim:(a,c)=>call('saveClaim',a,c),addSale:(a,s)=>call('addSale',a,s),addInvoice:(a,v)=>call('addInvoice',a,v),payInvoice:(a,i,p)=>call('payInvoice',a,i,p),cancelInvoice:(a,i,w)=>call('cancelInvoice',a,i,w),addDebt:(a,e)=>call('addDebt',a,e),deleteSale:(a,i)=>call('deleteSale',a,i),saveProduct:(a,p,n)=>call('saveProduct',a,p,n),saveMember:(a,m,n)=>call('saveMember',a,m,n),sendDigest:a=>call('sendDigest',a),
  attMark:(a,t,g,k)=>call('attMark',a,t,g,k),attFix:(a,x)=>call('attFix',a,x),saveShift:(a,n,d,v,o)=>call('saveShift',a,n,d,v,o),saveAbsence:(a,x)=>call('saveAbsence',a,x),decideAbsence:(a,i,k,o)=>call('decideAbsence',a,i,k,o),
  deleteAbsence:(a,i)=>call('deleteAbsence',a,i),attPoints:a=>call('attPoints',a),attSetPoint:(a,c,la,lo)=>call('attSetPoint',a,c,la,lo),attReset:a=>call('attReset',a),
  saveCash:(a,x)=>call('saveCash',a,x),deleteCash:(a,i)=>call('deleteCash',a,i),setCashStart:(a,b,d)=>call('setCashStart',a,b,d),importStatement:(a,c,r)=>call('importStatement',a,c,r),
- startClean:(a,w)=>call('startClean',a,w),saveCompany:(a,x)=>call('saveCompany',a,x),importTeam:(a,l)=>call('importTeam',a,l),importRef:(a,k,r)=>call('importRef',a,k,r),finishSetup:a=>call('finishSetup',a)};
+ startClean:(a,w)=>call('startClean',a,w),saveCompany:(a,x)=>call('saveCompany',a,x),importTeam:(a,l)=>call('importTeam',a,l),importRef:(a,k,r)=>call('importRef',a,k,r),finishSetup:a=>call('finishSetup',a),
+ hello:()=>call('hello'),saveSettings:(a,x)=>call('saveSettings',a,x),tgStart:a=>call('tgStart',a),tgCheck:a=>call('tgCheck',a),tgOff:a=>call('tgOff',a)};
 const api=isGas?gasApi:demoApi;
 let AUTH=store.get('u-auth',null);
 
@@ -3037,7 +3111,7 @@ function chartSeries(n){const now=new Date(),t0=day0(now);
 function drawChart(){const svg=$('#chart');if(!CH||!svg.clientWidth)return;
  const w=svg.clientWidth,h=250,pl=56,pr=6,pt=10,pb=28,iw=w-pl-pr,ih=h-pt-pb,n=CH.cur.length,band=iw/n,bw=Math.max(3,Math.min(30,band*.62));
  const mx=CH.mx=niceMax(Math.max(1,...CH.cur,...CH.prev)),y=v=>pt+ih-v/mx*ih,y0=pt+ih;
- let s=[0,.5,1].map(f=>`<line x1="${pl}" x2="${w-pr}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="var(--line)" ${f?'stroke-dasharray="3 4"':''}/><text x="${pl-10}" y="${y(mx*f)+4}" text-anchor="end">${esc(short(mx*f))}</text>`).join('');
+ let s=(mx>1?[0,.5,1]:[0]).map(f=>`<line x1="${pl}" x2="${w-pr}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="var(--line)" ${f?'stroke-dasharray="3 4"':''}/><text x="${pl-10}" y="${y(mx*f)+4}" text-anchor="end">${esc(short(mx*f))}</text>`).join('');
  s+=`<rect id="hl" x="0" y="${pt}" width="${band}" height="${ih}" fill="var(--card2)" opacity="0" rx="6"/>`;
  s+=CH.cur.map((v,i)=>{if(!v)return '';const x=pl+i*band+(band-bw)/2,top=y(v),r=Math.min(4,bw/2,y0-top);
   return `<path d="M${x} ${y0}V${top+r}Q${x} ${top} ${x+r} ${top}H${x+bw-r}Q${x+bw} ${top} ${x+bw} ${top+r}V${y0}Z" fill="var(--acc)"/>`}).join('');
@@ -3057,15 +3131,15 @@ function renderSetup(){const box=$('#setup');
  if(!isOwner()||store.get('u-setup-off',false)){box.hidden=true;return}
  if(wizOn()){const left=[0,1,2,3].filter(i=>!wzDone(i)).map(i=>WZ_STEPS[i][0].toLowerCase());box.hidden=false;
   box.innerHTML=`<div class="card-h" style="margin:0"><div><h2>Настройка не завершена</h2><p class="sub" style="margin-top:2px">${left.length?'Осталось: '+esc(left.join(', '))+'.':'Все шаги заполнены — осталось нажать «Завершить настройку».'}</p></div><a class="btn primary sm" href="#start">Продолжить настройку</a></div><div class="prog"><i style="width:${(4-left.length)/4*100}%"></i></div>`;return}
- const S=[['Добавьте товары','Вручную или вставьте список в лист «Товары».','#stock','Открыть склад',D.products.length>0],
+ const S=[['Добавьте товары','Вручную на складе или списком из Excel.','#stock','Открыть склад',D.products.length>0],
   ['Добавьте менеджеров','Имя, город, PIN, план и процент.','#team','К команде',D.team.filter(t=>t.role!=='Владелец').length>0],
   ['Первая продажа','Плитка товара → «Оплатить».','#sale','К кассе',D.sales.length>0],
-  ['Подключите Telegram','Токен бота и chat id — в листе «Настройки».','#dash','Как подключить',D.settings.hasTelegram==='1'],
+  ['Подключите Telegram','Сводка за вчера — каждое утро сообщением.','#set','Подключить',D.settings.hasTelegram==='1'],
   ['Посмотрите итоги дня','Переключите сводку на «Сегодня».','#dash','Показать',!!store.get('u-today',false)]];
  const done=S.filter(s=>s[4]).length;if(done===S.length){box.hidden=true;return}
  const curI=S.findIndex(s=>!s[4]);box.hidden=false;
  box.innerHTML=`<div class="card-h" style="margin:0"><div><h2>Запуск за 5 шагов</h2><p class="sub" style="margin-top:2px">${done} из ${S.length} готово</p></div><button class="btn ghost sm" type="button" id="setup-off">Скрыть</button></div><div class="prog"><i style="width:${done/S.length*100}%"></i></div>
- <div class="steps">${S.map((s,i)=>`<div class="step${s[4]?' ok':''}${i===curI?' cur':''}"><span class="ck">${s[4]?ic('check','s'):''}</span><b>${esc(s[0])}</b>${i===curI?`<span class="mute">${esc(s[1])}</span><a class="btn primary sm" href="${s[2]}"${i===4?' data-today':i===3?' data-tg':''}>${esc(s[3])}</a>`:''}</div>`).join('')}</div>`}
+ <div class="steps">${S.map((s,i)=>`<div class="step${s[4]?' ok':''}${i===curI?' cur':''}"><span class="ck">${s[4]?ic('check','s'):''}</span><b>${esc(s[0])}</b>${i===curI?`<span class="mute">${esc(s[1])}</span><a class="btn primary sm" href="${s[2]}"${i===4?' data-today':''}>${esc(s[3])}</a>`:''}</div>`).join('')}</div>`}
 function renderDash(){
  pressed($('#d-per'),period);
  const own=isOwner();$('#d-h').textContent=own?'Сводка':'Мои продажи';
@@ -3115,7 +3189,7 @@ function renderDash(){
  $('#att').innerHTML=att.slice(0,6).join('')||'<p class="empty">Всё в порядке.</p>';
  $('#dg-card').hidden=!own;
  if(own){$('#dg-hour').textContent=`Telegram · каждый день в ${D.settings['Час сводки']||9}:00`;$('#dg').innerHTML=buildDigest(D,new Date());
-  $('#dg-send').hidden=!isGas;$('#dg-note').textContent=isGas?(D.settings.hasTelegram?'Telegram подключён.':'Чтобы получать сводку, заполните «Telegram токен бота» и «Telegram chat id» в листе «Настройки» и включите её в меню «Учётка».'):'В демо это превью. В рабочей версии сообщение само приходит владельцу в Telegram.'}
+  $('#dg-send').hidden=!isGas;$('#dg-note').textContent=isGas?(D.settings.hasTelegram?'Telegram подключён.':'Чтобы получать сводку, подключите Telegram в разделе «Настройки».'):'В демо это превью. В рабочей версии сообщение само приходит владельцу в Telegram.'}
  renderSetup();
 }
 
@@ -3377,7 +3451,7 @@ function renderAbc(){const R=abcStats(abcN,abcBy),q=$('#abc-q').value.trim().toL
  $('#abc-body').innerHTML=L.map(o=>`<tr data-sku="${esc(o.sku)}"><td><span class="nm">${esc(o.name)}</span><small>${esc(o.sku)}${o.cat?' · '+esc(o.cat):''}</small></td><td class="n">${esc(money(o.val))}</td><td class="n">${nf.format(Math.round(o.share*1000)/10)}%<small>с накоплением ${Math.min(100,Math.round(o.cum*100))}%</small></td>
   <td><span class="cat ${o.abc==='C'?'N':o.abc}">${o.abc}</span></td><td class="n">${num(Math.round(o.mean))} шт.</td><td>${spark(o.qty,R.ms)}</td><td class="n">${o.cv!=null?Math.round(o.cv*100)+'%':'<span class="mute">нет продаж</span>'}</td><td><span class="cls">${o.xyz}</span></td>
   <td class="n">${o.stock==null?'—':o.stock<=0?'<span class="bdg bad">нет в наличии</span>':`${num(o.stock)} шт.${o.cover!=null?`<small>≈ на ${num(Math.round(o.cover))} дн.</small>`:''}`}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Товаров не найдено.</td></tr>';
- $('#abc-rule').textContent=`ABC — вклад в ${abcBy==='profit'?'прибыль':'выручку'}: A — товары, которые вместе дают до ${R.A}%, B — следующие до ${R.B}%, C — остальные. XYZ — стабильность спроса по месяцам в штуках: X — колебания до ${R.X}%, Y — до ${R.Y}%, Z — больше или продаж почти нет. «Остаток ≈ на N дней» — на сколько хватит запаса при среднем спросе. Пороги меняются в листе «Настройки».`}
+ $('#abc-rule').textContent=`ABC — вклад в ${abcBy==='profit'?'прибыль':'выручку'}: A — товары, которые вместе дают до ${R.A}%, B — следующие до ${R.B}%, C — остальные. XYZ — стабильность спроса по месяцам в штуках: X — колебания до ${R.X}%, Y — до ${R.Y}%, Z — больше или продаж почти нет. «Остаток ≈ на N дней» — на сколько хватит запаса при среднем спросе. Пороги меняются в разделе «Настройки».`}
 
 /* ---------- финансы ---------- */
 let FS=null,fnTab=store.get('u-fntab','cash'),fnMon=0,fnH=+store.get('u-fnh',60),exCat='',exSt='',FC=null;
@@ -3668,7 +3742,7 @@ const WZ_STEPS=[['Компания и владелец','Название, ва�
 const WZ_DEMO={
  products:'Код;Номенклатура;Группа;Цена продажи;Цена закупки;Кол-во;Мин.\r\nTX-101;Полотенце махровое 70×140;Текстиль;5490;2600;80;20\r\nTX-102;Комплект постельного белья, евро;Текстиль;18990;9800;35;10\r\nTX-103;Плед вязаный;Текстиль;12490;6100;24;8\r\nKT-201;Сковорода 28 см;Кухня;9990;5200;40;10\r\nKT-202;Набор кастрюль, 3 шт.;Кухня;27490;15800;12;5\r\nKT-203;Чайник эмалированный;Кухня;6490;3300;30;10\r\nDC-301;Часы настенные;Декор;7990;3600;18;6\r\nDC-302;Зеркало в раме;Декор;14990;7400;9;4\r\nST-401;Корзина плетёная;Хранение;4290;1900;50;15\r\nST-402;Контейнеры для круп, 5 шт.;Хранение;5990;2800;0;10\r\n',
  clients:'Контрагент;БИН;Телефон;Город;Адрес;Контактное лицо\r\nТОО «Достык Маркет»;150940022213;+7 701 555 12 40;Алматы;пр. Достык, 52;Асем Ахметова\r\nИП Жумабаева Г.;880411400317;+7 705 555 31 18;Астана;ул. Кенесары, 14;Гульнара Жумабаева\r\nМагазин «Береке»;;+7 705 555 07 70;Шымкент;ул. Байтурсынова, 3;Ерлан\r\nТОО «Арман Трейд»;160240031176;+7 777 555 90 21;Караганда;ул. Ерубаева, 40;Арман Сейтов\r\n'};
-const wzWeak=()=>/^(1234|4321)$|^(\d)\2+$/.test(String(AUTH&&AUTH.pin||''));
+const wzWeak=()=>setVal(PIN_KEY)==='Выдан'||/^(1234|4321)$|^(\d)\2+$/.test(String(AUTH&&AUTH.pin||''));
 function wzDone(i){const S=D.settings||{};return i===0?!!S['Название']&&S['Название']!=='Моя компания'&&!wzWeak():i===1?cashStarts(S).set:i===2?D.team.length>1:i===3?D.products.length>0:i===4?D.clients.length>0:false}
 const wzTaken=()=>{const t={};(WZ.team||[]).forEach(m=>t[m.pin]=1);WZ.pins.forEach(m=>t[m.pin]=1);if(AUTH)t[AUTH.pin]=1;return t};
 const wzBlank=()=>({name:'',role:'Менеджер',city:(String(D.settings['Города']||'').split(',')[0]||'').trim(),graph:'Пн–Пт',shift:'09:00-18:00',plan:'',pin:impPin(wzTaken())});
@@ -3688,7 +3762,7 @@ function wzGo(i){if(WZ.step===1&&$('#wzf1'))wzSync1();if(WZ.step===2&&$('#wzf2')
 function wz0(){const S=D.settings,nm=S['Название']==='Моя компания'?'':S['Название']||'';
  return `<form id="wzf0" novalidate><h2>Компания и владелец</h2>
  <div class="two-f"><label class="field">Название компании<input id="wz-co" value="${esc(nm)}" placeholder="ТОО «Ваша компания»"></label>${wzF('Города','Города, где работаете — через запятую','Алматы, Астана')}</div>
- <h3>Ваш вход</h3><p class="hint">${!wzWeak()?'PIN уже изменён. Оставьте поля пустыми или задайте новый.':'Сейчас вы вошли с PIN из инструкции. Придумайте свой: 4–8 цифр, его будете знать только вы.'}</p>
+ <h3>Ваш вход</h3><p class="hint">${!wzWeak()?'PIN уже изменён. Оставьте поля пустыми или задайте новый.':'Сейчас вы вошли с PIN из приглашения. Придумайте свой: 4–8 цифр, его будете знать только вы.'}</p>
  <div class="two-f"><label class="field">Ваше имя<input id="wz-on" value="${esc(D.me.name||'')}" autocomplete="name"></label><label class="field">Новый PIN<input id="wz-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="4–8 цифр"></label><label class="field">PIN ещё раз<input id="wz-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label></div>
  <details${S['БИН компании']?' open':''}><summary><b>Реквизиты для счетов на оплату</b> <span class="mute">— можно заполнить позже</span></summary>
  <div class="two-f" style="margin-top:12px">${wzF('БИН компании','БИН','12 цифр','inputmode="numeric" maxlength="12"')}${wzF('Руководитель','Руководитель','Фамилия И. О.')}${wzF('Адрес компании','Юридический адрес','г. Алматы, ул. …')}${wzF('Банк компании','Банк','АО «Kaspi Bank»')}${wzF('БИК банка','БИК','CASPKZKA')}${wzF('ИИК компании','ИИК (расчётный счёт)','KZ… 20 знаков')}${wzF('НДС, %','НДС, %','пусто — без НДС','inputmode="decimal"')}</div></details>
@@ -3697,7 +3771,7 @@ async function wzSave0(){const err=$('#wz-err');err.textContent='';
  const settings={'Название':$('#wz-co').value};$$('#wzf0 [data-set]').forEach(i=>settings[i.dataset.set]=i.value);
  const name=$('#wz-on').value.trim().replace(/\s+/g,' '),p1=$('#wz-p1').value.trim(),p2=$('#wz-p2').value.trim();let owner=null;
  if(p1||p2){if(p1!==p2){err.textContent='PIN не совпадают — введите одинаковые';$('#wz-p2').focus();return}owner={name,pin:p1}}
- else if(wzWeak()){err.textContent='Придумайте новый PIN: PIN из инструкции знает каждый, кто её видел';$('#wz-p1').focus();return}
+ else if(wzWeak()){err.textContent='Придумайте свой PIN: тот, что в приглашении, знаете не только вы';$('#wz-p1').focus();return}
  else if(name!==D.me.name)owner={name,pin:AUTH.pin};
  try{wizSettings(settings);if(owner)wizOwner(owner)}catch(x){err.textContent=x.message;return}
  const ok=await run(async()=>{const d=await api.saveCompany(AUTH,{settings,owner});if(owner){AUTH={name:owner.name,pin:owner.pin};store.set('u-auth',AUTH)}setData(d);return true},'Компания сохранена');
@@ -3775,15 +3849,15 @@ async function wzImport(kind){const I=WZ.imp[kind];if(!I||!I.rows.length)return;
 function wzSample(kind){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+impSample(kind)],{type:'text/csv;charset=utf-8'}));a.download=kind==='products'?'товары-образец.csv':'клиенты-образец.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 /* шаг 6: готово */
-const wzUrl=()=>String(D.settings['Адрес экрана для телефонов']||D.appUrl||'').trim()||(isGas&&!API_URL?'':location.origin+location.pathname);
+const wzUrl=()=>inGas?String(D.appUrl||''):CO?selfUrl():String(D.settings['Адрес экрана для телефонов']||'').trim()||selfUrl();
 function wz5(){const url=wzUrl(),miss=[0,1,2,3].filter(i=>!wzDone(i));
  return `<h2>Готово к работе</h2>
  <ul class="wz-sum">${WZ_STEPS.slice(0,5).map(([t],i)=>`<li class="${wzDone(i)?'ok':''}"><button class="lnk" type="button" data-wz="${i}">${wzDone(i)?ic('check','s'):ic('x','s')}<span>${esc(t)}${wzDone(i)?'':i===4?' — пропущено, можно позже':' — не заполнено'}</span></button></li>`).join('')}</ul>
- <h3>Ссылка для сотрудников</h3>${url?`<div class="wz-link"><code id="wz-url">${esc(url)}</code><button class="btn sm" type="button" id="wz-lcopy">${ic('copy','s')}Скопировать</button></div><p class="hint">Отправьте её в рабочий чат, а PIN — каждому лично. Вход с телефона без Google-аккаунта.</p>`:'<p class="hint">Ссылку даст тот, кто устанавливал систему: меню таблицы «Учётка → Ссылка на веб-приложение».</p>'}
+ <h3>Ссылка для сотрудников</h3>${url?`<div class="wz-link"><code id="wz-url">${esc(url)}</code><button class="btn sm" type="button" id="wz-lcopy">${ic('copy','s')}Скопировать</button></div><p class="hint">Отправьте её в рабочий чат, а PIN — каждому лично. Вход с телефона без Google-аккаунта.</p>`:''}
  ${wzPins()}
  <h3>Что дальше</h3><ul class="wz-next">
   <li><b>QR-коды для отметки прихода</b> — «Сотрудники → QR-коды»: распечатайте и повесьте у входа на каждой точке.</li>
-  <li><b>Утренняя сводка в Telegram</b> — меню таблицы «Учётка → Включить утреннюю сводку в Telegram».</li>
+  <li><b>Утренняя сводка в Telegram</b> — <a href="#set">«Настройки → Подключить Telegram»</a>, одна кнопка.</li>
   <li><b>Банковская выписка</b> — «Финансы → Деньги → Загрузить выписку», раз в неделю.</li>
   <li><b>Планы менеджеров</b> — «Анализ → План на месяц».</li></ul>
  <p class="err" id="wz-err" role="alert"></p>${wzFoot(4,`<button class="btn primary" type="button" id="wz-finish"${miss.includes(0)?' disabled title="Сначала заполните шаг «Компания и владелец»"':''}>${ic('check','s')}Завершить настройку</button>`)}`}
@@ -3795,6 +3869,57 @@ async function wzClean(word){if(String(word||'').trim().toUpperCase()!=='ОЧИ�
  if(!await ask('Удалить все данные?','Удалятся товары, продажи, клиенты, сотрудники, деньги и журнал. Останетесь вы с прежним PIN. Отменить это нельзя.','Удалить всё'))return;
  const ok=await run(async()=>{setData(await api.startClean(AUTH,word));return true},'Данные удалены — начните с шага «Компания»');
  if(ok){WZ={step:0,pins:[],imp:{},seen:true};cart=[];saveCart();if(location.hash!=='#start')location.hash='#start';else renderWiz()}}
+
+/* ---------- настройки компании (владелец) ---------- */
+let TG=null;
+const setVal=k=>String(D.settings[k]??'');
+/* способ оплаты → счёт: выбор из списка; значение собирается в скрытое поле */
+function setMap(){const box=$('#set-map');if(!box)return;const g=k=>$(`#set-f [data-set="${k}"]`).value,S={'Кассы и счета':g('Кассы и счета'),'Куда идут оплаты':g('Куда идут оплаты')},A=cashAccs(S),M=cashMap(S);
+ box.innerHTML=CASH_PAYS.map(p=>{const c=cashAccOf(S,p,M);return `<label class="field">${esc(p)}<select data-pay="${esc(p)}">${opts(A,A.includes(c)?c:A[A.length-1])}</select></label>`}).join('')}
+const setMapSync=()=>{const i=$('#set-f [data-set="Куда идут оплаты"]');if(i)i.value=$$('#set-map [data-pay]').map(s=>s.dataset.pay+' → '+s.value).join('; ')};
+function setField(f){const [k,label,kind,min,max,hint]=f,v=setVal(k),id='st-'+k.replace(/[^a-zа-яё0-9]+/gi,'-');
+ if(kind==='m')return `<div class="wide"><b class="set-sub">${esc(label)}</b><input type="hidden" data-set="${esc(k)}" value="${esc(v)}"><div class="two-f" id="set-map"></div></div>`;
+ const inp=kind==='y'?`<select id="${id}" data-set="${esc(k)}">${opts(['Нет','Да'],v==='Да'?'Да':'Нет')}</select>`:kind==='l'?`<textarea id="${id}" data-set="${esc(k)}" rows="2">${esc(v)}</textarea>`:`<input id="${id}" data-set="${esc(k)}" value="${esc(v)}"${kind==='n'?' inputmode="decimal"':''} autocomplete="off"${hint?` placeholder="${esc(hint)}"`:''}>`;
+ return `<label class="field${kind==='l'?' wide':''}" for="${id}">${esc(label)}${inp}${kind==='n'&&hint?`<small class="mute">${esc(hint)}</small>`:''}</label>`}
+function renderSet(){if(!isOwner())return;const issued=setVal(PIN_KEY)==='Выдан',url=wzUrl();
+ $('#set-body').innerHTML=`
+ <div class="card" id="set-tg"></div>
+ <div class="card"><h2>Ссылка для сотрудников</h2><div class="wz-link" style="margin-top:10px"><code>${esc(url)}</code><button class="btn sm" type="button" id="set-copy">${ic('copy','s')}Скопировать</button></div><p class="hint">Одна на всю команду, работает на телефоне и компьютере. Каждый входит со своим PIN.</p></div>
+ <form class="card" id="set-own" novalidate><h2>Ваш вход</h2><p class="hint">${issued?'Сейчас у вас PIN из приглашения. Задайте свой — его будете знать только вы.':'PIN — от 4 до 8 цифр. Поля PIN пустые — останется прежний.'}</p>
+  <div class="two-f"><label class="field">Ваше имя<input id="set-on" value="${esc(D.me.name)}" autocomplete="name"></label><label class="field">Новый PIN<input id="set-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><label class="field">PIN ещё раз<input id="set-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label></div>
+  <p class="err" id="set-oerr" role="alert"></p><div class="wz-f"><button class="btn primary">Сохранить вход</button></div></form>
+ <form id="set-f" novalidate>${SET_GROUPS.map(([t,note,F])=>`<div class="card"><h2>${esc(t)}</h2><p class="hint">${esc(note)}</p><div class="two-f">${F.map(setField).join('')}</div></div>`).join('')}
+  <div class="set-bar" id="set-bar" hidden><span class="err" id="set-err" role="alert"></span><button class="btn ghost" type="button" id="set-undo">Отменить</button><button class="btn primary">Сохранить настройки</button></div></form>`;
+ setMap();renderTg()}
+function renderTg(){const b=$('#set-tg');if(!b)return;const on=D.settings.hasTelegram==='1',h=setVal('Час сводки')||9;
+ b.innerHTML=`<div class="card-h" style="margin:0"><h2>Утренняя сводка в Telegram</h2><span class="bdg ${on?'ok':'nt'}">${on?`Подключена · каждый день около ${esc(h)}:00`:'Не подключена'}</span></div>
+ <p class="hint">Выручка за вчера, менеджеры, склад, долги и деньги — одним сообщением утром. Час отправки — внизу страницы.</p>
+ ${!isGas?'<p class="hint">В демо сводка только показывается на «Сводке». В рабочей версии подключается этой кнопкой, без настроек.</p>'
+ :on?`<div class="wz-row"><button class="btn sm" type="button" id="tg-now">${ic('send','s')}Отправить сейчас</button><button class="btn sm ghost" type="button" id="tg-off">Отключить</button></div>`
+ :TG?`<div class="wz-row"><a class="btn primary" href="${esc(TG.link)}" target="_blank" rel="noopener">${ic('send','s')}Открыть бота в Telegram</a><button class="btn" type="button" id="tg-check">Я нажал «Старт»</button></div><p class="hint">В боте @${esc(TG.bot)} нажмите «Старт» и вернитесь сюда — подключение проверится само.</p>`
+ :`<div class="wz-row"><button class="btn primary" type="button" id="tg-start">${ic('send','s')}Подключить Telegram</button></div>`}`}
+let tgBusy=false;
+async function tgCheckNow(loud){if(tgBusy||!TG||!isGas)return;tgBusy=true;try{const d=await api.tgCheck(AUTH);if(d.settings.hasTelegram==='1'){TG=null;setData(d);toast('Telegram подключён')}else if(loud)toast('Пока не вижу «Старт» в боте. Откройте бота и нажмите «Старт».')}catch(e){if(loud)toast(e.message||String(e))}finally{tgBusy=false;renderTg()}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&TG&&location.hash==='#set')tgCheckNow(false)});
+const setDiff=()=>{const o={};$$('#set-f [data-set]').forEach(i=>{const k=i.dataset.set,v=i.value.trim(),was=i.tagName==='SELECT'?(setVal(k)==='Да'?'Да':'Нет'):setVal(k);if(v!==was)o[k]=v});return o};
+const setMark=()=>{$('#set-bar').hidden=!Object.keys(setDiff()).length;$('#set-err').textContent=''};
+$('#v-set').addEventListener('input',e=>{if(e.target.dataset.set)setMark()});
+$('#v-set').addEventListener('change',e=>{const t=e.target;if(t.dataset.set==='Кассы и счета'){setMap();setMapSync()}if(t.dataset.pay)setMapSync();if(t.dataset.set||t.dataset.pay)setMark()});
+$('#v-set').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='set-copy')copyText(wzUrl(),'Ссылка скопирована');
+ else if(t.id==='set-undo')renderSet();
+ else if(t.id==='tg-start'){t.disabled=true;try{const r=await api.tgStart(AUTH);if(r.bot){TG=r;renderTg()}else toast('Telegram-бот сервиса ещё не включён. Напишите тому, кто подключал «Учётку».')}catch(x){toast(x.message||String(x))}finally{t.disabled=false}}
+ else if(t.id==='tg-check')tgCheckNow(true);
+ else if(t.id==='tg-now'){t.disabled=true;try{const r=await api.sendDigest(AUTH);toast(r.sent?'Сводка отправлена в Telegram':r.reason||'Не отправлено')}catch(x){toast(x.message||String(x))}finally{t.disabled=false}}
+ else if(t.id==='tg-off'&&await ask('Отключить Telegram?','Утренняя сводка перестанет приходить. Подключить снова можно в любой момент.','Отключить')){if(await run(async()=>{setData(await api.tgOff(AUTH))},'Telegram отключён'))renderTg()}});
+$('#v-set').addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='set-own'){const err=$('#set-oerr'),name=$('#set-on').value.trim().replace(/\s+/g,' '),p1=$('#set-p1').value.trim(),p2=$('#set-p2').value.trim();err.textContent='';
+  if(p1!==p2){err.textContent='PIN не совпадают — введите одинаковые';return}if(!p1&&name===D.me.name)return toast('Ничего не изменилось');
+  if(!p1&&setVal(PIN_KEY)==='Выдан'){err.textContent='Сначала задайте свой PIN';return}
+  const owner={name,pin:p1||AUTH.pin};try{if(p1||!wzWeak())wizOwner(owner);else if(!name)throw Error('Укажите имя')}catch(x){err.textContent=x.message;return}
+  if(await run(async()=>{const d=await api.saveCompany(AUTH,{settings:{},owner});AUTH={name:owner.name,pin:owner.pin};store.set('u-auth',AUTH);setData(d)},'Вход сохранён'))renderSet();return}
+ if(e.target.id==='set-f'){const S=setDiff(),err=$('#set-err');if(!Object.keys(S).length)return;try{setCheck(S,D.settings)}catch(x){err.textContent=x.message;return}
+  if(await run(async()=>{setData(await api.saveSettings(AUTH,S))},'Настройки сохранены'))renderSet()}});
 
 /* долги: нам должны и мы должны */
 function renderFinDebt(){const R=FS.recv,B=R.buckets,tot=R.tot||1,ov=FS.pay.list.filter(o=>o.over);
@@ -3891,7 +4016,7 @@ function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.nam
   ${f('m-name','Имя',m?m.name:'',m?'readonly':'')}
   <div class="two-f">${f('m-pin','PIN, 4–8 цифр','','inputmode="numeric" maxlength="8" placeholder="'+(m?'пусто — не менять':'например 2580')+'"')}<label class="field">Роль<select id="m-role">${opts(['Менеджер','Кладовщик','Владелец'],m?m.role:'Менеджер')}</select></label></div>
   <label class="field">Город<select id="m-city">${opts(cs,m?m.city:cs[0])}</select></label>
-  <div class="two-f"><label class="field">График<select id="m-graph">${opts([...new Set([...ATT_GRAPHS,gr])],gr)}</select></label><label class="field" id="m-cyw"${/^\d\/\d$/.test(gr)?'':' hidden'}>Первый рабочий день цикла<input type="date" id="m-cycle" value="${esc(m&&m.cycle||todayStr())}"></label></div>
+  <div class="two-f"><label class="field">График<select id="m-graph">${opts([...new Set([...ATT_GRAPHS,gr])],gr)}</select></label><label class="field" id="m-cyw"${/^\d\/\d$/.test(gr)?'':' hidden'}>Первый рабочий день цикла<input type="date" id="m-cycle" value="${esc(m&&m.cycle||todayStr())}"></label><label class="field">Работает с<input type="date" id="m-since" value="${esc(m?m.since||'':todayStr())}" title="Пропуски считаются со следующего дня"></label></div>
   <div class="two-f" id="m-shw"${gr==='Без графика'?' hidden':''}><label class="field">Начало смены<input type="time" id="m-sa" value="${hm(sh.a)}"></label><label class="field">Конец смены<input type="time" id="m-sb" value="${hm(sh.b%1440)}"></label></div>
   <p class="hint">По графику считаются опоздания и часы. «2/2» — два дня работы, два выходных, считая от первого рабочего дня. «Без графика» — отметки пишутся, но опоздания не считаются.</p>
   <div class="two-f">${f('m-plan','План в месяц, '+esc(cur()),m?m.plan:0,'type="number" min="0" step="1000" inputmode="numeric"')}<label class="field">Процент считается от<select id="m-base">${opts(['Выручка','Прибыль'],m?m.base:'Выручка')}</select></label></div>
@@ -3902,7 +4027,7 @@ function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.nam
  </div><div class="dw-f"><button class="btn" type="button" data-close>Отмена</button><button class="btn primary" type="submit">Сохранить</button></div></form>`;
  $('#drawer').dataset.mem=m?m.name:'';showDw();if(!m)$('#m-name').focus()}
 async function saveMember(e){e.preventDefault();const editing=$('#drawer').dataset.mem,v=k=>$('#m-'+k).value.trim();
- const m={name:v('name'),pin:v('pin'),role:v('role'),city:v('city'),plan:+v('plan')||0,p1:+v('p1')||0,p2:+v('p2')||0,base:v('base'),active:$('#m-active').checked,graph:v('graph'),shift:v('sa')&&v('sb')?v('sa')+'-'+v('sb'):'',cycle:v('cycle')};
+ const m={name:v('name'),pin:v('pin'),role:v('role'),city:v('city'),plan:+v('plan')||0,p1:+v('p1')||0,p2:+v('p2')||0,base:v('base'),active:$('#m-active').checked,graph:v('graph'),shift:v('sa')&&v('sb')?v('sa')+'-'+v('sb'):'',cycle:v('cycle'),since:v('since')};
  if(!m.name)return $('#m-err').textContent='Укажите имя';if(!editing&&!/^\d{4,8}$/.test(m.pin))return $('#m-err').textContent='PIN — от 4 до 8 цифр';
  if(m.pin&&!/^\d{4,8}$/.test(m.pin))return $('#m-err').textContent='PIN — от 4 до 8 цифр';
  const ok=await run(async()=>{setData(await api.saveMember(AUTH,m,!editing))},'Сотрудник сохранён');if(ok)$('#drawer').close()}
@@ -4120,9 +4245,9 @@ async function delAbs(id){const x=(D.absences||[]).find(a=>a.id===id);if(!x)retu
 
 /* ---------- QR-коды точек и экран у входа ---------- */
 async function hmacB64(key,msg){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']),s=new Uint8Array(await crypto.subtle.sign('HMAC',k,e.encode(msg)));let b='';for(const x of s)b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_')}
-const attBase=()=>{const s=String(D.settings['Адрес экрана для телефонов']||'').trim();if(s)return s.replace(/[?#].*$/,'');return inGas&&D.appUrl?D.appUrl:location.origin+location.pathname};
-const atLink=k=>attBase()+'?at='+k;
-const kioskLink=p=>attBase()+'?kiosk='+p.key+'&n='+encodeURIComponent(p.city)+'&co='+encodeURIComponent(D.settings['Название']||'')+(inGas?'&u='+encodeURIComponent(attBase()):'');
+const attBase=()=>{if(CO)return selfUrl();const u=String(D.settings['Адрес экрана для телефонов']||'').trim();return u?u.replace(/[?#].*$/,''):inGas&&D.appUrl?D.appUrl:selfUrl()};
+const atLink=k=>addQ(attBase(),'at='+k);
+const kioskLink=p=>addQ(attBase(),'kiosk='+p.key)+'&n='+encodeURIComponent(p.city)+'&co='+encodeURIComponent(D.settings['Название']||'')+(inGas?'&u='+encodeURIComponent(attBase()):'');
 let QRP=null;
 async function openQr(){if(!isOwner())return;try{QRP=await api.attPoints(AUTH)}catch(e){return toast(e.message||String(e))}
  const rad=attO().radius;
@@ -4132,7 +4257,7 @@ async function openQr(){if(!isOwner())return;try{QRP=await api.attPoints(AUTH)}c
   ${QRP.points.map((p,i)=>`<div class="qrpt">${qrSvg(atLink(p.key))}<div class="tx"><b>${esc(p.city)}</b><small>${p.coords?`Место точки задано · проверяем радиус ${rad} м`:'Место точки не задано: расстояние до точки не проверяется'}</small>
    <div class="btns"><button class="btn sm" type="button" data-qrprint="${i}">${ic('print','s')}Печать</button><button class="btn sm" type="button" data-kiosk="${i}">Экран у входа</button><button class="btn sm" type="button" data-qrgeo="${i}">${ic('pin','s')}${p.coords?'Обновить место':'Запомнить место'}</button>${isGas?'':`<button class="btn sm" type="button" data-qrtry="${i}">Отметиться (демо)</button>`}</div></div></div>`).join('')}
   <p class="hint">«Запомнить место» нажимайте, стоя на точке с телефона: тогда у каждой отметки видно расстояние до точки, а отметки издалека подсвечиваются.</p>
-  <p class="hint">Защита сильнее — «Экран у входа»: откройте ссылку на планшете у двери. Код там меняется каждые 30 секунд, фото кода устаревает через минуту. Чтобы принимать только такие коды, поставьте «Отметка только с экрана» = «Да» в листе «Настройки».${QRP.only?' <b>Сейчас включено: печатные коды не принимаются.</b>':''}</p>
+  <p class="hint">Защита сильнее — «Экран у входа»: откройте ссылку на планшете у двери. Код там меняется каждые 30 секунд, фото кода устаревает через минуту. Чтобы принимать только такие коды, поставьте «Отметка только с экрана» = «Да» в разделе «Настройки».${QRP.only?' <b>Сейчас включено: печатные коды не принимаются.</b>':''}</p>
   <p class="hint">Коды ведут на ${esc(attBase())}. Если фото кода разошлось по чатам — замените коды, старые перестанут работать сразу.</p>
  </div><div class="dw-f"><button class="btn" type="button" data-qrreset>Заменить все коды</button><button class="btn primary" type="button" data-close>Готово</button></div>`;showDw()}
 function printQr(p){const S=D.settings;$('#printdoc').innerHTML=`<div class="qrprint"><p class="co">${esc(S['Название']||'Учётка')}</p><h1>Отметка прихода и ухода</h1><p class="pt">${esc(p.city)}</p>${qrSvg(atLink(p.key))}
@@ -4150,9 +4275,9 @@ async function setPointHere(i){const p=QRP&&QRP.points[i];if(!p)return;toast('О
 /* экран у входа: код меняется каждые 30 секунд, подпись — ключом точки */
 async function kiosk(pk,city,co,base){$('#login').hidden=true;$('#app').hidden=true;const k=$('#kiosk');k.hidden=false;$('#ks-co').textContent=co||'';$('#ks-city').textContent=city?'Точка: '+city:'';
  if(!window.crypto||!crypto.subtle){$('#ks-qr').innerHTML='<p>Этому браузеру нужен защищённый адрес (https).</p>';return}
- base=base||location.origin+location.pathname;let last=-1,busyK=false;
+ base=base||selfUrl();let last=-1,busyK=false;
  const tick=async()=>{const now=Date.now(),w=Math.floor(now/30000),d=new Date(now);$('#ks-clock').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;$('#ks-bar').style.width=(100-(now%30000)/300).toFixed(1)+'%';
-  if(w!==last&&!busyK){busyK=true;try{const sig=(await hmacB64(pk,String(w))).slice(0,10);$('#ks-qr').innerHTML=qrSvg(base+'?at='+w+'.'+sig);last=w}finally{busyK=false}}};
+  if(w!==last&&!busyK){busyK=true;try{const sig=(await hmacB64(pk,String(w))).slice(0,10);$('#ks-qr').innerHTML=qrSvg(addQ(base,'at='+w+'.'+sig));last=w}finally{busyK=false}}};
  tick();setInterval(tick,250);let wl=null;const lock=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){}};lock();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lock()})}
 
 /* ---------- отметка с телефона ---------- */
@@ -4402,7 +4527,7 @@ function clientList(){const m=new Map(),R=D.ratings||{};
  for(const o of m.values()){const d=LG.clients.find(x=>x.key===o.key);o.bal=d?d.bal:0;o.over=d?d.over:0;o.cl=(D.claims||[]).filter(c=>c.client.trim().toLowerCase()===o.key)}
  return [...m.values()]}
 function catRule(){const S=D.settings,n=(k,d)=>S[k]!==undefined&&S[k]!==''?S[k]:d;
- return `Рейтинг = 40% объём покупок за 12 месяцев + 40% оплата вовремя (в пределах ${n('Срок долга, дней',14)} дней) + 20% возвраты и обоснованные претензии (${n('Порог претензий, %',10)}% от покупок и больше — 0 баллов). Категории: A — от ${n('Категория A от',80)} баллов, скидка ${n('Скидка A, %',5)}%; B — от ${n('Категория B от',60)}, скидка ${n('Скидка B, %',2)}%; C — ниже, скидка ${n('Скидка C, %',0)}%, работа по предоплате. Пороги и скидки меняются в листе «Настройки».`}
+ return `Рейтинг = 40% объём покупок за 12 месяцев + 40% оплата вовремя (в пределах ${n('Срок долга, дней',14)} дней) + 20% возвраты и обоснованные претензии (${n('Порог претензий, %',10)}% от покупок и больше — 0 баллов). Категории: A — от ${n('Категория A от',80)} баллов, скидка ${n('Скидка A, %',5)}%; B — от ${n('Категория B от',60)}, скидка ${n('Скидка B, %',2)}%; C — ниже, скидка ${n('Скидка C, %',0)}%, работа по предоплате. Пороги и скидки меняются в разделе «Настройки».`}
 function renderClients(){pressed($('#cl-f'),clF);const L0=clientList(),q=$('#cl-q').value.trim().toLowerCase();
  const cnt=c=>L0.filter(o=>o.r&&o.r.cat===c),vol=a=>a.reduce((t,o)=>t+(o.r?o.r.vol:0),0),all=vol(L0)||1,open=(D.claims||[]).filter(c=>c.status==='На рассмотрении');
  $('#cl-sub').textContent=`${L0.length} ${plural(L0.length,'клиент','клиента','клиентов')} · рейтинг пересчитывается сам после каждой продажи, оплаты, возврата и претензии`;
@@ -4481,7 +4606,8 @@ function renderAudit(){if(!isOwner())return;pressed($('#au-per'),auPer);const L=
 /* ---------- вход, маршруты и данные ---------- */
 const afterLogin=()=>{const at=pendingAt();if(at)openMark(at)};
 async function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lg-err').textContent=msg||'';$('#lg-quick').hidden=isGas;$('#lg-at').hidden=!pendingAt();
- try{const names=await api.getTeamNames();$('#lg-name').innerHTML=opts(names,AUTH&&AUTH.name)}catch(e){$('#lg-err').textContent='Не удалось загрузить список сотрудников: '+(e.message||e)}
+ const F=$$('#lform label,#lg-go');try{const h=await api.hello();$('#lg-name').innerHTML=opts(h.team,AUTH&&AUTH.name);if(h.name){$('#lg-co').textContent=h.name;if(CO)document.title=h.name+' — Учётка'}F.forEach(x=>x.hidden=false);$('#lg-sub').hidden=false}
+ catch(e){const m=e.message||String(e),stop=/не найдена|приостановлен/.test(m);F.forEach(x=>x.hidden=stop);$('#lg-sub').hidden=stop;$('#lg-err').textContent=m}
  $('#lg-pin').value=''}
 async function doLogin(a){$('#lg-err').textContent='';$('#lg-go').disabled=true;$('#lg-go').textContent='Вхожу…';
  try{const d=await api.login(a);AUTH=a;store.set('u-auth',a);setData(d);$('#login').hidden=true;$('#app').hidden=false;route();afterLogin()}
@@ -4494,7 +4620,7 @@ function setData(d){D=d||{};for(const k of ['products','sales','debts','team','r
  LG=buildLedger();RQ=buildRQ();RC=receipts();IV=buildIV();FS=isOwner()?finStats(D,new Date(),60):null;finBadge();
  const name=D.settings['Название']||'Учётка';$('#co').textContent=name;$('#co-m').textContent=name;$('#lg-co').textContent=name;
  const own=isOwner(),V=views();$('#me-name').textContent=D.me.name||'';$('#me-role').textContent=(ROLE_RU[D.me.role]||'Менеджер')+(D.me.city?' · '+D.me.city:'');$('#me-ava').textContent=ini(D.me.name);$('#me-m').textContent=own?'владелец':String(D.me.name||'').split(' ')[0];
- $$('nav a').forEach(a=>{a.hidden=!V.includes(a.getAttribute('href').slice(1))});$('#nav-start').hidden=!wizOn();
+ $$('nav a').forEach(a=>{a.hidden=!V.includes(a.getAttribute('href').slice(1))});$('#nav-start').hidden=!wizOn();$('#set-m').hidden=!own;
  $('#nav-team').textContent=own?'Сотрудники':'Моё';$('#d-team').hidden=!own;$('nav a[href="#team"]').classList.toggle('deskonly',own);
  const owe=LG.clients.filter(x=>x.bal>0).length,nb=$('#nb-debts');nb.hidden=!owe;nb.textContent=owe;
  const op=[...RQ.values()].filter(q=>OPEN[q.status]).length,ns=$('#nb-stock');ns.hidden=!op||!canStock();ns.textContent=op;ns.style.background='var(--acc-soft)';ns.style.color='var(--acc)';
@@ -4504,12 +4630,12 @@ function setData(d){D=d||{};for(const k of ['products','sales','debts','team','r
  if(V.includes('stock'))renderStock();
  if(V.includes('team'))renderTeam();renderShiftPill();
  if(V.includes('audit')){renderAuditFilters();renderAudit()}}
-const VIEWS=['start','sale','dash','log','ana','fin','team','debts','clients','stock','audit'];
+const VIEWS=['start','sale','dash','log','ana','fin','team','debts','clients','stock','audit','set'];
 function route(){if(!$('#login').hidden)return;const V=views();let v=location.hash.slice(1);if(!V.includes(v))v=isOwner()?'dash':V[0];
  if(wizOn()&&!WZ.seen){WZ.seen=true;v='start';if(location.hash!=='#start')history.replaceState(null,'','#start')}if(v==='start'&&!wizOn())v=isOwner()?'dash':V[0];
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});openCart(false);
  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='start')renderWiz();if(v==='dash')drawChart();if(v==='team')renderTeam();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();window.scrollTo(0,0)}
+ if(v==='start')renderWiz();if(v==='dash')drawChart();if(v==='team')renderTeam();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();if(v==='set')renderSet();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- события ---------- */
@@ -4560,10 +4686,10 @@ $('#d-undo').addEventListener('click',async()=>{const id=lastSale;$('#paydlg').c
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 
 $('#d-per').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;period=+b.dataset.p;store.set('u-period',period);if(period===1)store.set('u-today',true);renderDash()});
-$('#v-dash').addEventListener('click',e=>{const t=e.target.closest('[data-client],[data-prod],#setup-off,[data-today],[data-tg]');if(!t)return;
+$('#v-dash').addEventListener('click',e=>{const t=e.target.closest('[data-client],[data-prod],#setup-off,[data-today]');if(!t)return;
  if(t.id==='setup-off'){store.set('u-setup-off',true);renderSetup()}
  else if(t.dataset.today!=null){e.preventDefault();period=1;store.set('u-period',1);store.set('u-today',true);renderDash()}
- else if(t.dataset.tg!=null){e.preventDefault();$('#dg-card').scrollIntoView({behavior:'smooth',block:'start'})}
+ 
  else if(t.dataset.client)openClient(t.dataset.client);else if(t.dataset.prod)openProduct(t.dataset.prod)});
 $('#dg-send').addEventListener('click',()=>run(async()=>{const r=await api.sendDigest(AUTH);toast(r.sent?'Сводка отправлена в Telegram':r.reason||'Не отправлено')}));
 
@@ -4763,7 +4889,7 @@ if(!isGas){$('#demo-box').hidden=false;$('#demo-m').hidden=false;
 const boot=()=>{if(AUTH)api.getData(AUTH).then(d=>{setData(d);$('#login').hidden=true;$('#app').hidden=false;route();afterLogin()}).catch(e=>showLogin(String(e.message||e)));else showLogin()};
 const takeParams=P=>{if(P.kiosk){kiosk(P.kiosk,P.n||'',P.co||'',P.u||'');return true}if(P.at)try{sessionStorage.setItem('u-at',JSON.stringify({at:P.at,t:Date.now()}))}catch(e){}return false};
 if(inGas&&google.script.url){let done=false;const go=P=>{if(done)return;done=true;if(!takeParams(P||{}))boot()};setTimeout(()=>go({}),2500);try{google.script.url.getLocation(l=>go(l&&l.parameter))}catch(e){go({})}}
-else{const Q=Object.fromEntries(new URLSearchParams(location.search));if(Q.at&&!Q.kiosk)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}if(!takeParams(Q))boot()}
+else{const Q=Object.fromEntries(new URLSearchParams(location.search));if(Q.at&&!Q.kiosk)try{history.replaceState(null,'',location.pathname+(CO?'?c='+CO:'')+location.hash)}catch(e){}if(!takeParams(Q))boot()}
 }
 </script>
 </body>
