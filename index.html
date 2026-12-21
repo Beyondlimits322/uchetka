@@ -571,6 +571,7 @@ a.kpi:hover{border-color:var(--acc-line)}
             <div class="cart-foot">
               <div class="sumrow mute"><span>Позиций</span><span id="c-n">0</span></div>
               <div class="sumrow mute" id="c-disc-row" hidden><span style="display:flex;align-items:center;gap:6px">Скидка клиента <input id="c-disc" class="pin" style="width:64px" type="number" min="0" max="50" step="0.5" inputmode="decimal" aria-label="Скидка клиента, %">%</span><span id="c-disc-sum"></span></div>
+              <p class="err" id="c-low" role="alert" hidden></p>
               <div class="sumrow mute"><span>Прибыль</span><span id="c-profit">0</span></div>
               <div class="sumrow big"><span>Итого</span><span id="c-total">0</span></div>
               <button class="btn primary xl" id="pay-btn" type="button" disabled>Оплатить</button>
@@ -870,7 +871,7 @@ a.kpi:hover{border-color:var(--acc-line)}
     <div class="two-f" id="p-cash"><label class="field">Получено от клиента<input id="p-got" type="number" min="0" step="any" inputmode="decimal" placeholder="Без сдачи"></label><div class="change"><span class="mute" id="p-chl">Сдача</span><b id="p-change">—</b></div></div>
     <div id="p-debt" hidden style="display:grid;gap:12px">
       <div class="two-f"><label class="field">Клиент<input id="p-client" list="clients" autocomplete="off" placeholder="ТОО, ИП или имя"></label><label class="field">Телефон<input id="p-phone" type="tel" autocomplete="off" placeholder="+7 7__ ___ __ __"></label></div>
-      <label class="field">Внёс сейчас<input id="p-paid" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+      <div class="two-f"><label class="field">Внёс сейчас<input id="p-paid" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label class="field" id="p-ppw" hidden>Чем внёс<select id="p-ppay"><option value="">Выберите</option><option>Наличные</option><option>Kaspi QR</option><option>Kaspi перевод</option><option>Карта</option><option>Безнал</option></select></label></div>
       <p class="hint">В долги клиента запишется <b id="p-left" class="num">0</b>.</p>
     </div>
     <div class="shipbox"><span class="field">Отгрузка товара</span>
@@ -1798,6 +1799,8 @@ function cashEvents(D) {
   (D.debts || []).forEach(function (e) {
     if (e.type === 'Оплата' && String(e.note || '').indexOf('Возврат по чеку') !== 0 && +e.amount)
       ev.push({ d: pd(e.date), v: +e.amount, k: 'debts', acc: acc(e.pay || (e.check ? '' : 'Безнал')), ref: 'Оплата долга', id: e.id, who: e.client });
+    /* «Вернули переплату» — запись «Долг» со способом оплаты: деньги ушли клиенту */
+    if (e.type === 'Долг' && e.pay && !e.check && +e.amount) ev.push({ d: pd(e.date), v: -e.amount, k: 'debts', acc: acc(e.pay), ref: 'Возврат переплаты', id: e.id, who: e.client });
   });
   (D.returns || []).forEach(function (r) { if ((r.refund === 'Наличные' || r.refund === 'Kaspi') && +r.sum) ev.push({ d: pd(r.date), v: -r.sum, k: 'refunds', acc: acc(r.refund), ref: 'Возврат по чеку № ' + r.check, id: r.id, who: r.client }); });
   (D.expenses || []).forEach(function (e) { if (e && e.id && e.status === 'Оплачен' && +e.sum) ev.push({ d: pd(e.paid || e.date), v: -e.sum, k: e.cat || 'Прочие', acc: acc(e.pay), ref: e.id + ' · ' + e.cat, id: e.id, who: e.who || e.note }); });
@@ -2059,7 +2062,7 @@ var DEFAULT_SETTINGS = [
   ['Название', 'Моя компания'], ['Валюта', '₸'], ['Срок долга, дней', 14],
   ['Города', 'Алматы, Астана, Шымкент, Караганда'],
   ['Telegram токен бота', ''], ['Telegram chat id', ''], ['Час сводки', 9],
-  ['Категория A от', 80], ['Категория B от', 60], ['Скидка A, %', 5], ['Скидка B, %', 2], ['Скидка C, %', 0], ['Порог претензий, %', 10],
+  ['Категория A от', 80], ['Категория B от', 60], ['Скидка A, %', 5], ['Скидка B, %', 2], ['Скидка C, %', 0], ['Скидка менеджера не больше, %', 10], ['Порог претензий, %', 10],
   ['БИН компании', ''], ['Адрес компании', ''], ['Банк компании', ''], ['БИК банка', ''], ['ИИК компании', ''], ['Кбе', '17'], ['Код назначения платежа', '710'],
   ['Руководитель', ''], ['НДС, %', ''], ['Срок оплаты счёта, дней', 5],
   ['ABC: A до, %', 80], ['ABC: B до, %', 95], ['XYZ: X до, %', 10], ['XYZ: Y до, %', 25],
@@ -2106,12 +2109,27 @@ function wizSettings(S) {
 }
 
 /** Имя и PIN владельца при первом запуске: 1234 и одинаковые цифры не годятся. */
+function pinOwner(pin) {
+  if (!/^\d{6,8}$/.test(pin)) throw new Error('PIN владельца — от 6 до 8 цифр: он открывает все деньги компании');
+  if (/^(123456|654321|12345678|87654321)$/.test(pin) || /^(\d)\1+$/.test(pin)) throw new Error('Этот PIN слишком простой: придумайте другой');
+}
+
+/** Предел скидки менеджера, %: больше может дать только владелец. Скидка клиента по категории или карточке разрешена всегда. */
+var LIM_KEY = 'Скидка менеджера не больше, %';
+function mgrLimit(S) {
+  var v = S ? S[LIM_KEY] : '';
+  if (v === undefined || v === null || String(v).trim() === '' || !isFinite(+v)) return 10;
+  return Math.min(Math.max(+v, 0), 100);
+}
+/** Цена, ниже которой менеджер продать не может. list — цена из карточки товара. */
+function priceMin(list, lim) { return Math.round((+list || 0) * (1 - lim / 100)); }
+function priceLowText(name, min, lim) { return '«' + name + '»: менеджер может продать не дешевле ' + String(min).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + ' ₸ (скидка до ' + String(lim).replace('.', ',') + '%). Ниже — только владелец.'; }
+
 function wizOwner(o) {
   var name = String(o && o.name || '').trim().replace(/\s+/g, ' '), pin = String(o && o.pin || '').trim();
   if (!name) throw new Error('Укажите имя владельца');
   if (name.length > 60) throw new Error('Имя — не длиннее 60 знаков');
-  if (!/^\d{4,8}$/.test(pin)) throw new Error('PIN — от 4 до 8 цифр');
-  if (/^(1234|4321)$/.test(pin) || /^(\d)\1+$/.test(pin)) throw new Error('Этот PIN слишком простой: придумайте другой');
+  pinOwner(pin);
   return { name: name, pin: pin };
 }
 
@@ -2150,7 +2168,7 @@ var SET_GROUPS = [
     ['Неснижаемый остаток', 'Неснижаемый остаток, ₸', 'n', 0, 1e12, 'ниже него — предупреждение'], ['Отсрочка поставщику, дней', 'Отсрочка поставщику, дней', 'n', 0, 365]]],
   ['Клиенты и долги', 'Категория клиента считается по рейтингу от 0 до 100, скидка подставляется на кассе.', [
     ['Срок долга, дней', 'Срок долга, дней', 'n', 1, 365], ['Категория A от', 'Категория A — рейтинг от', 'n', 1, 100], ['Категория B от', 'Категория B — рейтинг от', 'n', 0, 99],
-    ['Скидка A, %', 'Скидка A, %', 'n', 0, 50], ['Скидка B, %', 'Скидка B, %', 'n', 0, 50], ['Скидка C, %', 'Скидка C, %', 'n', 0, 50], ['Порог претензий, %', 'Порог претензий, %', 'n', 1, 100]]],
+    ['Скидка A, %', 'Скидка A, %', 'n', 0, 50], ['Скидка B, %', 'Скидка B, %', 'n', 0, 50], ['Скидка C, %', 'Скидка C, %', 'n', 0, 50], [LIM_KEY, 'Менеджеру не больше, %', 'n', 0, 100, 'больше — только владелец'], ['Порог претензий, %', 'Порог претензий, %', 'n', 1, 100]]],
   ['Сотрудники', 'Правила для отметок и табеля.', [
     ['Допуск опоздания, мин', 'Допуск опоздания, мин', 'n', 0, 120], ['Обед, мин', 'Обед, мин', 'n', 0, 180, 'вычитается из дня длиннее 5 часов'], ['Радиус точки, м', 'Радиус точки, м', 'n', 20, 5000],
     ['Отметка только с экрана', 'Код только с экрана', 'y'], ['Типы отсутствий', 'Виды отсутствий через запятую', 'l']]],
@@ -2646,14 +2664,16 @@ const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const INV_PAY=['Безнал','Kaspi перевод','Kaspi QR','Наличные','Карта'];
 const invNo=id=>String(id).replace(/^\D+/,'');
 /* продажа: общая для кассы и оплаты счёта; fixed — цены уже со скидкой (из счёта) */
+const dLim=(u,client)=>{if(u.role==='owner')return null;const r=clientRatings(db,new Date())[String(client||'').trim().toLowerCase()];return Math.max(mgrLimit(db.settings),r?+r.disc||0:0)};
 function dSale(u,s,fixed){
   if(!s.items.length)throw Error('Добавьте хотя бы один товар');
   const debt=s.pay==='В долг';if(debt&&!s.client)throw Error('Для продажи в долг укажите клиента');
   const manager=u.role==='owner'&&s.manager?s.manager:u.name,city=s.city||u.city,shipNow=s.ship==='now',due=/^\d{4}-\d\d-\d\d$/.test(s.due||'')?s.due:todayStr();
   const disc=Math.min(Math.max(Math.round((+s.disc||0)*10)/10,0),50),res=dRes(),want={};for(const it of s.items)want[it.sku]=(want[it.sku]||0)+(+it.qty);
-  const P=cl(db.products),now=new Date(),id=newId(now),out=[],req=[],mv=[];let tot=0;
+  if(debt&&+s.paidNow>0&&!CASH_PAYS.includes(s.paidPay))throw Error('Укажите, чем клиент внёс предоплату');
+  const P=cl(db.products),now=new Date(),id=newId(now),out=[],req=[],mv=[],lim=fixed?null:dLim(u,s.client);let tot=0;
   for(const it of s.items){const p=P.find(x=>x.sku===it.sku);if(!p)throw Error('Товар не найден: '+it.sku);
-   const q=+it.qty,pr=fixed?Math.round(+it.price):Math.round(+it.price*(1-disc/100));if(!(q>0)||!Number.isInteger(q))throw Error('Количество должно быть целым и больше нуля');if(!(pr>=0))throw Error(`Неверная цена у «${p.name}»`);
+   const q=+it.qty,pr=fixed?Math.round(+it.price):Math.round(+it.price*(1-disc/100));if(!(q>0)||!Number.isInteger(q))throw Error('Количество должно быть целым и больше нуля');if(!(pr>=0))throw Error(`Неверная цена у «${p.name}»`);if(lim!==null&&pr<priceMin(p.price,lim))throw Error(priceLowText(p.name,priceMin(p.price,lim),lim));
    const fr=p.stock-(res[p.sku]||0);if(fr<want[p.sku])throw Error(`Не хватает «${p.name}»: свободно ${Math.max(fr,0)} шт.`);
    const sum=q*pr,cost=q*p.cost;tot+=sum;
    out.push({id,date:stamp(now),client:s.client,phone:s.phone,city,manager,sku:p.sku,name:p.name,qty:q,price:pr,sum,cost,profit:sum-cost,pay:s.pay,note:s.note,disc});
@@ -2661,7 +2681,7 @@ function dSale(u,s,fixed){
    if(shipNow){p.stock-=q;mv.push([p,q])}}
   db.products=P;db.sales.push(...out);db.requests.push(...req);for(const [p,q] of mv)dMove('Отгрузка',id,p,-q,p.cost,'',0,u.name,s.client||'Розница');
   if(debt){const paid=Math.min(Math.max(+s.paidNow||0,0),tot);db.debts.push({id:id+'-D',date:stamp(now),client:s.client,phone:s.phone,type:'Долг',amount:tot,check:id,note:s.note,manager});
-   if(paid>0)db.debts.push({id:id+'-P',date:stamp(now),client:s.client,phone:s.phone,type:'Оплата',amount:paid,check:id,note:'Внёс при покупке',manager})}
+   if(paid>0)db.debts.push({id:id+'-P',date:stamp(now),client:s.client,phone:s.phone,type:'Оплата',amount:paid,check:id,note:'Внёс при покупке',manager,pay:s.paidPay})}
   dLog(u,'Продажа','Чек № '+id,'',`${out.length} поз. на ${money(tot)}, ${s.pay}${s.client?', '+s.client:''}${disc?`, скидка ${disc}%`:''}${manager!==u.name?', за менеджера '+manager:''}${shipNow?', забрал сразу':', заявка на склад до '+dueDM(due)}${s.note?', '+s.note:''}`);
   return {id,tot}}
 /* счёт без продажи: карточка клиента создаётся или дополняется БИН, адресом и телефоном */
@@ -2705,9 +2725,9 @@ const demoApi={
   if(!client)throw Error('Укажите покупателя');if(!v.items||!v.items.length)throw Error('Добавьте хотя бы один товар');if(bin&&!/^\d{12}$/.test(bin))throw Error('БИН / ИИН — 12 цифр');
   const manager=u.role==='owner'&&v.manager?v.manager:u.name,city=v.city||u.city,disc=Math.min(Math.max(Math.round((+v.disc||0)*10)/10,0),50),now=new Date();
   const valid=/^\d{4}-\d\d-\d\d$/.test(v.valid||'')?v.valid:dstr(addD(now,+db.settings['Срок оплаты счёта, дней']||5));
-  const no=db.invoices.reduce((m,x)=>Math.max(m,+invNo(x.id)||0),0)+1,id='СЧ-'+no,out=[];let tot=0;
+  const no=db.invoices.reduce((m,x)=>Math.max(m,+invNo(x.id)||0),0)+1,id='СЧ-'+no,out=[],lim=dLim(u,client);let tot=0;
   for(const it of v.items){const p=db.products.find(x=>x.sku===it.sku);if(!p)throw Error('Товар не найден: '+it.sku);const q=+it.qty,pr=Math.round(+it.price*(1-disc/100));
-   if(!(q>0)||!Number.isInteger(q))throw Error('Количество должно быть целым и больше нуля');if(!(pr>=0))throw Error(`Неверная цена у «${p.name}»`);tot+=q*pr;
+   if(!(q>0)||!Number.isInteger(q))throw Error('Количество должно быть целым и больше нуля');if(!(pr>=0))throw Error(`Неверная цена у «${p.name}»`);if(lim!==null&&pr<priceMin(p.price,lim))throw Error(priceLowText(p.name,priceMin(p.price,lim),lim));tot+=q*pr;
    out.push({id,date:stamp(now),valid,client,bin,phone:v.phone||'',address:v.address||'',city,manager,sku:p.sku,name:p.name,qty:q,price:pr,sum:q*pr,disc,status:'Выставлен',done:'',check:'',pay:'',note:v.note||'',user:u.name})}
   db.invoices.push(...out);dCardFromInv(u,client,bin,v.phone||'',city,v.address||'');
   dLog(u,'Счёт выставлен',`Счёт № ${no} · ${client}`,'',`${out.length} поз. на ${money(tot)}, оплатить до ${dueDM(valid)}${disc?`, скидка ${disc}%`:''}`);dbs();return {id,data:dView(u)}},
@@ -2722,10 +2742,13 @@ const demoApi={
   const w=String(why||'').trim()||'Без причины',now=stamp(new Date());for(const i of rows){i.status='Отменён';i.done=now;i.note=i.note?i.note+' · отмена: '+w:w}
   dLog(u,'Счёт отменён',`Счёт № ${invNo(id)} · ${x.client}`,'Выставлен',w);dbs();return dView(u)},
  addDebt:async(a,e)=>{const u=dNeed(a,['owner','manager']);if(!e.client)throw Error('Укажите клиента');if(!(+e.amount>0))throw Error('Сумма должна быть больше нуля');
-  const pay=e.type==='Оплата'&&CASH_PAYS.includes(e.pay)?e.pay:'';db.debts.push({id:newId(new Date()),date:stamp(new Date()),client:e.client,phone:e.phone,type:e.type,amount:+e.amount,check:'',note:e.note,manager:u.name,pay});
-  dLog(u,e.type==='Оплата'?'Оплата долга':'Запись долга','Клиент: '+e.client,'',money(+e.amount)+(pay?', '+pay:'')+(e.note?', '+e.note:''));dbs();return dView(u)},
+  if(e.back){const k=String(e.client).trim().toLowerCase(),over=db.debts.reduce((t,x)=>String(x.client).trim().toLowerCase()===k?t+(x.type==='Оплата'?1:-1)*(+x.amount||0):t,0);
+   if(e.type!=='Долг'||!CASH_PAYS.includes(e.pay))throw Error('Укажите, как вернули переплату');if(+e.amount>over+.5)throw Error(over>.5?`Переплата клиента — ${money(over)}, вернуть больше нельзя`:'У клиента нет переплаты');e={...e,note:e.note||'Вернули переплату'}}
+  const pay=(e.type==='Оплата'||e.back)&&CASH_PAYS.includes(e.pay)?e.pay:'';db.debts.push({id:newId(new Date()),date:stamp(new Date()),client:e.client,phone:e.phone,type:e.type,amount:+e.amount,check:'',note:e.note,manager:u.name,pay});
+  dLog(u,e.back?'Возврат переплаты':e.type==='Оплата'?'Оплата долга':'Запись долга','Клиент: '+e.client,'',money(+e.amount)+(pay?', '+pay:'')+(e.note?', '+e.note:''));dbs();return dView(u)},
  deleteSale:async(a,id)=>{const u=dNeed(a,['owner','manager']);const rows=db.sales.filter(r=>r.id===id);if(!rows.length)throw Error('Чек не найден');
   if(u.role!=='owner'){if(rows[0].manager!==u.name)throw Error('Можно отменять только свои чеки');if(+day0(parse(rows[0].date))!==+day0(new Date()))throw Error('Менеджер может отменить чек только в день продажи')}
+  if(db.returns.some(r=>r.check===id))throw Error('По чеку уже оформлен возврат, отменить его нельзя. Остальной товар верните через «Оформить возврат».');
   const rq=db.requests.filter(q=>q.id===id),shipped=rq.length?rq[0].status==='Отгружена':true;
   if(shipped)for(const r of rows){const p=db.products.find(x=>x.sku===r.sku);if(p){p.stock+=r.qty;dMove('Возврат',id,p,r.qty,p.cost,'',0,u.name,'Отмена чека')}}
   for(const q of rq){if(q.status!=='Отгружена')q.status='Отменена';q.note='Чек отменён: '+u.name}
@@ -2811,7 +2834,7 @@ const demoApi={
  saveMember:async(a,m,isNew)=>{const u=dOwner(a);const name=String(m.name||'').trim();if(!name)throw Error('Укажите имя');
   const i=db.team.findIndex(t=>t.name===name);if(i>=0&&isNew)throw Error(`Сотрудник «${name}» уже есть`);
   const pin=String(m.pin||'').trim()||(i>=0?db.team[i].pin:'');if(!/^\d{4,8}$/.test(pin))throw Error('PIN — от 4 до 8 цифр');
-  const role=RL[m.role]?m.role:'Менеджер';if(name===u.name&&role!=='Владелец')throw Error('Нельзя снять роль владельца с себя');
+  const role=RL[m.role]?m.role:'Менеджер';if(role==='Владелец'&&(String(m.pin||'').trim()||i<0||db.team[i].role!==role))pinOwner(pin);if(name===u.name&&role!=='Владелец')throw Error('Нельзя снять роль владельца с себя');
   const g=attGraph(m.graph);if(g&&!ATT_GRAPHS.includes(g)&&!/^\d\/\d$/.test(g))throw Error('Неизвестный график: '+g);let shift='',cycle='';
   if(g&&g!=='Без графика'){const so=attShift(m.shift||'09:00-18:00');if(!so)throw Error('Смена — в виде 09:00-18:00');shift=attHM(so.a)+'-'+attHM(so.b);if(/^\d\/\d$/.test(g))cycle=/^\d{4}-\d\d-\d\d$/.test(m.cycle||'')?m.cycle:todayStr()}
   const row={name,pin,role,city:m.city,plan:+m.plan||0,p1:+m.p1||0,p2:+m.p2||0,base:m.base==='Прибыль'?'Прибыль':'Выручка',active:m.active!==false,graph:g||'Без графика',shift,cycle,since:/^\d{4}-\d\d-\d\d$/.test(m.since||'')?m.since:i>=0?db.team[i].since||'':todayStr()};
@@ -2947,7 +2970,8 @@ const demoApi={
 const inGas=!!(window.google&&google.script&&google.script.run),API_URL=String(window.UCHETKA_API||''),isGas=inGas||!!API_URL;
 const gcall=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e instanceof Error?e:Error(String(e&&e.message||e))))[fn](...a));
 const rcall=async(fn,...a)=>{let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({c:CO,fn,args:a})})}catch(e){throw Error('Нет связи. Проверьте интернет.')}
- const j=await r.json().catch(()=>null);if(!j)throw Error('Сервер ответил с ошибкой ('+r.status+'). Повторите через минуту.');if(!j.ok)throw Error(j.error||'Ошибка');return j.data};
+ const j=await r.json().catch(()=>null);if(!j)throw Error('Сервер ответил с ошибкой ('+r.status+'). Повторите через минуту.');if(!j.ok)throw Error(j.error||'Ошибка');const d=j.data;if('v' in j&&d&&(d.me||d.data&&d.data.me))VER=j.v;return d};
+let VER='',SEQ=0; /* VER — метка изменений, с которой пришли данные на экране; SEQ — счётчик обновлений экрана */
 const call=inGas?gcall:rcall;
 const gasApi={saveExpense:(a,x)=>call('saveExpense',a,x),payExpense:(a,i,p)=>call('payExpense',a,i,p),deleteExpense:(a,i)=>call('deleteExpense',a,i),savePlan:(a,n,m,v)=>call('savePlan',a,n,m,v),getTeamNames:()=>call('getTeamNames'),login:a=>call('login',a),getData:a=>call('getData',a),setRequestStatus:(a,i,s)=>call('setRequestStatus',a,i,s),addReceipt:(a,r)=>call('addReceipt',a,r),saveInventory:(a,v)=>call('saveInventory',a,v),saveClient:(a,c,n)=>call('saveClient',a,c,n),addReturn:(a,r)=>call('addReturn',a,r),saveClaim:(a,c)=>call('saveClaim',a,c),addSale:(a,s)=>call('addSale',a,s),addInvoice:(a,v)=>call('addInvoice',a,v),payInvoice:(a,i,p)=>call('payInvoice',a,i,p),cancelInvoice:(a,i,w)=>call('cancelInvoice',a,i,w),addDebt:(a,e)=>call('addDebt',a,e),deleteSale:(a,i)=>call('deleteSale',a,i),saveProduct:(a,p,n)=>call('saveProduct',a,p,n),saveMember:(a,m,n)=>call('saveMember',a,m,n),sendDigest:a=>call('sendDigest',a),
  attMark:(a,t,g,k)=>call('attMark',a,t,g,k),attFix:(a,x)=>call('attFix',a,x),saveShift:(a,n,d,v,o)=>call('saveShift',a,n,d,v,o),saveAbsence:(a,x)=>call('saveAbsence',a,x),decideAbsence:(a,i,k,o)=>call('decideAbsence',a,i,k,o),
@@ -3007,6 +3031,8 @@ function toast(msg,label,fn){$('#t-msg').textContent=msg;const b=$('#t-act');b.h
  $('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true},label?9000:3500)}
 function ask(title,msg,yes){return new Promise(ok=>{const d=$('#cfm');$('#cfm-t').textContent=title;$('#cfm-m').textContent=msg;$('#cfm-yes').textContent=yes;
  $('#cfm-yes').onclick=()=>{d.close();ok(true)};$('#cfm-no').onclick=()=>{d.close();ok(false)};d.oncancel=()=>ok(false);d.showModal()})}
+/* после отмены чека клиент мог остаться с переплатой — сказать об этом */
+const overToast=r=>{const x=r&&r.client&&LG.clients.find(c=>c.key===r.client.trim().toLowerCase());if(x&&x.bal<-.5)setTimeout(()=>toast(`${x.name}: переплата ${money(-x.bal)}. Верните деньги в «Долгах» или зачтите в следующий долг.`),1800)};
 async function run(fn,okMsg){if(busy)return false;busy=true;try{const r=await fn();if(okMsg)toast(okMsg);return r??true}catch(e){toast(e.message||String(e));return false}finally{busy=false;updCart()}}
 const pressed=(box,v)=>$$('[data-v],[data-p]',box).forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v??b.dataset.p)===String(v))));
 const stBdg=s=>`<span class="bdg ${s==='Оплачен'?'ok':s==='Частично'?'warn':s==='Возврат'?'acc':'bad'}">${esc(s)}</span>`;
@@ -3042,11 +3068,15 @@ function renderCart(){
   :`<div class="cempty"><span class="ring">${ic('cart')}</span><span>Чек пуст. Нажмите на товар,<br>чтобы добавить его сюда.</span></div>`;
  updCart();
 }
+/* первая позиция, которую менеджер продаёт дешевле разрешённого, — текст для чека */
+function cartLow(){if(isOwner())return '';const r=rateOf($('#s-client').value),lim=Math.max(mgrLimit(D.settings),r?+r.disc||0:0);
+ for(const c of cart){const p=prod(c.sku);if(p&&dprice(c)<priceMin(p.price,lim))return priceLowText(p.name,priceMin(p.price,lim),lim)}return ''}
 function updCart(){
  const t=cartTotal(),pr=cart.reduce((a,c)=>{const p=prod(c.sku);return a+(+c.qty||0)*(dprice(c)-(p?p.cost:0))},0),n=cart.reduce((a,c)=>a+(+c.qty||0),0);
  const dr=$('#c-disc-row');dr.hidden=!cartDisc&&!rateOf($('#s-client').value);if(document.activeElement!==$('#c-disc'))$('#c-disc').value=cartDisc;$('#c-disc-sum').textContent=cartDisc?'−'+money(cartGross()-t):'';
  $('#c-n').textContent=num(n)+' шт.';$('#c-profit').textContent=money(pr);$('#c-total').textContent=money(t);
- const b=$('#pay-btn');b.disabled=!cart.length||busy;b.textContent=cart.length?'Оплатить '+money(t):'Оплатить';$('#inv-btn').disabled=!cart.length||busy;
+ const low=cartLow();$('#c-low').hidden=!low;$('#c-low').textContent=low;
+ const b=$('#pay-btn');b.disabled=!cart.length||busy||!!low;b.textContent=cart.length?'Оплатить '+money(t):'Оплатить';$('#inv-btn').disabled=!cart.length||busy||!!low;
  $('#c-clear').hidden=!cart.length;
  const cb=$('#cartbar');cb.classList.toggle('zero',!cart.length);$('#cb-text').textContent=cart.length?`Чек · ${num(n)} ${plural(n,'позиция','позиции','позиций')}`:'Чек пуст';$('#cb-sum').textContent=cart.length?money(t):'';
 }
@@ -3064,14 +3094,14 @@ function payMode(){return ($('input[name="pay"]:checked')||{}).value||'Нали�
 function updPay(){const m=payMode(),t=cartTotal();
  $('#p-cash').hidden=m!=='Наличные';$('#p-debt').hidden=m!=='В долг';
  const got=+$('#p-got').value;if(m==='Наличные'){if(!$('#p-got').value){$('#p-chl').textContent='Сдача';$('#p-change').textContent='—'}else if(got>=t){$('#p-chl').textContent='Сдача';$('#p-change').textContent=money(got-t)}else{$('#p-chl').textContent='Не хватает';$('#p-change').textContent=money(t-got)}}
- const paid=Math.min(Math.max(+$('#p-paid').value||0,0),t);$('#p-left').textContent=money(t-paid);
+ const paid=Math.min(Math.max(+$('#p-paid').value||0,0),t);$('#p-left').textContent=money(t-paid);$('#p-ppw').hidden=!(paid>0);
  $('#p-go').textContent=m==='В долг'?'Записать в долг '+money(t-paid):'Провести '+money(t);
  const sh=shipMode();pressed($('#p-ship'),sh);$('#p-duew').hidden=sh!=='stock';
  const rc=rateOf(m==='В долг'?$('#p-client').value:$('#s-client').value),pc=$('#p-cat');
  pc.hidden=!(rc&&rc.cat==='C');if(rc&&rc.cat==='C'){pc.innerHTML=`${catBdg(rc)} Клиент категории C (рейтинг ${rc.score}): рекомендуем только предоплату.`;pc.style.color=m==='В долг'?'var(--bad)':''}}
 let ship='stock';const shipMode=()=>ship;
 function openPay(){if(!cart.length)return;openCart(false);$('#p-err').textContent='';$('#payform').hidden=false;$('#p-done').hidden=true;
- $('#p-total').textContent=money(cartTotal());$('#p-got').value='';$('#p-paid').value=0;$('#p-note').value='';
+ $('#p-total').textContent=money(cartTotal());$('#p-got').value='';$('#p-paid').value=0;$('#p-ppay').value='';$('#p-note').value='';
  $('#p-client').value=$('#s-client').value.trim();$('#p-phone').value=phoneOf($('#p-client').value);
  const sp=store.get('u-pay','Kaspi QR');const r=$(`input[name="pay"][value="${sp==='В долг'?'Kaspi QR':sp}"]`);if(r)r.checked=true;
  ship=$('#s-client').value.trim()?'stock':'now';$('#p-due').value=todayStr();$('#p-due').min=todayStr();
@@ -3082,9 +3112,10 @@ async function submitPay(e){e.preventDefault();$('#p-err').textContent='';
  if(cart.some(c=>!(+c.qty>0)))return $('#p-err').textContent='Количество должно быть больше нуля';
  for(const sku of new Set(cart.map(c=>c.sku))){const p=prod(sku);if(inCart(sku)>free(p))return $('#p-err').textContent=`Свободно только ${num(Math.max(free(p),0))} шт. «${p.name}»`}
  if(m==='В долг'&&!client)return $('#p-err').textContent='Для продажи в долг укажите клиента';
+ if(m==='В долг'&&+$('#p-paid').value>0&&!$('#p-ppay').value){$('#p-ppay').focus();return $('#p-err').textContent='Укажите, чем клиент внёс предоплату'}
  if(m==='Наличные'&&$('#p-got').value&&+$('#p-got').value<t)return $('#p-err').textContent='Получено меньше суммы чека. Остаток можно записать в долг.';
  if(cart.some(c=>!Number.isInteger(+c.qty)))return $('#p-err').textContent='Количество должно быть целым';
- const s={client,phone,city:$('#s-city').value,manager:isOwner()?$('#s-mgr').value:'',pay:m,paidNow:m==='В долг'?+$('#p-paid').value||0:0,note:$('#p-note').value.trim(),ship,due:$('#p-due').value||todayStr(),disc:cartDisc,items:cart.map(c=>({sku:c.sku,qty:+c.qty,price:+c.price}))};
+ const s={client,phone,city:$('#s-city').value,manager:isOwner()?$('#s-mgr').value:'',pay:m,paidNow:m==='В долг'?+$('#p-paid').value||0:0,paidPay:m==='В долг'?$('#p-ppay').value:'',note:$('#p-note').value.trim(),ship,due:$('#p-due').value||todayStr(),disc:cartDisc,items:cart.map(c=>({sku:c.sku,qty:+c.qty,price:+c.price}))};
  if(busy)return;busy=true;$('#p-go').disabled=true;$('#p-go').textContent='Сохраняю…';
  try{const r=await api.addSale(AUTH,s);store.set('u-pay',m);lastSale=r.id;
   cart=[];saveCart();$('#s-client').value='';cartDisc=0;clientHint();setData(r.data);
@@ -3215,7 +3246,7 @@ function openCheck(id){const r=RC.find(x=>x.id===id);if(!r)return;
   <div class="lines">${r.items.map(i=>`<div><span>${esc(i.name)}<small>${esc(num(-i.qty))} × ${esc(money(i.price))}</small></span><b class="num">${esc(money(i.sum))}</b></div>`).join('')}</div>
   <div class="kv"><div><b>Итого</b><b>${esc(money(r.sum))}</b></div></div><p class="hint">${esc(r.note)}</p></div>
   <div class="dw-f"><button class="btn" type="button" data-check="${esc(r.check)}">Открыть чек № ${esc(r.check)}</button></div>`;showDw();return}
- const canCancel=isOwner()||(r.manager===D.me.name&&+day0(r.d)===+day0(new Date()));
+ const canCancel=!r.retSum&&(isOwner()||(r.manager===D.me.name&&+day0(r.d)===+day0(new Date())));
  const sold=r.items.reduce((a,i)=>a+i.qty,0),back=Object.values(r.retQty||{}).reduce((a,v)=>a+v,0);
  const canRet=(isOwner()||r.manager===D.me.name)&&(!r.rq||r.rq.status==='Отгружена')&&back<sold;
  const rt=rateOf(r.client);
@@ -3762,8 +3793,8 @@ function wzGo(i){if(WZ.step===1&&$('#wzf1'))wzSync1();if(WZ.step===2&&$('#wzf2')
 function wz0(){const S=D.settings,nm=S['Название']==='Моя компания'?'':S['Название']||'';
  return `<form id="wzf0" novalidate><h2>Компания и владелец</h2>
  <div class="two-f"><label class="field">Название компании<input id="wz-co" value="${esc(nm)}" placeholder="ТОО «Ваша компания»"></label>${wzF('Города','Города, где работаете — через запятую','Алматы, Астана')}</div>
- <h3>Ваш вход</h3><p class="hint">${!wzWeak()?'PIN уже изменён. Оставьте поля пустыми или задайте новый.':'Сейчас вы вошли с PIN из приглашения. Придумайте свой: 4–8 цифр, его будете знать только вы.'}</p>
- <div class="two-f"><label class="field">Ваше имя<input id="wz-on" value="${esc(D.me.name||'')}" autocomplete="name"></label><label class="field">Новый PIN<input id="wz-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="4–8 цифр"></label><label class="field">PIN ещё раз<input id="wz-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label></div>
+ <h3>Ваш вход</h3><p class="hint">${!wzWeak()?'PIN уже изменён. Оставьте поля пустыми или задайте новый.':'Сейчас вы вошли с PIN из приглашения. Придумайте свой: 6–8 цифр, его будете знать только вы.'}</p>
+ <div class="two-f"><label class="field">Ваше имя<input id="wz-on" value="${esc(D.me.name||'')}" autocomplete="name"></label><label class="field">Новый PIN<input id="wz-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="6–8 цифр"></label><label class="field">PIN ещё раз<input id="wz-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label></div>
  <details${S['БИН компании']?' open':''}><summary><b>Реквизиты для счетов на оплату</b> <span class="mute">— можно заполнить позже</span></summary>
  <div class="two-f" style="margin-top:12px">${wzF('БИН компании','БИН','12 цифр','inputmode="numeric" maxlength="12"')}${wzF('Руководитель','Руководитель','Фамилия И. О.')}${wzF('Адрес компании','Юридический адрес','г. Алматы, ул. …')}${wzF('Банк компании','Банк','АО «Kaspi Bank»')}${wzF('БИК банка','БИК','CASPKZKA')}${wzF('ИИК компании','ИИК (расчётный счёт)','KZ… 20 знаков')}${wzF('НДС, %','НДС, %','пусто — без НДС','inputmode="decimal"')}</div></details>
  <p class="err" id="wz-err" role="alert"></p>${wzFoot(null,'<button class="btn primary">Сохранить и дальше</button>')}</form>`}
@@ -3872,7 +3903,7 @@ async function wzClean(word){if(String(word||'').trim().toUpperCase()!=='ОЧИ�
 
 /* ---------- настройки компании (владелец) ---------- */
 let TG=null;
-const setVal=k=>String(D.settings[k]??'');
+const setVal=k=>String(D.settings[k]??(k===LIM_KEY?10:''));
 /* способ оплаты → счёт: выбор из списка; значение собирается в скрытое поле */
 function setMap(){const box=$('#set-map');if(!box)return;const g=k=>$(`#set-f [data-set="${k}"]`).value,S={'Кассы и счета':g('Кассы и счета'),'Куда идут оплаты':g('Куда идут оплаты')},A=cashAccs(S),M=cashMap(S);
  box.innerHTML=CASH_PAYS.map(p=>{const c=cashAccOf(S,p,M);return `<label class="field">${esc(p)}<select data-pay="${esc(p)}">${opts(A,A.includes(c)?c:A[A.length-1])}</select></label>`}).join('')}
@@ -3885,7 +3916,7 @@ function renderSet(){if(!isOwner())return;const issued=setVal(PIN_KEY)==='Выд
  $('#set-body').innerHTML=`
  <div class="card" id="set-tg"></div>
  <div class="card"><h2>Ссылка для сотрудников</h2><div class="wz-link" style="margin-top:10px"><code>${esc(url)}</code><button class="btn sm" type="button" id="set-copy">${ic('copy','s')}Скопировать</button></div><p class="hint">Одна на всю команду, работает на телефоне и компьютере. Каждый входит со своим PIN.</p></div>
- <form class="card" id="set-own" novalidate><h2>Ваш вход</h2><p class="hint">${issued?'Сейчас у вас PIN из приглашения. Задайте свой — его будете знать только вы.':'PIN — от 4 до 8 цифр. Поля PIN пустые — останется прежний.'}</p>
+ <form class="card" id="set-own" novalidate><h2>Ваш вход</h2><p class="hint">${issued?'Сейчас у вас PIN из приглашения. Задайте свой — его будете знать только вы.':'PIN — от 6 до 8 цифр. Поля PIN пустые — останется прежний.'}</p>
   <div class="two-f"><label class="field">Ваше имя<input id="set-on" value="${esc(D.me.name)}" autocomplete="name"></label><label class="field">Новый PIN<input id="set-p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><label class="field">PIN ещё раз<input id="set-p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label></div>
   <p class="err" id="set-oerr" role="alert"></p><div class="wz-f"><button class="btn primary">Сохранить вход</button></div></form>
  <form id="set-f" novalidate>${SET_GROUPS.map(([t,note,F])=>`<div class="card"><h2>${esc(t)}</h2><p class="hint">${esc(note)}</p><div class="two-f">${F.map(setField).join('')}</div></div>`).join('')}
@@ -4014,7 +4045,7 @@ function openMember(name){if(!isOwner())return;const m=name?D.team.find(t=>t.nam
  $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div><h2>${esc(m?m.name:'Новый сотрудник')}</h2><p class="sub" style="margin:0">${m?'Имя менять нельзя: по нему записаны продажи':'Войдёт по имени и PIN'}</p></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
  <form id="mf" style="display:contents" novalidate><div class="dw-b">
   ${f('m-name','Имя',m?m.name:'',m?'readonly':'')}
-  <div class="two-f">${f('m-pin','PIN, 4–8 цифр','','inputmode="numeric" maxlength="8" placeholder="'+(m?'пусто — не менять':'например 2580')+'"')}<label class="field">Роль<select id="m-role">${opts(['Менеджер','Кладовщик','Владелец'],m?m.role:'Менеджер')}</select></label></div>
+  <div class="two-f">${f('m-pin','PIN, 4–8 цифр (владелец — от 6)','','inputmode="numeric" maxlength="8" placeholder="'+(m?'пусто — не менять':'например 2580')+'"')}<label class="field">Роль<select id="m-role">${opts(['Менеджер','Кладовщик','Владелец'],m?m.role:'Менеджер')}</select></label></div>
   <label class="field">Город<select id="m-city">${opts(cs,m?m.city:cs[0])}</select></label>
   <div class="two-f"><label class="field">График<select id="m-graph">${opts([...new Set([...ATT_GRAPHS,gr])],gr)}</select></label><label class="field" id="m-cyw"${/^\d\/\d$/.test(gr)?'':' hidden'}>Первый рабочий день цикла<input type="date" id="m-cycle" value="${esc(m&&m.cycle||todayStr())}"></label><label class="field">Работает с<input type="date" id="m-since" value="${esc(m?m.since||'':todayStr())}" title="Пропуски считаются со следующего дня"></label></div>
   <div class="two-f" id="m-shw"${gr==='Без графика'?' hidden':''}><label class="field">Начало смены<input type="time" id="m-sa" value="${hm(sh.a)}"></label><label class="field">Конец смены<input type="time" id="m-sb" value="${hm(sh.b%1440)}"></label></div>
@@ -4322,36 +4353,36 @@ function renderDebts(){pressed($('#db-f'),dbF);$('#db-term').textContent=LG.term
   ['Средний долг',money(owe.length?owe.reduce((a,x)=>a+x.bal,0)/owe.length:0),'на одного должника',0]]
   .map(([a,b,f,w])=>`<div class="kpi${w?' warn':''}"><span>${esc(a)}</span><b>${esc(b)}</b><div class="foot">${esc(f)}</div></div>`).join('');
  const q=$('#db-q').value.trim().toLowerCase();
- const L=LG.clients.filter(x=>(dbF==='all'||(dbF==='owe'?x.bal>0:x.over>0))&&(!q||(x.name+' '+x.phone).toLowerCase().includes(q))).sort((a,b)=>b.over-a.over||b.bal-a.bal);
- $('#db-list').innerHTML=L.map(x=>`<button type="button" class="crow" data-client="${esc(x.key)}"><span class="ava">${esc(ini(x.name))}</span><span class="tx"><b>${esc(x.name)}</b><small>${esc(x.phone||'без телефона')}${x.bal>0&&x.since?' · долг с '+esc(dm(x.since)):''}</small></span>${x.over>0?`<span class="bdg bad">просрочено ${x.over} дн.</span>`:x.bal>0?'<span class="bdg warn">в срок</span>':'<span class="bdg ok">рассчитался</span>'}<span class="sum">${esc(money(x.bal))}<small>${x.bal>0?'должен':'долгов нет'}</small></span>${ic('chev','s')}</button>`).join('')
+ const L=LG.clients.filter(x=>(dbF==='all'||(dbF==='owe'?x.bal>0||x.bal<-.5:x.over>0))&&(!q||(x.name+' '+x.phone).toLowerCase().includes(q))).sort((a,b)=>b.over-a.over||b.bal-a.bal);
+ $('#db-list').innerHTML=L.map(x=>`<button type="button" class="crow" data-client="${esc(x.key)}"><span class="ava">${esc(ini(x.name))}</span><span class="tx"><b>${esc(x.name)}</b><small>${esc(x.phone||'без телефона')}${x.bal>0&&x.since?' · долг с '+esc(dm(x.since)):''}</small></span>${x.over>0?`<span class="bdg bad">просрочено ${x.over} дн.</span>`:x.bal>0?'<span class="bdg warn">в срок</span>':x.bal<-.5?'<span class="bdg bad">переплатил</span>':'<span class="bdg ok">рассчитался</span>'}<span class="sum">${esc(money(Math.abs(x.bal)))}<small>${x.bal>0?'должен':x.bal<-.5?'вернуть клиенту':'долгов нет'}</small></span>${ic('chev','s')}</button>`).join('')
   ||`<p class="empty">${dbF==='all'?'Записей о долгах пока нет. Продажа «В долг» появится здесь сама.':'Никто не должен.'}</p>`;
 }
 function remindText(x){return `Здравствуйте, ${x.name}! Напоминаем о задолженности ${money(x.bal)} перед ${D.settings['Название']||'нами'}. Оплатить можно через Kaspi, картой или наличными. Спасибо!`}
 function waLink(phone,text){let d=String(phone||'').replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);return d.length>=10?`https://wa.me/${d}?text=${encodeURIComponent(text)}`:''}
 function openClient(key,mode){
  const x=key?LG.clients.find(c=>c.key===key):null;const isNew=!x;
- const hist=x?[...x.entries].reverse():[];
+ const hist=x?[...x.entries].reverse():[],over=!!x&&x.bal<-.5;
  $('#dw').innerHTML=`<div class="dw-h"><div class="dh"><div style="display:flex;gap:12px;align-items:center"><span class="ava">${esc(isNew?'+':ini(x.name))}</span><div><h2>${esc(isNew?'Новая запись':x.name)}</h2><p class="sub" style="margin:0">${esc(isNew?'Долг или оплата клиента':x.phone||'без телефона')}</p></div></div><button class="btn ghost icon" type="button" data-close aria-label="Закрыть">${ic('x')}</button></div></div>
  <div class="dw-b">
-  ${x?`<div class="bal${x.bal>0?' owe':''}"><span>${x.bal>0?'Должен вам':'Долгов нет'}</span><b>${esc(money(Math.max(x.bal,0)))}</b>${x.bal>0?`<span>${x.over>0?`<span class="bdg bad">просрочено ${x.over} дн.</span> `:''}долг с ${esc(dm(x.since))}</span>`:''}</div>`:''}
+  ${x?`<div class="bal${x.bal>0?' owe':''}"><span>${x.bal>0?'Должен вам':over?'Клиент переплатил':'Долгов нет'}</span><b>${esc(money(Math.abs(x.bal)))}</b>${over?'<span>Верните деньги или оставьте: переплата зачтётся в следующий долг</span>':''}${x.bal>0?`<span>${x.over>0?`<span class="bdg bad">просрочено ${x.over} дн.</span> `:''}долг с ${esc(dm(x.since))}</span>`:''}</div>`:''}
   <form id="ef" class="kv" style="gap:12px" novalidate>
    ${isNew?`<div class="two-f"><label class="field">Клиент<input id="e-client" list="clients" autocomplete="off"></label><label class="field">Телефон<input id="e-phone" type="tel" autocomplete="off"></label></div>`:''}
-   <div class="seg" role="group" aria-label="Тип записи" id="e-type"><button type="button" data-v="Оплата" aria-pressed="${mode!=='Долг'}">Получил оплату</button><button type="button" data-v="Долг" aria-pressed="${mode==='Долг'}">Дал в долг</button></div>
+   <div class="seg" role="group" aria-label="Тип записи" id="e-type"><button type="button" data-v="Оплата" aria-pressed="${mode!=='Долг'}">Получил оплату</button><button type="button" data-v="Долг" aria-pressed="${mode==='Долг'}">Дал в долг</button>${over?'<button type="button" data-v="Вернул" aria-pressed="false">Вернул переплату</button>':''}</div>
    <div class="two-f"><label class="field">Сумма<input id="e-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="field">Комментарий<input id="e-note" autocomplete="off"></label></div>
-   <label class="field" id="e-payw"${mode==='Долг'?' hidden':''}>Как заплатил<select id="e-pay">${opts(['Наличные','Kaspi перевод','Безнал','Карта'],'Kaspi перевод')}</select></label>
+   <label class="field" id="e-payw"${mode==='Долг'?' hidden':''}><span id="e-payl">Как заплатил</span><select id="e-pay">${opts(['Наличные','Kaspi перевод','Безнал','Карта'],'Kaspi перевод')}</select></label>
    ${x&&x.bal>0?`<button class="btn sm ghost" type="button" data-act="full" style="justify-self:start">Вся сумма: ${esc(money(x.bal))}</button>`:''}
    <p class="err" id="e-err" role="alert"></p>
    <button class="btn primary" type="submit">Сохранить запись</button>
   </form>
   ${x&&x.bal>0?`<div class="kv"><h2>Напомнить</h2><p class="hint">${esc(remindText(x))}</p><div class="chips">${waLink(x.phone,remindText(x))?`<a class="btn sm" href="${esc(waLink(x.phone,remindText(x)))}" target="_blank" rel="noopener">${ic('send','s')}WhatsApp</a>`:''}<button class="btn sm" type="button" data-act="copy-remind">${ic('copy','s')}Скопировать текст</button></div></div>`:''}
-  ${hist.length?`<div><h2 style="margin-bottom:6px">История</h2><div class="hist">${hist.map(e=>`<div><span>${e.type==='Оплата'?'Получил оплату':'Дал в долг'}<small>${esc(when(parse(e.date)))}${e.check?' · чек № '+esc(e.check):''}${e.manager?' · '+esc(e.manager):''}${e.pay?' · '+esc(e.pay):''}${e.note?' · '+esc(e.note):''}</small></span><span class="a ${e.type==='Оплата'?'minus':'plus'}">${e.type==='Оплата'?'−':'+'}${esc(money(e.amount))}</span></div>`).join('')}</div></div>`:''}
+  ${hist.length?`<div><h2 style="margin-bottom:6px">История</h2><div class="hist">${hist.map(e=>`<div><span>${e.type==='Оплата'?'Получил оплату':e.pay&&!e.check?'Вернул переплату':'Дал в долг'}<small>${esc(when(parse(e.date)))}${e.check?' · чек № '+esc(e.check):''}${e.manager?' · '+esc(e.manager):''}${e.pay?' · '+esc(e.pay):''}${e.note?' · '+esc(e.note):''}</small></span><span class="a ${e.type==='Оплата'?'minus':'plus'}">${e.type==='Оплата'?'−':'+'}${esc(money(e.amount))}</span></div>`).join('')}</div></div>`:''}
  </div>`;
  $('#drawer').dataset.dclient=key||'';showDw();$('#e-amount').focus()}
 async function saveEntry(e){e.preventDefault();const key=$('#drawer').dataset.dclient,x=key?LG.clients.find(c=>c.key===key):null;
- const type=($('#e-type [aria-pressed="true"]')||{}).dataset?.v||'Оплата';
- const en={client:x?x.name:$('#e-client').value.trim(),phone:x?x.phone:($('#e-phone').value.trim()||phoneOf($('#e-client').value)),type,amount:+$('#e-amount').value,note:$('#e-note').value.trim(),pay:type==='Оплата'&&$('#e-pay')?$('#e-pay').value:''};
+ const tv=($('#e-type [aria-pressed="true"]')||{}).dataset?.v||'Оплата',back=tv==='Вернул',type=back?'Долг':tv;
+ const en={client:x?x.name:$('#e-client').value.trim(),phone:x?x.phone:($('#e-phone').value.trim()||phoneOf($('#e-client').value)),type,amount:+$('#e-amount').value,note:$('#e-note').value.trim(),pay:(back||type==='Оплата')&&$('#e-pay')?$('#e-pay').value:''};if(back)en.back=true;
  if(!en.client)return $('#e-err').textContent='Укажите клиента';if(!(en.amount>0))return $('#e-err').textContent='Укажите сумму';
- const ok=await run(async()=>{setData(await api.addDebt(AUTH,en))},type==='Оплата'?`Оплата ${money(en.amount)} записана`:`Долг ${money(en.amount)} записан`);
+ const ok=await run(async()=>{setData(await api.addDebt(AUTH,en))},back?`Возврат ${money(en.amount)} записан`:type==='Оплата'?`Оплата ${money(en.amount)} записана`:`Долг ${money(en.amount)} записан`);
  if(ok)openClient(en.client.trim().toLowerCase())}
 
 /* ---------- склад ---------- */
@@ -4609,14 +4640,14 @@ async function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('
  const F=$$('#lform label,#lg-go');try{const h=await api.hello();$('#lg-name').innerHTML=opts(h.team,AUTH&&AUTH.name);if(h.name){$('#lg-co').textContent=h.name;if(CO)document.title=h.name+' — Учётка'}F.forEach(x=>x.hidden=false);$('#lg-sub').hidden=false}
  catch(e){const m=e.message||String(e),stop=/не найдена|приостановлен/.test(m);F.forEach(x=>x.hidden=stop);$('#lg-sub').hidden=stop;$('#lg-err').textContent=m}
  $('#lg-pin').value=''}
-async function doLogin(a){$('#lg-err').textContent='';$('#lg-go').disabled=true;$('#lg-go').textContent='Вхожу…';
+async function doLogin(a){const dk=store.get('u-dev',{})[a.name];if(dk)a.dev=dk;$('#lg-err').textContent='';$('#lg-go').disabled=true;$('#lg-go').textContent='Вхожу…';
  try{const d=await api.login(a);AUTH=a;store.set('u-auth',a);setData(d);$('#login').hidden=true;$('#app').hidden=false;route();afterLogin()}
  catch(e){$('#lg-err').textContent=e.message||String(e)}finally{$('#lg-go').disabled=false;$('#lg-go').textContent='Войти'}}
 function logout(){WZ={step:0,pins:[],imp:{},seen:false};AUTH=null;store.del('u-auth');cart=[];saveCart();showLogin()}
 
 const ROLE_RU={owner:'Владелец',manager:'Менеджер',stock:'Кладовщик'};
 const views=()=>ROLEV[D.me.role]||ROLEV.manager;
-function setData(d){D=d||{};for(const k of ['products','sales','debts','team','requests','moves','audit','clients','returns','claims','invoices','expenses','plans','marks','shifts','absences','cash','bank'])D[k]=D[k]||[];D.ratings=D.ratings||{};D.settings=D.settings||{};D.me=D.me||{};
+function setData(d){SEQ++;D=d||{};if(isGas&&AUTH&&D.me&&D.me.dev&&D.me.name===AUTH.name){if(AUTH.dev!==D.me.dev){AUTH.dev=D.me.dev;store.set('u-auth',AUTH)}const dv=store.get('u-dev',{});if(dv[AUTH.name]!==AUTH.dev){dv[AUTH.name]=AUTH.dev;store.set('u-dev',dv)}}for(const k of ['products','sales','debts','team','requests','moves','audit','clients','returns','claims','invoices','expenses','plans','marks','shifts','absences','cash','bank'])D[k]=D[k]||[];D.ratings=D.ratings||{};D.settings=D.settings||{};D.me=D.me||{};
  LG=buildLedger();RQ=buildRQ();RC=receipts();IV=buildIV();FS=isOwner()?finStats(D,new Date(),60):null;finBadge();
  const name=D.settings['Название']||'Учётка';$('#co').textContent=name;$('#co-m').textContent=name;$('#lg-co').textContent=name;
  const own=isOwner(),V=views();$('#me-name').textContent=D.me.name||'';$('#me-role').textContent=(ROLE_RU[D.me.role]||'Менеджер')+(D.me.city?' · '+D.me.city:'');$('#me-ava').textContent=ini(D.me.name);$('#me-m').textContent=own?'владелец':String(D.me.name||'').split(' ')[0];
@@ -4637,6 +4668,20 @@ function route(){if(!$('#login').hidden)return;const V=views();let v=location.ha
  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='start')renderWiz();if(v==='dash')drawChart();if(v==='team')renderTeam();if(v==='ana')renderAna();if(v==='fin')renderFin();if(v==='log')renderLogTab();if(v==='stock')renderStock();if(v==='clients')renderClients();if(v==='audit')renderAudit();if(v==='set')renderSet();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
+
+/* ---------- автообновление: чужие продажи, заявки и оплаты появляются сами ---------- */
+let lastType=0,stale=false,polling=false;
+document.addEventListener('input',()=>{lastType=Date.now()},true);
+const ping=async()=>{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({c:CO,fn:'ping'})});const j=await r.json();if(!j.ok)throw Error(j.error);return j.data};
+/* не трогаем экран, пока человек печатает, открыто окно, идёт сохранение, настройка или правка настроек */
+const uiFree=()=>!busy&&!$('dialog[open]')&&$('#login').hidden&&!!AUTH&&!['#set','#start'].includes(location.hash)&&Date.now()-lastType>20000;
+async function pollNew(){if(!API_URL||inGas||polling||document.hidden||!AUTH||!D||!D.me||!$('#login').hidden)return;polling=true;
+ try{if(!stale&&await ping()===VER)return;stale=true;if(!uiFree())return;
+  const s=SEQ,a=AUTH,d=await api.getData(AUTH);if(s!==SEQ||a!==AUTH||!uiFree())return;
+  const was=new Set([...RQ.values()].map(q=>q.id)),disc=cartDisc;setData(d);cartDisc=disc;updCart();stale=false;
+  const fresh=[...RQ.values()].filter(q=>q.status==='Новая'&&!was.has(q.id)).length;if(fresh&&D.me.role==='stock')toast(fresh===1?'Новая заявка на отгрузку':`Новые заявки на отгрузку: ${fresh}`)}
+ catch(e){/* нет связи — попробуем в следующий раз */}finally{polling=false}}
+setInterval(pollNew,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollNew()});
 
 /* ---------- события ---------- */
 $('#lform').addEventListener('submit',e=>{e.preventDefault();const a={name:$('#lg-name').value,pin:$('#lg-pin').value.trim()};if(!a.pin){$('#lg-err').textContent='Введите PIN';return}doLogin(a)});
@@ -4761,7 +4806,7 @@ $('#drawer').addEventListener('click',async e=>{const t=e.target.closest('[data-
  if(t.id==='inv-fill'){for(const r of $$('#inv-rows .invrow')){const i=r.querySelector('input');if(i.value==='')i.value=prod(r.dataset.sku).stock}invSum();return}
  if(t.dataset.act==='full'){const x=LG.clients.find(c=>c.key===$('#drawer').dataset.dclient);if(x){$('#e-amount').value=x.bal;pressed($('#e-type'),'Оплата')}}
  else if(t.dataset.act==='copy-remind'){const x=LG.clients.find(c=>c.key===$('#drawer').dataset.dclient);if(x)copyText(remindText(x),'Текст напоминания скопирован')}
- else if(t.dataset.act==='cancel'){const id=t.dataset.id,r=RC.find(x=>x.id===id),sh=!r||!r.rq||r.rq.status==='Отгружена';$('#drawer').close();if(await ask('Отменить чек?',`Чек № ${id} удалится из таблицы, связанный долг будет снят. ${sh?'Товар уже отгружен — он вернётся на склад.':'Заявка на склад отменится.'} Отмена попадёт в журнал изменений.`,'Отменить чек'))run(async()=>{setData(await api.deleteSale(AUTH,id))},'Чек отменён')}
+ else if(t.dataset.act==='cancel'){const id=t.dataset.id,r=RC.find(x=>x.id===id),sh=!r||!r.rq||r.rq.status==='Отгружена';$('#drawer').close();if(await ask('Отменить чек?',`Чек № ${id} удалится из таблицы, связанный долг будет снят. ${sh?'Товар уже отгружен — он вернётся на склад.':'Заявка на склад отменится.'} Отмена попадёт в журнал изменений.`,'Отменить чек'))run(async()=>{setData(await api.deleteSale(AUTH,id));overToast(r)},'Чек отменён')}
  else if(t.dataset.client){$('#drawer').close();openClient(t.dataset.client)}});
 $('#drawer').addEventListener('click',e=>{const t=e.target.closest('#x-st [data-v],#rc-pay [data-v],[data-exppay],[data-expdel],[data-exp]');if(!t)return;
  if(t.closest('#x-st')){pressed($('#x-st'),t.dataset.v);$('#x-duew').hidden=t.dataset.v==='Оплачен';return}
@@ -4804,7 +4849,7 @@ $('#cs-accs').addEventListener('click',e=>{const b=e.target.closest('[data-acc]'
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goacc]');if(!g)return;fnTab='cash';store.set('u-fntab',fnTab);setTimeout(()=>{if(FS&&FS.cash)openAcc(g.dataset.goacc)},60)});
 $('#drawer').addEventListener('close',()=>{$('#drawer').classList.remove('wide');IM=null});
 $('#drawer').addEventListener('click',async e=>{const t=e.target.closest('[data-cmove],[data-crecon],[data-cimp],[data-cstart],[data-cdel],#cm-type [data-v],#im-parse,#im-demo,#im-back,#im-save,#im-all,#e-type [data-v]');if(!t)return;
- if(t.closest('#e-type')){const w=$('#e-payw');if(w)w.hidden=t.dataset.v==='Долг';return}
+ if(t.closest('#e-type')){const w=$('#e-payw');if(w){w.hidden=t.dataset.v==='Долг';$('#e-payl').textContent=t.dataset.v==='Вернул'?'Как вернули':'Как заплатил'}const xo=LG.clients.find(c=>c.key===$('#drawer').dataset.dclient);if(t.dataset.v==='Вернул'&&xo&&!$('#e-amount').value)$('#e-amount').value=Math.round(-xo.bal);return}
  if(t.closest('#cm-type')){cmType(t.dataset.v);return}
  if(t.dataset.cmove!=null){openMove('Перевод',t.dataset.cmove);return}if(t.dataset.crecon!=null){openRecon(t.dataset.crecon);return}if(t.dataset.cimp!=null){openImport(t.dataset.cimp);return}if(t.dataset.cstart!=null){openStart();return}
  if(t.dataset.cdel){e.preventDefault();const c=(D.cash||[]).find(x=>x.id===t.dataset.cdel);if(!c)return;$('#drawer').close();
